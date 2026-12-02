@@ -2,19 +2,22 @@ import { Suspense, lazy, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate, useLocation } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
 import { CompareProvider } from "@/contexts/CompareContext";
 import { Layout } from "./components/Layout";
-import { AdminLayout } from "./components/AdminLayout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { LakeFreshLayout } from "./components/lf/LakeFreshLayout";
 import { LakeFreshProtectedRoute } from "./components/lf/LakeFreshProtectedRoute";
 import { IS_DUAL_SITE, IS_LF_SITE, SHOWS_LF, SHOWS_SB } from "./lib/brandSite";
+
+const AdminLayout = lazy(() =>
+  import("./components/AdminLayout").then((m) => ({ default: m.AdminLayout }))
+);
+const LakeFreshLayout = lazy(() =>
+  import("./components/lf/LakeFreshLayout").then((m) => ({ default: m.LakeFreshLayout }))
+);
 
 const Home = lazy(() => import("./pages/Home"));
 const Shop = lazy(() => import("./pages/Shop"));
@@ -173,14 +176,12 @@ const App = () => {
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <ReferralLoader />
-          <AuthProvider>
-            <CartProvider>
-              <CompareProvider>
-                <Toaster />
-                <Sonner />
-                <BrowserRouter>
+        <ReferralLoader />
+        <AuthProvider>
+          <CartProvider>
+            <CompareProvider>
+              <Toaster />
+              <BrowserRouter>
                   <ScrollToTop />
                   <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
                   <Routes>
@@ -310,7 +311,6 @@ const App = () => {
               </CompareProvider>
             </CartProvider>
           </AuthProvider>
-        </TooltipProvider>
       </QueryClientProvider>
     </HelmetProvider>
   );

@@ -6,7 +6,6 @@ import { useCart } from "@/contexts/CartContext";
 import { useCompare } from "@/contexts/CompareContext";
 import { useWishlist } from "@/hooks/useWishlist";
 import { Heart, Star, GitCompare, Plus, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
 
 interface ProductCardProps {
@@ -91,12 +90,9 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.3) }}
-      className="h-full"
+    <div
+      className="sb-rise h-full"
+      style={{ animationDelay: `${Math.min(index * 40, 300)}ms`, animationDuration: "350ms" }}
     >
       <Link
         to={`/product/${product.id}`}
@@ -268,6 +264,6 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           </Button>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 };

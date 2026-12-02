@@ -1,6 +1,5 @@
 ﻿import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, Star } from "lucide-react";
-import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ProductCard";
 import { SEO } from "@/components/SEO";
 import { useProducts } from "@/hooks/useProducts";
@@ -21,12 +20,6 @@ const categoryImages: Record<string, string> = {
 };
 
 const marqueeItems = ["Your Style", "Your Everyday", "Tees", "Vests", "Shirts", "Shorts", "Made For Malawi"];
-
-const ease = [0.22, 1, 0.36, 1] as const;
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: i * 0.08, ease } }),
-};
 
 const Home = () => {
   const { products, loading } = useProducts();
@@ -61,44 +54,20 @@ const Home = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(16,44,84,0.35),transparent_55%)]" />
 
         <div className="container relative flex min-h-[78svh] flex-col justify-end pb-10 pt-28 sm:min-h-[88svh] sm:pb-16 sm:pt-32 lg:pb-20">
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0}
-            className="mb-5 inline-flex w-fit items-center gap-2 border border-white/25 bg-black/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-white/90 backdrop-blur-sm"
-          >
+          <p className="sb-rise mb-5 inline-flex w-fit items-center gap-2 border border-white/25 bg-black/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-white/90 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-white" /> Streetwear in Malawi
-          </motion.p>
+          </p>
 
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="max-w-4xl font-display text-[clamp(3rem,11vw,8.5rem)] font-extrabold leading-[0.86] tracking-[-0.04em] text-white"
-          >
+          <h1 className="sb-rise max-w-4xl font-display text-[clamp(3rem,11vw,8.5rem)] font-extrabold leading-[0.86] tracking-[-0.04em] text-white" style={{ animationDelay: "80ms" }}>
             Your style.
             <span className="block text-white/70">Your everyday.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={2}
-            className="mt-5 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-lg"
-          >
+          <p className="sb-rise mt-5 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-lg" style={{ animationDelay: "160ms" }}>
             Quality tees, vests, shirts, and shorts. Made for real life in Malawi.
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <div className="sb-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "240ms" }}>
             <Link
               to="/shop"
               className="inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white"
@@ -111,19 +80,13 @@ const Home = () => {
             >
               View collections
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={4}
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65"
-          >
+          <div className="sb-rise mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65" style={{ animationDelay: "320ms" }}>
             <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-white/80" /> Quality feel</span>
             <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-white/80" /> Easy to order</span>
             <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-white/80" /> Delivered in Malawi</span>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -154,7 +117,7 @@ const Home = () => {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {SB_PRODUCT_TYPES.map((type, index) => (
-            <motion.div key={type.slug} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} custom={index}>
+            <div key={type.slug} className="sb-rise" style={{ animationDelay: `${index * 80}ms` }}>
               <Link to={`/shop?category=${type.slug}`} className="group relative block overflow-hidden bg-[#111]">
                 <div className="aspect-[3/4] overflow-hidden bg-[#111]">
                   <img
@@ -174,7 +137,7 @@ const Home = () => {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
