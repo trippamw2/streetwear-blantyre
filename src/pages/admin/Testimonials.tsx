@@ -10,13 +10,11 @@ import { toast } from "@/hooks/use-toast";
 
 interface Testimonial {
   id: string;
-  name: string;
-  role: string;
+  customer_name: string;
   message: string;
   rating: number;
-  image: string;
   is_active: boolean;
-  sort_order: number;
+  created_at: string;
 }
 
 export const AdminTestimonials = () => {
@@ -28,10 +26,8 @@ export const AdminTestimonials = () => {
 
   const [formData, setFormData] = useState({
     name: "",
-    role: "",
     message: "",
     rating: 5,
-    image: "",
   });
 
   useEffect(() => {
@@ -42,7 +38,7 @@ export const AdminTestimonials = () => {
     const { data } = await supabase
       .from("testimonials")
       .select("*")
-      .order("sort_order", { ascending: true });
+      .order("created_at", { ascending: false });
     setTestimonials(data || []);
     setLoading(false);
   };
@@ -51,9 +47,10 @@ export const AdminTestimonials = () => {
     setSaving(true);
     try {
       const payload = {
-        ...formData,
+        customer_name: formData.name,
+        message: formData.message,
+        rating: formData.rating,
         is_active: true,
-        sort_order: testimonials.length + 1,
       };
 
       if (editingTestimonial) {
@@ -98,11 +95,9 @@ export const AdminTestimonials = () => {
   const handleEdit = (t: Testimonial) => {
     setEditingTestimonial(t);
     setFormData({
-      name: t.name,
-      role: t.role || "",
+      name: t.customer_name,
       message: t.message,
       rating: t.rating,
-      image: t.image || "",
     });
     setIsDialogOpen(true);
   };
@@ -110,10 +105,8 @@ export const AdminTestimonials = () => {
   const resetForm = () => {
     setFormData({
       name: "",
-      role: "",
       message: "",
       rating: 5,
-      image: "",
     });
   };
 
@@ -158,15 +151,6 @@ export const AdminTestimonials = () => {
               </div>
 
               <div className="space-y-2">
-                <Label>Role/Title</Label>
-                <Input
-                  value={formData.role}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, role: e.target.value }))}
-                  placeholder="e.g., Student, Lilongwe"
-                />
-              </div>
-
-              <div className="space-y-2">
                 <Label>Message *</Label>
                 <Textarea
                   value={formData.message}
@@ -197,15 +181,6 @@ export const AdminTestimonials = () => {
                     </button>
                   ))}
                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label>Photo URL (optional)</Label>
-                <Input
-                  value={formData.image}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, image: e.target.value }))}
-                  placeholder="https://example.com/photo.jpg"
-                />
               </div>
 
               <Button
@@ -250,8 +225,8 @@ export const AdminTestimonials = () => {
                 <User className="h-5 w-5 text-gray-900" />
               </div>
               <div>
-                <p className="font-semibold text-sm">{t.name}</p>
-                <p className="text-xs text-gray-500">{t.role}</p>
+                <p className="font-semibold text-sm">{t.customer_name}</p>
+                <p className="text-xs text-gray-500">SB customer</p>
               </div>
             </div>
           </div>

@@ -22,21 +22,21 @@ export function useTestimonials(limit = 6) {
         setLoading(true);
         const { data, error } = await supabase
           .from("testimonials")
-          .select("id, name, role, message, rating, image, is_active, sort_order, brand_id")
+          .select("id, customer_name, message, rating, is_active, brand_id")
           .eq("is_active", true)
           .eq("brand_id", SB_BRAND_ID)
-          .order("sort_order", { ascending: true })
+          .order("created_at", { ascending: false })
           .limit(limit);
         if (error) throw error;
         if (!cancelled) {
           setTestimonials(
             (data || []).map((t) => ({
               id: t.id,
-              name: t.name || "SB Customer",
-              role: t.role || "Customer",
+              name: t.customer_name || "SB Customer",
+              role: "",
               message: t.message || "",
               rating: Number(t.rating || 5),
-              image: t.image || "",
+              image: "",
             })).filter((t) => t.message.trim().length > 0),
           );
         }
