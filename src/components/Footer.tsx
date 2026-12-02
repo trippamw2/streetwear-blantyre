@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
+import { MessageCircle, Phone, MapPin, Loader2 } from "lucide-react";
 import { Logo } from "./Logo";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -61,7 +61,7 @@ export const Footer = () => {
             <div className="mt-6 space-y-2.5 text-sm text-gray-400">
               <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-gray-500" /> Blantyre, Malawi</p>
               <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-gray-500" /> <a href="tel:+265982972977" className="transition-colors hover:text-white">+265 982 972 977</a></p>
-              <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-gray-500" /> <a href="mailto:hello@wearsb.com" className="transition-colors hover:text-white">hello@wearsb.com</a></p>
+              <p className="flex items-center gap-2.5"><MessageCircle className="h-4 w-4 text-gray-500" /> <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">WhatsApp us</a></p>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] text-gray-400">
               <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="border border-white/15 px-3 py-2 font-semibold uppercase tracking-[0.08em] transition-colors hover:border-white/40 hover:text-white">WhatsApp</a>
