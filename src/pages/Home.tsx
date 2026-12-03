@@ -44,7 +44,7 @@ const Home = () => {
           <img
             src={heroImage}
             alt="SB streetwear clothing"
-            className="h-full w-full object-contain object-center sm:object-cover sm:object-[center_20%]"
+            className="h-full w-full object-cover object-[center_20%]"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -118,12 +118,12 @@ const Home = () => {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {SB_PRODUCT_TYPES.map((type, index) => (
             <div key={type.slug} className="sb-rise" style={{ animationDelay: `${index * 80}ms` }}>
-              <Link to={`/shop?category=${type.slug}`} className="group relative block overflow-hidden bg-[#111]">
-                <div className="aspect-[3/4] overflow-hidden bg-[#111]">
+              <Link to={`/shop?category=${type.slug}`} className="group relative block overflow-hidden bg-[#f0f0ee]">
+                <div className="aspect-[3/4] overflow-hidden bg-[#f0f0ee]">
                   <img
                     src={categoryImages[type.slug] || "/images/sb/home-street.jpg"}
                     alt={type.label}
-                    className="h-full w-full object-contain object-center p-2 transition-transform duration-[900ms] ease-out group-hover:scale-[1.02] sm:object-cover sm:object-top sm:p-0"
+                    className="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.02]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -149,7 +149,7 @@ const Home = () => {
             <img
               src={lifestyleImage}
               alt="People wearing SB streetwear in Malawi"
-              className="absolute inset-0 h-full w-full object-contain object-center sm:object-cover sm:object-top"
+              className="absolute inset-0 h-full w-full object-cover object-top"
               loading="lazy"
               decoding="async"
             />
@@ -225,7 +225,7 @@ const Home = () => {
       {/* CAMPAIGN BANNER */}
       <section className="relative overflow-hidden bg-[#0a0a0a]">
         <div className="absolute inset-0 bg-[#0a0a0a]">
-          <img src={campaignImage} alt="SB streetwear campaign" className="h-full w-full object-contain object-center opacity-70 sm:object-cover sm:object-center sm:opacity-55" loading="lazy" decoding="async" />
+          <img src={campaignImage} alt="SB streetwear campaign" className="h-full w-full object-cover object-center opacity-70 sm:opacity-55" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30 sm:from-black/80 sm:via-black/45 sm:to-black/20" />
         </div>
         <div className="container relative py-20 sm:py-28 lg:py-32">
@@ -281,11 +281,11 @@ const Home = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="overflow-hidden bg-[#111]">
-                <img src={detailImage} alt="Person wearing SB streetwear" className="h-full min-h-[260px] w-full object-contain object-center sm:min-h-[360px] sm:object-cover sm:object-top" loading="lazy" decoding="async" />
+              <div className="overflow-hidden bg-[#f0f0ee]">
+                <img src={detailImage} alt="Person wearing SB streetwear" className="h-full min-h-[260px] w-full object-cover object-top sm:min-h-[360px]" loading="lazy" decoding="async" />
               </div>
-              <div className="overflow-hidden bg-[#111]">
-                <img src={editorialImage} alt="SB streetwear look" className="h-full min-h-[260px] w-full object-contain object-center sm:min-h-[360px] sm:object-cover sm:object-top" loading="lazy" decoding="async" />
+              <div className="overflow-hidden bg-[#f0f0ee]">
+                <img src={editorialImage} alt="SB streetwear look" className="h-full min-h-[260px] w-full object-cover object-top sm:min-h-[360px]" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>

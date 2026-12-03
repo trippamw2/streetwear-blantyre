@@ -219,7 +219,7 @@ const Scan = () => {
               <img
                 src={product.image}
                 alt={product.name}
-                className="w-full h-full object-contain object-center bg-gray-100 sm:object-cover sm:object-center"
+                className="w-full h-full object-cover object-center bg-gray-100"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
