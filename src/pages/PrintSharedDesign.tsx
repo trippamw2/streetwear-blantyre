@@ -13,6 +13,9 @@ interface SharedPayload {
   style?: string;
   colour?: string;
   size?: string;
+  clothType?: string;
+  printMethodKey?: string;
+  printMethodName?: string;
   quantity?: number;
   personalisation?: Record<string, string>;
   groupPeople?: Array<{ name?: string }>;
@@ -100,6 +103,8 @@ const PrintSharedDesign = () => {
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">Tee</p>
               <p className="mt-2 font-display text-xl font-bold">{payload.style || "Standard"} · {payload.colour || "Black"} · {payload.size || "M"}</p>
               <p className="mt-1 text-sm text-gray-600">Quantity: {payload.quantity || 1}</p>
+              {payload.clothType && <p className="mt-1 text-sm text-gray-600">Cloth: {payload.clothType}</p>}
+              {payload.printMethodName && <p className="mt-1 text-sm text-gray-600">Print method: {payload.printMethodName}</p>}
               {payload.eventDate && <p className="mt-1 text-sm text-gray-600">Event date: {payload.eventDate}</p>}
               {payload.rush && <p className="mt-1 text-sm font-semibold text-primary">Rush production requested</p>}
             </div>

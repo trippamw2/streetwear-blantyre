@@ -27,6 +27,7 @@ import {
   BarChart3,
   Check,
   ExternalLink,
+  Layers,
   Loader2,
   Package,
   Palette,
@@ -43,12 +44,13 @@ import { cn } from "@/lib/utils";
 const BRAND_ID = "11111111-1111-1111-1111-111111111111";
 const db = supabase as any;
 
-type Tab = "overview" | "designs" | "production" | "requests" | "pricing" | "blanks" | "partners";
+type Tab = "overview" | "designs" | "methods" | "production" | "requests" | "pricing" | "blanks" | "partners";
 type Row = Record<string, any>;
 
 const TABS: { key: Tab; label: string; icon: typeof BarChart3 }[] = [
   { key: "overview", label: "Overview", icon: BarChart3 },
   { key: "designs", label: "Designs", icon: Palette },
+  { key: "methods", label: "Print Methods", icon: Layers },
   { key: "production", label: "Production", icon: Shirt },
   { key: "requests", label: "Custom Requests", icon: Users },
   { key: "pricing", label: "Pricing", icon: Settings2 },
@@ -92,6 +94,18 @@ const emptyDesign = {
   fields_csv: "",
 };
 
+const emptyMethod = {
+  method_key: "",
+  name: "",
+  description: "",
+  price_adjustment_mwk: "0",
+  production_days_extra: "0",
+  cloth_types_csv: "100% Cotton",
+  is_default: false,
+  is_active: true,
+  sort_order: "0",
+};
+
 const slugify = (value: string) =>
   value
     .toLowerCase()
@@ -116,6 +130,7 @@ const SbPrintStudio = () => {
   const [tab, setTab] = useState<Tab>("overview");
   const [loading, setLoading] = useState(true);
   const [designs, setDesigns] = useState<Row[]>([]);
+  const [methods, setMethods] = useState<Row[]>([]);
   const [printOrders, setPrintOrders] = useState<Row[]>([]);
   const [printItems, setPrintItems] = useState<Row[]>([]);
   const [requests, setRequests] = useState<Row[]>([]);
@@ -130,13 +145,19 @@ const SbPrintStudio = () => {
   const [designForm, setDesignForm] = useState(emptyDesign);
   const [savingDesign, setSavingDesign] = useState(false);
 
+  const [methodDialogOpen, setMethodDialogOpen] = useState(false);
+  const [editingMethod, setEditingMethod] = useState<Row | null>(null);
+  const [methodForm, setMethodForm] = useState(emptyMethod);
+  const [savingMethod, setSavingMethod] = useState(false);
+
   const [partnerForm, setPartnerForm] = useState({ name: "", contact: "", notes: "" });
   const [savingPartner, setSavingPartner] = useState(false);
 
   const fetchAll = async (silent = false) => {
     if (!silent) setLoading(true);
-    const [designRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes] = await Promise.all([
+    const [designRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes] = await Promise.all([
       db.from("sb_print_designs").select("*").eq("brand_id", BRAND_ID).order("moment_key").order("sort_order"),
+      db.from("sb_print_methods").select("*").eq("brand_id", BRAND_ID).order("sort_order"),
       db.from("sb_print_orders").select("*").eq("brand_id", BRAND_ID).order("created_at", { ascending: false }).limit(200),
       db.from("sb_print_order_items").select("*").eq("brand_id", BRAND_ID).order("created_at", { ascending: false }).limit(500),
       db.from("sb_print_custom_requests").select("*").eq("brand_id", BRAND_ID).order("created_at", { ascending: false }).limit(200),
@@ -145,12 +166,13 @@ const SbPrintStudio = () => {
       db.from("sb_print_pricing").select("*").eq("brand_id", BRAND_ID).maybeSingle(),
     ]);
 
-    const failed = [designRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes].find((result) => result.error);
+    const failed = [designRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes].find((result) => result.error);
     if (failed?.error) {
       toast({ title: "Could not load Print Studio", description: failed.error.message, variant: "destructive" });
     }
 
     setDesigns(designRes.data || []);
+    setMethods(methodRes.data || []);
     setPrintOrders(orderRes.data || []);
     setPrintItems(itemRes.data || []);
     setRequests(requestRes.data || []);
@@ -315,6 +337,99 @@ const SbPrintStudio = () => {
     else await fetchAll(true);
   };
 
+  const openNewMethod = () => {
+    setEditingMethod(null);
+    setMethodForm(emptyMethod);
+    setMethodDialogOpen(true);
+  };
+
+  const openEditMethod = (method: Row) => {
+    setEditingMethod(method);
+    setMethodForm({
+      method_key: method.method_key || "",
+      name: method.name || "",
+      description: method.description || "",
+      price_adjustment_mwk: String(method.price_adjustment_mwk ?? 0),
+      production_days_extra: String(method.production_days_extra ?? 0),
+      cloth_types_csv: Array.isArray(method.cloth_types) ? method.cloth_types.join(", ") : "",
+      is_default: Boolean(method.is_default),
+      is_active: method.is_active !== false,
+      sort_order: String(method.sort_order ?? 0),
+    });
+    setMethodDialogOpen(true);
+  };
+
+  const saveMethod = async () => {
+    if (!methodForm.name.trim()) {
+      toast({ title: "Name the print method", variant: "destructive" });
+      return;
+    }
+    setSavingMethod(true);
+    try {
+      const methodKey = methodForm.method_key.trim() || slugify(methodForm.name);
+      if (methodForm.is_default) {
+        let clearDefault = db
+          .from("sb_print_methods")
+          .update({ is_default: false, updated_at: new Date().toISOString() })
+          .eq("brand_id", BRAND_ID);
+        if (editingMethod) clearDefault = clearDefault.neq("id", editingMethod.id);
+        const { error: clearError } = await clearDefault;
+        if (clearError) throw clearError;
+      }
+      const payload = {
+        brand_id: BRAND_ID,
+        method_key: methodKey,
+        name: methodForm.name.trim(),
+        description: methodForm.description.trim() || null,
+        price_adjustment_mwk: numberValue(methodForm.price_adjustment_mwk, 0),
+        production_days_extra: numberValue(methodForm.production_days_extra, 0),
+        cloth_types: methodForm.cloth_types_csv
+          .split(",")
+          .map((clothType) => clothType.trim())
+          .filter(Boolean),
+        is_default: methodForm.is_default,
+        is_active: methodForm.is_active,
+        sort_order: numberValue(methodForm.sort_order, 0),
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = editingMethod
+        ? await db.from("sb_print_methods").update(payload).eq("id", editingMethod.id)
+        : await db.from("sb_print_methods").insert(payload);
+      if (error) throw error;
+      toast({ title: editingMethod ? "Print method updated" : "Print method added" });
+      setMethodDialogOpen(false);
+      await fetchAll(true);
+    } catch (error) {
+      toast({
+        title: "Could not save print method",
+        description: error instanceof Error ? error.message : "Try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingMethod(false);
+    }
+  };
+
+  const toggleMethod = async (method: Row) => {
+    const { error } = await db
+      .from("sb_print_methods")
+      .update({ is_active: !method.is_active, updated_at: new Date().toISOString() })
+      .eq("id", method.id);
+    if (error) toast({ title: "Could not update", description: error.message, variant: "destructive" });
+    else await fetchAll(true);
+  };
+
+  const removeMethod = async (method: Row) => {
+    if (!window.confirm(`Delete "${method.name}"? Existing orders keep their print method record.`)) return;
+    const { error } = await db.from("sb_print_methods").delete().eq("id", method.id);
+    if (error) {
+      toast({ title: "Could not delete", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Print method removed" });
+    await fetchAll(true);
+  };
+
   const savePricing = async () => {
     setSavingPricing(true);
     try {
@@ -422,7 +537,7 @@ const SbPrintStudio = () => {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">SB Print Studio</p>
           <h1 className="font-display text-3xl font-bold tracking-tight">Personalisation studio</h1>
-          <p className="mt-1 text-sm text-gray-500">Designs, pricing, production, custom requests, blank stock and print partners.</p>
+          <p className="mt-1 text-sm text-gray-500">Designs, print methods, pricing, production, custom requests, blank stock and print partners.</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => fetchAll()}>
@@ -581,6 +696,75 @@ const SbPrintStudio = () => {
         </div>
       )}
 
+      {tab === "methods" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-gray-200 bg-white p-4">
+            <div>
+              <h2 className="font-display text-lg font-bold">Print methods</h2>
+              <p className="mt-1 max-w-2xl text-xs text-gray-500">
+                Customers pick a cloth type first, then only methods that support it appear. Surcharges are per tee, before group discounts and rush fees.
+              </p>
+            </div>
+            <Button variant="hero" onClick={openNewMethod}><Plus /> Add Method</Button>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-2">
+            {methods.map((method) => (
+              <div key={method.id} className="rounded-xl border border-gray-200 bg-white p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-semibold">{method.name}</p>
+                      {method.is_default && (
+                        <span className="bg-navy px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white">Default</span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleMethod(method)}
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-[9px] font-bold uppercase",
+                          method.is_active ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-500",
+                        )}
+                      >
+                        {method.is_active ? "Live" : "Hidden"}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs text-gray-500">{method.description || "No description yet."}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-bold">{method.price_adjustment_mwk > 0 ? `+${formatMWK(method.price_adjustment_mwk)}` : "Included"}</p>
+                    <p className="text-[10px] uppercase tracking-wide text-gray-400">per tee</p>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {(Array.isArray(method.cloth_types) ? method.cloth_types : []).map((clothType: string) => (
+                    <span key={clothType} className="bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-600">{clothType}</span>
+                  ))}
+                  {(!Array.isArray(method.cloth_types) || method.cloth_types.length === 0) && (
+                    <span className="bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-600">All cloth types</span>
+                  )}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-gray-100 pt-3">
+                  <p className="text-[11px] text-gray-500">
+                    {method.production_days_extra > 0 ? `+${method.production_days_extra} production day${method.production_days_extra === 1 ? "" : "s"}` : "Standard production time"}
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => openEditMethod(method)}>Edit</Button>
+                    <Button variant="ghost" size="sm" onClick={() => removeMethod(method)} aria-label={`Delete ${method.name}`}>
+                      <Trash2 className="text-red-600" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {methods.length === 0 && (
+              <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500 lg:col-span-2">
+                No print methods yet. Add Organic, DTF, DTG, Embroidery or Sublimation to start.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {tab === "production" && (
         <div className="space-y-4">
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -611,7 +795,12 @@ const SbPrintStudio = () => {
                       <td className="px-4 py-4">
                         <div className="space-y-1 text-xs">
                           {items.map((item) => (
-                            <p key={item.id}>{item.quantity} × {item.design_name} · {item.tshirt_colour} · {item.size}</p>
+                            <p key={item.id}>
+                              {item.quantity} × {item.design_name} · {item.tshirt_colour} · {item.size}
+                              <span className="block text-gray-500">
+                                {item.cloth_type || "100% Cotton"} · {item.print_method_name || "Method TBC"}
+                              </span>
+                            </p>
                           ))}
                         </div>
                       </td>
@@ -699,6 +888,7 @@ const SbPrintStudio = () => {
                     <p className="font-semibold">{request.occasion}</p>
                     <p className="mt-1 text-gray-600">{request.desired_wording}</p>
                     <p className="mt-2 text-gray-500">{request.preferred_style || "Style TBC"} · {request.tshirt_colour || "Colour TBC"}</p>
+                    <p className="mt-1 text-gray-500">{request.cloth_type || "Cloth TBC"} · {request.print_method_name || request.print_method_key || "Method TBC"}</p>
                     {request.notes && <p className="mt-1 text-gray-500">{request.notes}</p>}
                   </td>
                   <td className="px-4 py-4 text-xs">
@@ -861,6 +1051,62 @@ const SbPrintStudio = () => {
           </div>
         </div>
       )}
+
+      <Dialog open={methodDialogOpen} onOpenChange={setMethodDialogOpen}>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{editingMethod ? "Edit print method" : "Add print method"}</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <Label className="text-xs">Method name</Label>
+              <Input value={methodForm.name} onChange={(event) => setMethodForm({ ...methodForm, name: event.target.value })} placeholder="DTF, DTG, Embroidery..." />
+            </div>
+            <div>
+              <Label className="text-xs">Method key</Label>
+              <Input value={methodForm.method_key} onChange={(event) => setMethodForm({ ...methodForm, method_key: event.target.value })} placeholder="auto-from-name" />
+              <p className="mt-1 text-[11px] text-gray-500">Stable key stored on orders. Avoid changing it after launch.</p>
+            </div>
+            <div className="sm:col-span-2">
+              <Label className="text-xs">Description</Label>
+              <Textarea value={methodForm.description} onChange={(event) => setMethodForm({ ...methodForm, description: event.target.value })} rows={2} placeholder="What the customer should know about this finish." />
+            </div>
+            <div>
+              <Label className="text-xs">Surcharge per tee (MWK)</Label>
+              <Input type="number" min={0} value={methodForm.price_adjustment_mwk} onChange={(event) => setMethodForm({ ...methodForm, price_adjustment_mwk: event.target.value })} />
+            </div>
+            <div>
+              <Label className="text-xs">Extra production days</Label>
+              <Input type="number" min={0} value={methodForm.production_days_extra} onChange={(event) => setMethodForm({ ...methodForm, production_days_extra: event.target.value })} />
+            </div>
+            <div className="sm:col-span-2">
+              <Label className="text-xs">Compatible cloth types</Label>
+              <Input value={methodForm.cloth_types_csv} onChange={(event) => setMethodForm({ ...methodForm, cloth_types_csv: event.target.value })} placeholder="100% Cotton, Cotton Blend, Polyester" />
+              <p className="mt-1 text-[11px] text-gray-500">Comma-separated. Customers only see this method when their cloth type matches.</p>
+            </div>
+            <div>
+              <Label className="text-xs">Sort order</Label>
+              <Input type="number" value={methodForm.sort_order} onChange={(event) => setMethodForm({ ...methodForm, sort_order: event.target.value })} />
+            </div>
+            <div className="flex flex-col justify-end gap-2">
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={methodForm.is_default} onChange={(event) => setMethodForm({ ...methodForm, is_default: event.target.checked })} />
+                Default method
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={methodForm.is_active} onChange={(event) => setMethodForm({ ...methodForm, is_active: event.target.checked })} />
+                Live on storefront
+              </label>
+            </div>
+          </div>
+          <div className="mt-5 flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setMethodDialogOpen(false)}>Cancel</Button>
+            <Button variant="hero" onClick={saveMethod} disabled={savingMethod}>
+              {savingMethod ? <Loader2 className="animate-spin" /> : <Check />} Save Method
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={designDialogOpen} onOpenChange={setDesignDialogOpen}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">

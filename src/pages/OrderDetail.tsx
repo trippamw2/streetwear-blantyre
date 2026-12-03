@@ -51,6 +51,9 @@ interface PrintItemRow {
   tshirt_style: string;
   tshirt_colour: string;
   size: string;
+  cloth_type: string | null;
+  print_method_key: string | null;
+  print_method_name: string | null;
   quantity: number;
   personalisation: Record<string, string> | null;
   group_people: Array<Record<string, string>> | null;
@@ -288,6 +291,8 @@ const OrderDetailPage = () => {
                         <p className="font-semibold">{item.quantity} × {item.design_name}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {item.tshirt_style} · {item.tshirt_colour} · {item.size}
+                          {item.cloth_type ? ` · ${item.cloth_type}` : ""}
+                          {item.print_method_name ? ` · ${item.print_method_name}` : ""}
                           {item.group_people && item.group_people.length > 1 ? ` · ${item.group_people.length} people` : ""}
                         </p>
                       </div>

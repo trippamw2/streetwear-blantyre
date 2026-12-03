@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { SB_BRAND_ID } from "@/data/sbArchitecture";
 import {
   DEFAULT_PRINT_PRICING,
+  FALLBACK_PRINT_METHODS,
+  type PrintMethod,
   type PrintPricingConfig,
 } from "@/data/sbPrintStudio";
 
@@ -55,6 +57,44 @@ const mapDesign = (row: any): PrintDesign => ({
   isActive: row.is_active !== false,
   sortOrder: row.sort_order || 0,
 });
+
+const mapPrintMethod = (row: any): PrintMethod => ({
+  key: row.method_key,
+  name: row.name,
+  description: row.description || "",
+  priceAdjustmentMwk: Math.max(0, row.price_adjustment_mwk ?? 0),
+  productionDaysExtra: Math.max(0, row.production_days_extra ?? 0),
+  clothTypes: Array.isArray(row.cloth_types) ? row.cloth_types : [],
+  isDefault: Boolean(row.is_default),
+  isActive: row.is_active !== false,
+  sortOrder: row.sort_order ?? 0,
+});
+
+export function usePrintMethods() {
+  const [methods, setMethods] = useState<PrintMethod[]>(FALLBACK_PRINT_METHODS);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      const { data } = await (supabase as any)
+        .from("sb_print_methods")
+        .select("*")
+        .eq("brand_id", SB_BRAND_ID)
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
+      if (mounted && Array.isArray(data) && data.length > 0) {
+        setMethods(data.map(mapPrintMethod));
+      }
+      if (mounted) setLoading(false);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  return { methods, loading };
+}
 
 export function usePrintPricing() {
   const [pricing, setPricing] = useState<PrintPricingConfig>(DEFAULT_PRINT_PRICING);

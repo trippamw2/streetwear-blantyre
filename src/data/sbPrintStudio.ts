@@ -179,6 +179,128 @@ export const PRINT_TSHIRT_STYLES = ["Standard", "Oversized"] as const;
 export const PRINT_TSHIRT_COLOURS = ["Black", "White", "Navy", "Sand"] as const;
 export const PRINT_TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
+export const DEFAULT_PRINT_CLOTH_TYPE = "100% Cotton";
+
+export const FALLBACK_PRINT_CLOTH_TYPES = [
+  "100% Cotton",
+  "Organic Cotton",
+  "Cotton Blend",
+  "Polycotton Blend",
+  "Polyester",
+  "Fleece",
+] as const;
+
+export interface PrintMethod {
+  key: string;
+  name: string;
+  description: string;
+  /** Per-piece surcharge in MWK. Admin-controlled in Print Studio pricing. */
+  priceAdjustmentMwk: number;
+  productionDaysExtra: number;
+  clothTypes: string[];
+  isDefault: boolean;
+  isActive: boolean;
+  sortOrder: number;
+}
+
+/**
+ * Shape-only fallback used while the live methods load or if the request fails.
+ * Prices stay at zero so the storefront never invents a price; the seeded
+ * sb_print_methods table is the source of truth for surcharges.
+ */
+export const FALLBACK_PRINT_METHODS: PrintMethod[] = [
+  {
+    key: "organic",
+    name: "Organic Print",
+    description: "Water-based inks on cotton for a soft, breathable finish that ages well.",
+    priceAdjustmentMwk: 0,
+    productionDaysExtra: 0,
+    clothTypes: ["100% Cotton", "Organic Cotton"],
+    isDefault: true,
+    isActive: true,
+    sortOrder: 10,
+  },
+  {
+    key: "dtf",
+    name: "DTF",
+    description: "Full-colour transfers for detailed artwork on cotton, blends and polyester.",
+    priceAdjustmentMwk: 0,
+    productionDaysExtra: 0,
+    clothTypes: ["100% Cotton", "Organic Cotton", "Cotton Blend", "Polycotton Blend", "Polyester"],
+    isDefault: false,
+    isActive: true,
+    sortOrder: 20,
+  },
+  {
+    key: "dtg",
+    name: "DTG",
+    description: "Direct-to-garment printing with a smooth, soft finish on cotton and cotton blends.",
+    priceAdjustmentMwk: 0,
+    productionDaysExtra: 0,
+    clothTypes: ["100% Cotton", "Organic Cotton", "Cotton Blend"],
+    isDefault: false,
+    isActive: true,
+    sortOrder: 30,
+  },
+  {
+    key: "embroidery",
+    name: "Embroidery",
+    description: "Stitched names, numbers and logos with a premium, durable texture.",
+    priceAdjustmentMwk: 0,
+    productionDaysExtra: 1,
+    clothTypes: ["100% Cotton", "Cotton Blend", "Fleece"],
+    isDefault: false,
+    isActive: true,
+    sortOrder: 40,
+  },
+  {
+    key: "sublimation",
+    name: "Sublimation",
+    description: "All-over colour for polyester and high-poly blends. Not suitable for cotton.",
+    priceAdjustmentMwk: 0,
+    productionDaysExtra: 0,
+    clothTypes: ["Polyester", "Polycotton Blend"],
+    isDefault: false,
+    isActive: true,
+    sortOrder: 50,
+  },
+];
+
+export function getPrintClothTypes(methods: PrintMethod[]) {
+  const seen = new Set<string>();
+  const clothTypes: string[] = [];
+  for (const clothType of [DEFAULT_PRINT_CLOTH_TYPE, ...FALLBACK_PRINT_CLOTH_TYPES]) {
+    if (!seen.has(clothType)) {
+      seen.add(clothType);
+      clothTypes.push(clothType);
+    }
+  }
+  for (const method of methods) {
+    for (const clothType of method.clothTypes || []) {
+      if (clothType && !seen.has(clothType)) {
+        seen.add(clothType);
+        clothTypes.push(clothType);
+      }
+    }
+  }
+  return clothTypes;
+}
+
+export function getPrintMethodsForCloth(methods: PrintMethod[], clothType: string) {
+  return methods
+    .filter((method) => method.isActive !== false)
+    .filter((method) => !method.clothTypes.length || method.clothTypes.includes(clothType))
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export function resolvePrintMethod(methods: PrintMethod[], clothType: string, key?: string) {
+  const compatible = getPrintMethodsForCloth(methods, clothType);
+  if (compatible.length === 0) return null;
+  return compatible.find((method) => method.key === key)
+    || compatible.find((method) => method.isDefault)
+    || compatible[0];
+}
+
 export type PrintProductionStatus =
   | "awaiting_payment"
   | "payment_confirmed"
@@ -255,22 +377,34 @@ export function groupDiscountPct(quantity: number, pricing: PrintPricingConfig) 
 export function calculatePrintUnitPrice(
   pricing: PrintPricingConfig,
   quantity: number,
-  opts?: { rush?: boolean; custom?: boolean; baseOverride?: number | null },
+  opts?: {
+    rush?: boolean;
+    custom?: boolean;
+    baseOverride?: number | null;
+    methodSurchargeMwk?: number;
+  },
 ) {
   const base = opts?.baseOverride ?? pricing.singleBasePriceMwk;
   const discount = groupDiscountPct(quantity, pricing);
-  const discounted = Math.round(base * (1 - discount / 100));
+  const baseDiscounted = Math.round(base * (1 - discount / 100));
+  const methodSurcharge = Math.max(0, opts?.methodSurchargeMwk ?? 0);
+  const discounted = baseDiscounted + methodSurcharge;
   const customFeePerOrder = opts?.custom ? pricing.customDesignFeeMwk : 0;
   const rushFeePerOrder = opts?.rush ? pricing.rushFeeMwk : 0;
   // per-order fees spread across quantity for unit display; line total uses exact math below.
   const perUnit = discounted + Math.round((customFeePerOrder + rushFeePerOrder) / Math.max(quantity, 1));
-  return { base, discount, discounted, perUnit };
+  return { base, discount, baseDiscounted, methodSurcharge, discounted, perUnit };
 }
 
 export function calculatePrintLineTotal(
   pricing: PrintPricingConfig,
   quantity: number,
-  opts?: { rush?: boolean; custom?: boolean; baseOverride?: number | null },
+  opts?: {
+    rush?: boolean;
+    custom?: boolean;
+    baseOverride?: number | null;
+    methodSurchargeMwk?: number;
+  },
 ) {
   const { discounted } = calculatePrintUnitPrice(pricing, quantity, opts);
   const customFee = opts?.custom ? pricing.customDesignFeeMwk : 0;
@@ -282,9 +416,13 @@ export function estimateCompletionDate(
   eventDate: string | undefined,
   pricing: PrintPricingConfig,
   rush: boolean,
+  productionDaysExtra = 0,
 ) {
   const start = new Date();
-  const days = rush ? Math.max(1, pricing.productionDaysMin - 1) : pricing.productionDaysMax;
+  const extraDays = Math.max(0, productionDaysExtra);
+  const days = rush
+    ? Math.max(1, pricing.productionDaysMin - 1 + extraDays)
+    : pricing.productionDaysMax + extraDays;
   const est = new Date(start);
   est.setDate(est.getDate() + days);
   if (eventDate) {

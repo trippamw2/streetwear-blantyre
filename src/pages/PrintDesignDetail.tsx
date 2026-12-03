@@ -26,6 +26,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMWK } from "@/data/products";
 import {
+  DEFAULT_PRINT_CLOTH_TYPE,
   MOMENT_FIELDS,
   PRINT_TSHIRT_COLOURS,
   PRINT_TSHIRT_SIZES,
@@ -34,11 +35,14 @@ import {
   calculatePrintLineTotal,
   calculatePrintUnitPrice,
   estimateCompletionDate,
+  getPrintClothTypes,
+  getPrintMethodsForCloth,
   getPrintMoment,
+  resolvePrintMethod,
   type PrintField,
   type PrintMomentKey,
 } from "@/data/sbPrintStudio";
-import { usePrintDesign, usePrintPricing } from "@/hooks/useSbPrintStudio";
+import { usePrintDesign, usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -58,12 +62,15 @@ const PrintDesignDetail = () => {
   const shareToken = searchParams.get("share");
   const { design, loading } = usePrintDesign(slug);
   const { pricing } = usePrintPricing();
+  const { methods } = usePrintMethods();
   const { add } = useCart();
   const { user } = useAuth();
 
   const [style, setStyle] = useState<string>(PRINT_TSHIRT_STYLES[0]);
   const [colour, setColour] = useState<string>(PRINT_TSHIRT_COLOURS[0]);
   const [size, setSize] = useState<string>(PRINT_TSHIRT_SIZES[2]);
+  const [clothType, setClothType] = useState<string>(DEFAULT_PRINT_CLOTH_TYPE);
+  const [printMethodKey, setPrintMethodKey] = useState<string>("");
   const [quantity, setQuantity] = useState(1);
   const [personalisation, setPersonalisation] = useState<Record<string, string>>({});
   const [eventDate, setEventDate] = useState("");
@@ -75,6 +82,16 @@ const PrintDesignDetail = () => {
 
   const moment = design ? getPrintMoment(design.momentKey) : undefined;
   const momentKey = (design?.momentKey || "other") as PrintMomentKey;
+
+  const clothTypes = useMemo(() => getPrintClothTypes(methods), [methods]);
+  const compatibleMethods = useMemo(
+    () => getPrintMethodsForCloth(methods, clothType),
+    [methods, clothType],
+  );
+  const selectedMethod = useMemo(
+    () => resolvePrintMethod(methods, clothType, printMethodKey),
+    [methods, clothType, printMethodKey],
+  );
 
   const fields = useMemo<PrintField[]>(() => {
     if (!design) return [];
@@ -105,6 +122,8 @@ const PrintDesignDetail = () => {
         setStyle(data.tshirt_style || PRINT_TSHIRT_STYLES[0]);
         setColour(data.tshirt_colour || PRINT_TSHIRT_COLOURS[0]);
         setSize(data.size || PRINT_TSHIRT_SIZES[2]);
+        setClothType(data.cloth_type || data.preview_snapshot?.clothType || DEFAULT_PRINT_CLOTH_TYPE);
+        setPrintMethodKey(data.print_method_key || data.preview_snapshot?.printMethodKey || "");
         setQuantity(data.quantity || 1);
         setPersonalisation((data.personalisation as Record<string, string>) || {});
         setRush(Boolean(data.preview_snapshot?.rush));
@@ -141,6 +160,8 @@ const PrintDesignDetail = () => {
         if (payload.style) setStyle(payload.style);
         if (payload.colour) setColour(payload.colour);
         if (payload.size) setSize(payload.size);
+        if (payload.clothType) setClothType(payload.clothType);
+        if (payload.printMethodKey) setPrintMethodKey(payload.printMethodKey);
         if (payload.quantity) setQuantity(payload.quantity);
         if (payload.personalisation) setPersonalisation(payload.personalisation);
         if (payload.eventDate) setEventDate(payload.eventDate);
@@ -176,15 +197,28 @@ const PrintDesignDetail = () => {
   );
 
   const effectiveQuantity = groupMode ? Math.max(groupList.length, 1) : quantity;
+
+  useEffect(() => {
+    if (selectedMethod && selectedMethod.key !== printMethodKey) {
+      setPrintMethodKey(selectedMethod.key);
+    }
+  }, [selectedMethod, printMethodKey]);
+
   const pricingOptions = {
     rush,
     custom: false,
     baseOverride: design?.basePriceMwk ?? null,
+    methodSurchargeMwk: selectedMethod?.priceAdjustmentMwk ?? 0,
   };
   const unitPricing = calculatePrintUnitPrice(pricing, effectiveQuantity, pricingOptions);
   const lineTotal = calculatePrintLineTotal(pricing, effectiveQuantity, pricingOptions);
   const averageUnit = Math.max(1, Math.round(lineTotal / effectiveQuantity));
-  const completion = estimateCompletionDate(eventDate || undefined, pricing, rush);
+  const completion = estimateCompletionDate(
+    eventDate || undefined,
+    pricing,
+    rush,
+    selectedMethod?.productionDaysExtra ?? 0,
+  );
   const requiredMissing = fields.filter(
     (field) => field.required && !String(personalisation[field.key] || "").trim(),
   );
@@ -228,6 +262,8 @@ const PrintDesignDetail = () => {
       style,
       colour,
       size,
+      clothType,
+      selectedMethod?.key || "method",
       JSON.stringify(personalisation),
       groupPeople.map((person) => person.name).join("|"),
       eventDate,
@@ -250,6 +286,10 @@ const PrintDesignDetail = () => {
           tshirtStyle: style,
           tshirtColour: colour,
           size,
+          clothType,
+          printMethodKey: selectedMethod?.key,
+          printMethodName: selectedMethod?.name,
+          methodSurchargeMwk: selectedMethod?.priceAdjustmentMwk ?? 0,
           personalisation,
           groupPeople: groupPeople.length > 1 ? groupPeople : undefined,
           eventDate: eventDate || undefined,
@@ -270,7 +310,7 @@ const PrintDesignDetail = () => {
     window.dispatchEvent(new Event("sb:cart-open"));
     toast({
       title: "Added to your bag",
-      description: `${design.name} · ${style} · ${colour} · ${size}${groupList.length > 1 ? ` · ${groupList.length} people` : ""}`,
+      description: `${design.name} · ${style} · ${colour} · ${size} · ${clothType} · ${selectedMethod?.name || "print method"}`,
     });
   };
 
@@ -291,6 +331,9 @@ const PrintDesignDetail = () => {
           style,
           colour,
           size,
+          clothType,
+          printMethodKey: selectedMethod?.key,
+          printMethodName: selectedMethod?.name,
           quantity: effectiveQuantity,
           personalisation,
           groupPeople: groupList.map((name) => ({ name })),
@@ -477,6 +520,72 @@ const PrintDesignDetail = () => {
                 </div>
               </div>
 
+                <div>
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-xl font-bold">Cloth & printing</h2>
+                      <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                        Choose the fabric first. We only show print methods that suit it.
+                      </p>
+                    </div>
+                    {selectedMethod && (
+                      <span className="bg-[#141414] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                        {selectedMethod.name}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-4">
+                    <Label className="text-xs font-semibold">Cloth type</Label>
+                    <select className={selectClass} value={clothType} onChange={(event) => setClothType(event.target.value)}>
+                      {clothTypes.map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    {compatibleMethods.map((method) => {
+                      const active = selectedMethod?.key === method.key;
+                      return (
+                        <button
+                          key={method.key}
+                          type="button"
+                          onClick={() => setPrintMethodKey(method.key)}
+                          className={cn(
+                            "w-full border p-4 text-left transition-colors",
+                            active ? "border-[#141414] bg-white" : "border-gray-300 bg-white hover:border-gray-500",
+                          )}
+                          aria-pressed={active}
+                        >
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <span className="flex items-center gap-2 text-sm font-bold">
+                              <span className={cn("flex h-4 w-4 items-center justify-center rounded-full border", active ? "border-[#141414] bg-[#141414] text-white" : "border-gray-300")}>
+                                {active && <Check className="h-2.5 w-2.5" />}
+                              </span>
+                              {method.name}
+                            </span>
+                            <span className="text-xs font-semibold text-gray-600">
+                              {method.priceAdjustmentMwk > 0 ? `+${formatMWK(method.priceAdjustmentMwk)} per tee` : "Included"}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{method.description}</p>
+                          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
+                            {method.clothTypes.length > 0 ? method.clothTypes.join(" · ") : "All cloth types"}
+                            {method.productionDaysExtra > 0 ? ` · +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
+                          </p>
+                        </button>
+                      );
+                    })}
+                    {compatibleMethods.length === 0 && (
+                      <div className="border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
+                        SB will confirm the best print method for this cloth on WhatsApp before production.
+                      </div>
+                    )}
+                  </div>
+                  <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
+                    Final blank and method are confirmed by SB before printing. Prices update with your selection.
+                  </p>
+                </div>
+
               <div className="border border-black/[0.08] bg-white p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
@@ -582,13 +691,19 @@ const PrintDesignDetail = () => {
               <div className="border border-black/[0.08] bg-white p-5">
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{effectiveQuantity} × {formatMWK(unitPricing.discounted)}</span>
-                    <span>{formatMWK(unitPricing.discounted * effectiveQuantity)}</span>
+                    <span className="text-gray-600">{effectiveQuantity} × {formatMWK(unitPricing.baseDiscounted)}</span>
+                    <span>{formatMWK(unitPricing.baseDiscounted * effectiveQuantity)}</span>
                   </div>
+                  {unitPricing.methodSurcharge > 0 && (
+                    <div className="flex justify-between text-gray-600">
+                      <span>{selectedMethod?.name || "Print method"} · {effectiveQuantity} × {formatMWK(unitPricing.methodSurcharge)}</span>
+                      <span>{formatMWK(unitPricing.methodSurcharge * effectiveQuantity)}</span>
+                    </div>
+                  )}
                   {unitPricing.discount > 0 && (
                     <div className="flex justify-between text-emerald-700">
                       <span>Group discount</span>
-                      <span>−{formatMWK(unitPricing.base * effectiveQuantity - unitPricing.discounted * effectiveQuantity)}</span>
+                      <span>−{formatMWK(unitPricing.base * effectiveQuantity - unitPricing.baseDiscounted * effectiveQuantity)}</span>
                     </div>
                   )}
                   {rush && (

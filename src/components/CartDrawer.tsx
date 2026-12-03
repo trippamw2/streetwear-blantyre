@@ -58,6 +58,8 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                         {i.print && (
                           <p className="mt-1 text-[11px] text-gray-500 leading-snug">
                             {i.print.tshirtStyle} · {i.print.tshirtColour} · {i.print.size}
+                            {i.print.clothType ? ` · ${i.print.clothType}` : ""}
+                            {i.print.printMethodName ? ` · ${i.print.printMethodName}` : ""}
                             {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` · ${i.print.groupPeople.length} people` : ""}
                           </p>
                         )}

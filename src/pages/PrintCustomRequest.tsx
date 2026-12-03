@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,10 +17,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMWK } from "@/data/products";
 import {
+  DEFAULT_PRINT_CLOTH_TYPE,
   PRINT_TSHIRT_COLOURS,
   buildPrintRequestRef,
+  getPrintClothTypes,
+  getPrintMethodsForCloth,
+  resolvePrintMethod,
 } from "@/data/sbPrintStudio";
-import { usePrintPricing } from "@/hooks/useSbPrintStudio";
+import { usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
 import { toast } from "@/hooks/use-toast";
 
 const selectClass =
@@ -30,6 +34,7 @@ const STYLES = ["Typographic", "Photo / illustration", "Minimal", "Something els
 
 const PrintCustomRequest = () => {
   const { pricing } = usePrintPricing();
+  const { methods } = usePrintMethods();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -38,6 +43,8 @@ const PrintCustomRequest = () => {
     wording: "",
     style: "",
     colour: "",
+    clothType: DEFAULT_PRINT_CLOTH_TYPE,
+    printMethodKey: "",
     quantity: 1,
     deadline: "",
     notes: "",
@@ -45,6 +52,22 @@ const PrintCustomRequest = () => {
   const [referenceFile, setReferenceFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [requestRef, setRequestRef] = useState<string | null>(null);
+
+  const clothTypes = useMemo(() => getPrintClothTypes(methods), [methods]);
+  const compatibleMethods = useMemo(
+    () => getPrintMethodsForCloth(methods, form.clothType),
+    [methods, form.clothType],
+  );
+  const selectedMethod = useMemo(
+    () => resolvePrintMethod(methods, form.clothType, form.printMethodKey),
+    [methods, form.clothType, form.printMethodKey],
+  );
+
+  useEffect(() => {
+    if (selectedMethod && selectedMethod.key !== form.printMethodKey) {
+      setForm((current) => ({ ...current, printMethodKey: selectedMethod.key }));
+    }
+  }, [selectedMethod, form.printMethodKey]);
 
   const update = (key: keyof typeof form, value: string | number) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -91,6 +114,9 @@ const PrintCustomRequest = () => {
         desired_wording: form.wording.trim(),
         preferred_style: form.style || null,
         tshirt_colour: form.colour || null,
+        cloth_type: form.clothType || null,
+        print_method_key: form.printMethodKey || null,
+        print_method_name: selectedMethod?.name || null,
         quantity: Math.max(1, Number(form.quantity) || 1),
         reference_image_url: referenceImageUrl,
         deadline_date: form.deadline || null,
@@ -222,6 +248,26 @@ const PrintCustomRequest = () => {
                       <option value="">SB can recommend</option>
                       {PRINT_TSHIRT_COLOURS.map((colour) => <option key={colour} value={colour}>{colour}</option>)}
                     </select>
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="custom-cloth" className="text-xs font-semibold">Cloth type</Label>
+                    <select id="custom-cloth" className={selectClass} value={form.clothType} onChange={(event) => update("clothType", event.target.value)}>
+                      {clothTypes.map((clothType) => <option key={clothType} value={clothType}>{clothType}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <Label htmlFor="custom-method" className="text-xs font-semibold">Printing method</Label>
+                    <select id="custom-method" className={selectClass} value={form.printMethodKey} onChange={(event) => update("printMethodKey", event.target.value)}>
+                      {compatibleMethods.length === 0 && <option value="">SB can recommend</option>}
+                      {compatibleMethods.map((method) => (
+                        <option key={method.key} value={method.key}>{method.name}</option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-[11px] leading-relaxed text-gray-500">
+                      {compatibleMethods.length} method{compatibleMethods.length === 1 ? "" : "s"} suit this cloth. SB confirms the final price in your quote.
+                    </p>
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">

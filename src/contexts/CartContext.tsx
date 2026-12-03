@@ -14,6 +14,10 @@ export interface CartPrintMeta {
   tshirtStyle: string;
   tshirtColour: string;
   size: string;
+  clothType?: string;
+  printMethodKey?: string;
+  printMethodName?: string;
+  methodSurchargeMwk?: number;
   personalisation: Record<string, string>;
   groupPeople?: Array<Record<string, string>>;
   eventDate?: string;
@@ -97,6 +101,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           rush: item.print?.rush,
           custom: item.print?.isCustom,
           baseOverride: item.print?.basePriceMwk ?? null,
+          methodSurchargeMwk: item.print?.methodSurchargeMwk ?? 0,
         });
         return {
           ...item,
