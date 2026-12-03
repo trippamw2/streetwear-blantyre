@@ -250,8 +250,11 @@ const Checkout = () => {
       const finalDiscount = Math.min(subtotal, promoDiscount + redeemedDiscount);
       const finalTotal = Math.max(0, subtotal - finalDiscount + deliveryFee);
 
-      // Create order
-      const { data: order, error } = await supabase.from("orders").insert({
+      // Create order. The id is generated here so signed-out customers never
+      // need SELECT permission on orders just to read the row back.
+      const orderId = crypto.randomUUID();
+      const { error } = await supabase.from("orders").insert({
+        id: orderId,
         user_id: user?.id,
         brand_id: SB_BRAND_ID,
         customer_name: formData.name,
@@ -265,10 +268,9 @@ const Checkout = () => {
         total_mwk: finalTotal,
         payment_method: paymentMethod,
         status: "new",
-      }).select().single();
+      });
 
       if (error) throw error;
-      const orderId = order.id;
 
       // Send order confirmation email
       try {
@@ -319,10 +321,7 @@ const Checkout = () => {
         if (printError) {
           // A race can still exhaust stock between the check and reservation.
           // Keep an auditable cancelled order instead of an unpaid print order.
-          await supabase
-            .from("orders")
-            .update({ status: "cancelled", notes: `${formData.deliveryNote}\nPrint Studio reservation failed: ${printError.message}` })
-            .eq("id", orderId);
+          await (supabase as any).rpc("cancel_sb_print_checkout_order", { p_order_id: orderId });
           throw printError;
         }
       }
