@@ -14,14 +14,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Edit, Layers, Loader2, Plus, Trash2 } from "lucide-react";
+import { Edit, Layers, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import {
+  getLimitedEligibility,
+  isLimitedOrDropProduct,
+} from "@/lib/limitedProducts";
 
 type CollectionRow = Database["public"]["Tables"]["sb_collections"]["Row"];
 type MembershipRow = Database["public"]["Tables"]["sb_collection_products"]["Row"];
 type ProductOption = Pick<
   Database["public"]["Tables"]["products"]["Row"],
-  "id" | "name" | "sku" | "category" | "image"
+  "id" | "name" | "sku" | "category" | "image" | "is_active" | "stock_quantity" | "limited_drop" | "release_date"
 >;
 
 interface CollectionForm {
@@ -32,6 +36,7 @@ interface CollectionForm {
   hero_image: string;
   release_date: string;
   limited_drop: boolean;
+  limited_only: boolean;
   is_active: boolean;
   is_featured: boolean;
   sort_order: number;
@@ -46,6 +51,7 @@ const emptyForm: CollectionForm = {
   hero_image: "",
   release_date: "",
   limited_drop: false,
+  limited_only: true,
   is_active: true,
   is_featured: false,
   sort_order: 0,
@@ -77,6 +83,7 @@ const SbCollections = () => {
   const [editing, setEditing] = useState<CollectionRow | null>(null);
   const [form, setForm] = useState<CollectionForm>(emptyForm);
   const [productSearch, setProductSearch] = useState("");
+  const [pickerLimitedOnly, setPickerLimitedOnly] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -99,7 +106,7 @@ const SbCollections = () => {
         .order("sort_order", { ascending: true }),
       supabase
         .from("products")
-        .select("id, name, sku, category, image")
+        .select("id, name, sku, category, image, is_active, stock_quantity, limited_drop, release_date")
         .eq("brand_id", SB_BRAND_ID)
         .order("name", { ascending: true }),
     ]);
@@ -128,21 +135,44 @@ const SbCollections = () => {
     return counts;
   }, [memberships]);
 
+  const eligibleProductIds = useMemo(() => {
+    const ids = new Set<string>();
+    products.forEach((product) => {
+      if (isLimitedOrDropProduct(product)) ids.add(product.id);
+    });
+    return ids;
+  }, [products]);
+
   const visibleProducts = useMemo(() => {
     const query = productSearch.trim().toLowerCase();
-    if (!query) return products;
-    return products.filter(
-      (product) =>
-        product.name.toLowerCase().includes(query) ||
-        (product.sku || "").toLowerCase().includes(query),
-    );
-  }, [products, productSearch]);
+    let list = products;
+    if (query) {
+      list = list.filter(
+        (product) =>
+          product.name.toLowerCase().includes(query) ||
+          (product.sku || "").toLowerCase().includes(query) ||
+          (product.category || "").toLowerCase().includes(query),
+      );
+    }
+    if (pickerLimitedOnly) {
+      list = list.filter((product) => eligibleProductIds.has(product.id));
+    }
+    if (form.limited_only) {
+      list = [...list].sort((a, b) => {
+        const aEligible = eligibleProductIds.has(a.id) ? 0 : 1;
+        const bEligible = eligibleProductIds.has(b.id) ? 0 : 1;
+        return aEligible - bEligible || a.name.localeCompare(b.name);
+      });
+    }
+    return list;
+  }, [products, productSearch, pickerLimitedOnly, form.limited_only, eligibleProductIds]);
 
   const productName = (id: string) => products.find((product) => product.id === id)?.name || "Unknown product";
 
   const openDialog = (row?: CollectionRow) => {
     setEditing(row || null);
     setProductSearch("");
+    setPickerLimitedOnly(false);
     setForm(
       row
         ? {
@@ -153,6 +183,7 @@ const SbCollections = () => {
             hero_image: row.hero_image || "",
             release_date: row.release_date || "",
             limited_drop: row.limited_drop,
+            limited_only: row.limited_only,
             is_active: row.is_active,
             is_featured: row.is_featured,
             sort_order: row.sort_order,
@@ -171,10 +202,12 @@ const SbCollections = () => {
       setEditing(null);
       setForm(emptyForm);
       setProductSearch("");
+      setPickerLimitedOnly(false);
     }
   };
 
   const toggleProduct = (id: string) => {
+    if (form.limited_only && !eligibleProductIds.has(id)) return;
     setForm((previous) => ({
       ...previous,
       productIds: previous.productIds.includes(id)
@@ -200,6 +233,7 @@ const SbCollections = () => {
         hero_image: form.hero_image.trim() || null,
         release_date: form.release_date || null,
         limited_drop: form.limited_drop,
+        limited_only: form.limited_only,
         is_active: form.is_active,
         is_featured: form.is_featured,
         sort_order: form.sort_order,
@@ -245,17 +279,29 @@ const SbCollections = () => {
       }
 
       if (form.productIds.length > 0) {
-        const { error: insertError } = await supabase.from("sb_collection_products").insert(
-          form.productIds.map((productId, index) => ({
-            brand_id: SB_BRAND_ID,
-            collection_id: collectionId,
-            product_id: productId,
-            sort_order: index,
-          })),
-        );
-        if (insertError) {
-          toast({ title: "Error adding products to collection", description: insertError.message, variant: "destructive" });
-          return;
+        const selectedProductIds = form.limited_only
+          ? form.productIds.filter((id) => eligibleProductIds.has(id))
+          : form.productIds;
+        const removedCount = form.productIds.length - selectedProductIds.length;
+        if (removedCount > 0) {
+          toast({
+            title: "Limited pieces only",
+            description: `${removedCount} regular ${removedCount === 1 ? "piece was" : "pieces were"} left out. Turn off limited only to keep them.`,
+          });
+        }
+        if (selectedProductIds.length > 0) {
+          const { error: insertError } = await supabase.from("sb_collection_products").insert(
+            selectedProductIds.map((productId, index) => ({
+              brand_id: SB_BRAND_ID,
+              collection_id: collectionId,
+              product_id: productId,
+              sort_order: index,
+            })),
+          );
+          if (insertError) {
+            toast({ title: "Error adding products to collection", description: insertError.message, variant: "destructive" });
+            return;
+          }
         }
       }
 
@@ -441,35 +487,157 @@ const SbCollections = () => {
                 </div>
               </div>
 
+              <label
+                htmlFor="sb-collection-limited-only"
+                className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4"
+              >
+                <input
+                  id="sb-collection-limited-only"
+                  type="checkbox"
+                  checked={form.limited_only}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    setForm((previous) => {
+                      const nextIds = next
+                        ? previous.productIds.filter((id) => eligibleProductIds.has(id))
+                        : previous.productIds;
+                      const removed = previous.productIds.length - nextIds.length;
+                      if (removed > 0) {
+                        toast({
+                          title: "Limited pieces only",
+                          description: `${removed} regular ${removed === 1 ? "piece was" : "pieces were"} removed from the selection.`,
+                        });
+                      }
+                      return { ...previous, limited_only: next, productIds: nextIds };
+                    });
+                  }}
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-primary"
+                />
+                <span className="space-y-1">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                    Limited & drop pieces only
+                  </span>
+                  <span className="block text-xs leading-relaxed text-gray-600">
+                    Only products flagged as a limited drop, or released in the last 30 days,
+                    can join this collection. Turn this off to allow any piece.
+                  </span>
+                  <span className="block text-[11px] font-medium text-gray-500">
+                    {eligibleProductIds.size} of {products.length} pieces currently qualify.
+                  </span>
+                </span>
+              </label>
+
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <Label>Products ({form.productIds.length} selected)</Label>
-                  <span className="text-xs text-gray-400">Select one or more products</span>
+                  <span className="text-xs text-gray-400">
+                    {form.limited_only
+                      ? `${eligibleProductIds.size} limited or recent pieces available`
+                      : "Select one or more products"}
+                  </span>
                 </div>
                 <Input
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
-                  placeholder="Search products by name or SKU..."
+                  placeholder="Search products by name, SKU or category..."
                 />
-                <div className="max-h-56 overflow-y-auto rounded-md border divide-y">
-                  {visibleProducts.map((product) => (
-                    <label
-                      key={product.id}
-                      className="flex items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50 cursor-pointer"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={form.productIds.includes(product.id)}
-                        onChange={() => toggleProduct(product.id)}
-                        className="h-4 w-4 rounded border-gray-300 accent-primary"
-                      />
-                      <span className="flex-1 truncate">{product.name}</span>
-                      <span className="text-xs text-gray-400 font-mono">{product.sku || product.category || "-"}</span>
-                    </label>
-                  ))}
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPickerLimitedOnly(false)}
+                    className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+                      pickerLimitedOnly
+                        ? "border-gray-200 bg-white text-gray-600 hover:border-primary/40"
+                        : "border-primary bg-primary text-white"
+                    }`}
+                  >
+                    All pieces
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPickerLimitedOnly(true)}
+                    className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+                      pickerLimitedOnly
+                        ? "border-primary bg-primary text-white"
+                        : "border-gray-200 bg-white text-gray-600 hover:border-primary/40"
+                    }`}
+                  >
+                    <Sparkles className="h-3 w-3" /> Limited &amp; drops ({eligibleProductIds.size})
+                  </button>
+                </div>
+                <div className="max-h-64 overflow-y-auto rounded-md border divide-y">
+                  {visibleProducts.map((product) => {
+                    const eligibility = getLimitedEligibility(product);
+                    const blocked = form.limited_only && !eligibility.eligible;
+                    const checked = form.productIds.includes(product.id);
+                    const inStock = Number(product.stock_quantity ?? 0) > 0;
+                    return (
+                      <label
+                        key={product.id}
+                        className={`flex items-center gap-3 px-3 py-2 text-sm ${
+                          blocked ? "cursor-not-allowed bg-gray-50/70" : "cursor-pointer hover:bg-gray-50"
+                        }`}
+                        title={blocked ? "Only limited or recent drop pieces can be added." : undefined}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={blocked}
+                          onChange={() => toggleProduct(product.id)}
+                          className="h-4 w-4 rounded border-gray-300 accent-primary disabled:opacity-40"
+                        />
+                        <span className="h-9 w-9 shrink-0 overflow-hidden rounded bg-gray-100">
+                          {product.image ? (
+                            <img
+                              src={product.image}
+                              alt=""
+                              className="h-full w-full object-cover object-top"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center text-[9px] font-bold text-gray-400">
+                              SB
+                            </span>
+                          )}
+                        </span>
+                        <span className={`min-w-0 flex-1 ${blocked ? "opacity-60" : ""}`}>
+                          <span className="block truncate font-medium text-gray-900">{product.name}</span>
+                          <span className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-gray-500">
+                            <span className="font-mono">{product.sku || product.category || "-"}</span>
+                            {product.is_active === false && (
+                              <span className="rounded bg-gray-200 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-gray-600">
+                                Archived
+                              </span>
+                            )}
+                            {!inStock && (
+                              <span className="rounded bg-amber-100 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-amber-700">
+                                Sold out
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                            eligibility.label === "Limited drop"
+                              ? "bg-gray-900 text-white"
+                              : eligibility.eligible
+                                ? "bg-primary/10 text-primary"
+                                : "bg-gray-100 text-gray-500"
+                          }`}
+                        >
+                          {eligibility.label}
+                        </span>
+                      </label>
+                    );
+                  })}
                   {visibleProducts.length === 0 && (
                     <div className="px-3 py-6 text-center text-sm text-gray-500">
-                      {products.length === 0 ? "No products found for this brand." : "No products match your search."}
+                      {products.length === 0
+                        ? "No products found for this brand."
+                        : pickerLimitedOnly
+                          ? "No limited or recent drop pieces match your search."
+                          : "No products match your search."}
                     </div>
                   )}
                 </div>
@@ -530,7 +698,8 @@ const SbCollections = () => {
                     {row.is_active && <span className="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-700">Active</span>}
                     {row.is_featured && <span className="px-2 py-0.5 rounded-full text-xs bg-blue-100 text-blue-700">Featured</span>}
                     {row.limited_drop && <span className="px-2 py-0.5 rounded-full text-xs bg-orange-100 text-orange-700">Limited</span>}
-                    {!row.is_active && !row.is_featured && !row.limited_drop && (
+                    {row.limited_only && <span className="px-2 py-0.5 rounded-full text-xs bg-gray-900 text-white">Limited only</span>}
+                    {!row.is_active && !row.is_featured && !row.limited_drop && !row.limited_only && (
                       <span className="text-gray-400">-</span>
                     )}
                   </div>

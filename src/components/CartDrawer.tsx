@@ -5,12 +5,18 @@ import { useCart } from "@/contexts/CartContext";
 import { useDeliverySettings } from "@/hooks/useDeliverySettings";
 import { formatMWK } from "@/data/products";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
   const { items, subtotal, deliveryFee, total, count, setQuantity, remove } = useCart();
   const { settings } = useDeliverySettings();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openCart = () => setOpen(true);
+    window.addEventListener("sb:cart-open", openCart);
+    return () => window.removeEventListener("sb:cart-open", openCart);
+  }, []);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -83,6 +89,20 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
 
             {/* Footer - Pinned at bottom */}
             <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0">
+              {items.length > 0 && subtotal < settings.freeDeliveryThreshold && (
+                <div>
+                  <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all duration-500"
+                      style={{ width: `${Math.min(100, (subtotal / settings.freeDeliveryThreshold) * 100)}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 text-[11px] text-gray-600">
+                    Add <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
+                    more for free delivery
+                  </p>
+                </div>
+              )}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-500">Subtotal</span>

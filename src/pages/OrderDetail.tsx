@@ -143,6 +143,33 @@ const OrderDetailPage = () => {
           </div>
         )}
 
+        {paymentNotice?.tone === "success" && (
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <Check className="h-5 w-5" />
+              </span>
+              <p className="font-display font-bold text-lg text-emerald-900">
+                Payment received. Order confirmed.
+              </p>
+            </div>
+            <p className="text-sm text-emerald-800">
+              Order <span className="font-bold">#{order.id.slice(0, 8).toUpperCase()}</span> is confirmed and being packed.
+              We will keep you posted as it moves through dispatch.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm">
+                <Link to="/orders">Track my orders</Link>
+              </Button>
+              <Button asChild variant="whatsapp" size="sm">
+                <a href={buildWhatsAppLink(`Hi SB, I just paid for order #${order.id.slice(0, 8).toUpperCase()}. Here is my confirmation.`)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" /> WhatsApp confirmation
+                </a>
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* Tracker */}
         {order.status !== "cancelled" && (
           <div>
@@ -176,7 +203,25 @@ const OrderDetailPage = () => {
           ))}
           <div className="flex justify-between pt-3">
             <span className="text-muted-foreground">Total</span>
-            <span className="font-display font-bold text-xl text-gradient">{formatMWK(order.total_mwk)}</span>
+            <span className="font-display font-bold text-xl">{formatMWK(order.total_mwk)}</span>
+          </div>
+          <div className="space-y-1 border-t border-border/60 pt-3 text-sm">
+            <div className="flex justify-between text-muted-foreground">
+              <span>Subtotal</span>
+              <span>{formatMWK(order.subtotal_mwk)}</span>
+            </div>
+            {order.delivery_fee_mwk > 0 && (
+              <div className="flex justify-between text-muted-foreground">
+                <span>Delivery</span>
+                <span>{formatMWK(order.delivery_fee_mwk)}</span>
+              </div>
+            )}
+            {(order.discount_mwk || 0) > 0 && (
+              <div className="flex justify-between text-emerald-600">
+                <span>Discount{order.promo_code ? ` (${order.promo_code})` : ""}</span>
+                <span>-{formatMWK(order.discount_mwk || 0)}</span>
+              </div>
+            )}
           </div>
         </div>
 

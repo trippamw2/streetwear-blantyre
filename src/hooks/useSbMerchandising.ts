@@ -126,6 +126,7 @@ export function useSbMerchandising() {
         isFeatured: row.is_featured,
         releaseDate: row.release_date,
         limitedDrop: row.limited_drop,
+        limitedOnly: row.limited_only,
         sortOrder: row.sort_order,
         productIds: (collectionProductsRes.data || [])
           .filter((item) => item.collection_id === row.id)

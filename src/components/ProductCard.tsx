@@ -47,6 +47,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
     add({ productKey: `${product.id}-${selectedType}`, productId: product.id, name: fullName, price: finalPrice, image: product.image });
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1600);
+    window.dispatchEvent(new CustomEvent("sb:cart-open"));
     toast({ title: "Added to bag", description: fullName });
   };
 

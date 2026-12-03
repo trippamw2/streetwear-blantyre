@@ -58,7 +58,7 @@ export const Navbar = () => {
     e.preventDefault();
     const q = searchQuery.trim();
     if (!q) return;
-    navigate(`/shop?search=${encodeURIComponent(q)}`);
+    navigate(`/shop?q=${encodeURIComponent(q)}`);
     setSearchQuery("");
     setSearchOpen(false);
     setMobileOpen(false);

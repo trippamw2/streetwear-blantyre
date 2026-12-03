@@ -14,8 +14,9 @@ import { useReferral } from "@/hooks/useReferral";
 import { DeliveryOptions } from "@/components/DeliveryOptions";
 import { StorefrontTrustStrip } from "@/components/StorefrontTrustStrip";
 import { type DeliveryOption } from "@/lib/deliveryRules";
+import { getDeliveryOptions, FREE_DELIVERY_THRESHOLD } from "@/lib/deliveryRules";
 import { buildSbPaymentRef } from "@/lib/paymentRefs";
-import { ArrowLeft, Loader2, CreditCard, Zap, Gift } from "lucide-react";
+import { ArrowLeft, Check, Loader2, CreditCard, Zap, Gift, ShoppingBag, Truck } from "lucide-react";
 import { SB_BRAND_ID } from "@/lib/adminBrand";
 
 const Checkout = () => {
@@ -35,12 +36,13 @@ const Checkout = () => {
     };
   });
   const [selectedDelivery, setSelectedDelivery] = useState<DeliveryOption | null>(null);
-  const paymentMethod = "paychangu";
   const [submitting, setSubmitting] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState<{ code: string; discount: number } | null>(null);
   const [usePoints, setUsePoints] = useState(false);
   const [stockMap, setStockMap] = useState<Map<string, number>>(new Map());
+  const [step, setStep] = useState(0);
+  const paymentMethod = "paychangu";
 
   // Fetch inventory for cart items
   useEffect(() => {
@@ -78,6 +80,28 @@ const Checkout = () => {
    
   const totalDiscount = promoDiscount + loyaltyDiscount;
   const total = subtotal - totalDiscount + deliveryFee;
+
+  const readyToPay = Boolean(
+    (formData.name || "").trim() &&
+      (formData.phone || "").trim() &&
+      (formData.location || "").trim() &&
+      selectedDelivery,
+  );
+  const currentStep = items.length === 0 ? 0 : readyToPay ? 2 : 1;
+
+  // Keep the chosen delivery option valid as the location / basket change.
+  useEffect(() => {
+    if (items.length === 0) return;
+    const trimmed = (formData.location || "").trim();
+    if (trimmed.length < 3) return;
+    const options = getDeliveryOptions(trimmed, subtotal);
+    const available = options.filter((option) => option.isAvailable);
+    if (available.length === 0) return;
+    setSelectedDelivery((prev) => {
+      const prevStillValid = Boolean(prev && available.some((option) => option.id === prev.id));
+      return prevStillValid ? prev : available[0];
+    });
+  }, [formData.location, items.length, subtotal]);
 
   const applyPromo = async (code?: string) => {
     const promoToApply = code || promoCode;
@@ -123,6 +147,14 @@ const Checkout = () => {
     const cleanPhone = formData.phone.replace(/[^0-9]/g, "");
     if (cleanPhone.length < 7) {
       toast({ title: "Enter a valid phone number", description: "At least 7 digits (e.g., 888000000)", variant: "destructive" });
+      return;
+    }
+    if (!selectedDelivery) {
+      toast({
+        title: "Choose your delivery",
+        description: "Pick a delivery option to complete the order.",
+        variant: "destructive",
+      });
       return;
     }
 
@@ -278,6 +310,35 @@ const Checkout = () => {
       </Link>
 
       <h1 className="font-display font-bold text-2xl sm:text-3xl mb-6 text-gray-900">Checkout</h1>
+
+      {items.length > 0 && (
+        <ol className="mb-8" aria-label="Checkout progress">
+          {(["Bag", "Delivery & details", "Payment"] as const).map((label, index) => {
+            const state = index < currentStep ? "done" : index === currentStep ? "active" : "todo";
+            return (
+              <li key={label} className="flex items-center gap-2">
+                <div className="flex flex-1 items-center gap-2">
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
+                      state === "done"
+                        ? "border-gray-900 bg-gray-900 text-white"
+                        : state === "active"
+                          ? "border-gray-900 bg-white text-gray-900"
+                          : "border-gray-200 bg-white text-gray-400"
+                    }`}
+                  >
+                    {state === "done" ? <Check className="h-4 w-4" /> : index + 1}
+                  </span>
+                  <span className={`text-[10px] font-bold uppercase tracking-[0.14em] ${state === "todo" ? "text-gray-400" : "text-gray-900"}`}>
+                    {label}
+                  </span>
+                </div>
+                {index < 2 && <span className={`h-px flex-1 ${index < currentStep ? "bg-gray-900" : "bg-gray-200"}`} aria-hidden="true" />}
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Contact Info */}
@@ -476,16 +537,18 @@ const Checkout = () => {
           <p>14 day size exchange. 30 day quality cover. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
         </div>
 
-        <Button 
-          type="submit" 
-          disabled={submitting}
-          variant="hero"
-          className="w-full py-3 text-base"
-        >
-          {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : (
-            <> Pay Now <Zap className="h-5 w-5 ml-2" /></>
-          )}
-        </Button>
+        <div className="sticky bottom-0 z-10 mt-6 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:p-4">
+          <Button
+            type="submit"
+            disabled={submitting}
+            variant="hero"
+            className="w-full py-3 text-base"
+          >
+            {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : (
+              <> Pay Now <Zap className="h-5 w-5 ml-2" /></>
+            )}
+          </Button>
+        </div>
       </form>
     </div>
   );

@@ -103,6 +103,7 @@ export interface SbCollection {
   isFeatured: boolean;
   releaseDate: string | null;
   limitedDrop: boolean;
+  limitedOnly: boolean;
   sortOrder: number;
   productIds: string[];
 }

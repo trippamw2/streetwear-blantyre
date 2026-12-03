@@ -4453,6 +4453,7 @@ export type Database = {
           is_featured: boolean
           kind: string
           limited_drop: boolean
+          limited_only: boolean
           name: string
           release_date: string | null
           slug: string
@@ -4469,6 +4470,7 @@ export type Database = {
           is_featured?: boolean
           kind?: string
           limited_drop?: boolean
+          limited_only?: boolean
           name: string
           release_date?: string | null
           slug: string
@@ -4485,6 +4487,7 @@ export type Database = {
           is_featured?: boolean
           kind?: string
           limited_drop?: boolean
+          limited_only?: boolean
           name?: string
           release_date?: string | null
           slug?: string
