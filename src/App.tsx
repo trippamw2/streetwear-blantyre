@@ -76,11 +76,17 @@ const Collections = lazy(() => import("./pages/Collections"));
 const CollectionDetail = lazy(() => import("./pages/CollectionDetail"));
 const Looks = lazy(() => import("./pages/Looks"));
 const LookDetail = lazy(() => import("./pages/LookDetail"));
+const PrintStudio = lazy(() => import("./pages/PrintStudio"));
+const PrintMomentPage = lazy(() => import("./pages/PrintMomentPage"));
+const PrintDesignDetail = lazy(() => import("./pages/PrintDesignDetail"));
+const PrintCustomRequest = lazy(() => import("./pages/PrintCustomRequest"));
+const PrintSharedDesign = lazy(() => import("./pages/PrintSharedDesign"));
 const AdminSbProductTypes = lazy(() => import("./pages/admin/SbProductTypes"));
 const AdminSbCollections = lazy(() => import("./pages/admin/SbCollections"));
 const AdminSbLooks = lazy(() => import("./pages/admin/SbLooks"));
 const AdminSbCampaigns = lazy(() => import("./pages/admin/SbCampaigns"));
 const AdminSbStorefront = lazy(() => import("./pages/admin/SbStorefront"));
+const AdminSbPrintStudio = lazy(() => import("./pages/admin/SbPrintStudio"));
 const AdminSbAnalytics = lazy(() => import("./pages/admin/SbAnalytics"));
 const AdminSbReturns = lazy(() => import("./pages/admin/SbReturns"));
 const Scan = lazy(() => import("./pages/Scan"));
@@ -227,6 +233,11 @@ const App = () => {
                         <Route path="/collections/:slug" element={<CollectionDetail />} />
                         <Route path="/looks" element={<Looks />} />
                         <Route path="/looks/:slug" element={<LookDetail />} />
+                        <Route path="/print-studio" element={<PrintStudio />} />
+                        <Route path="/print-studio/custom" element={<PrintCustomRequest />} />
+                        <Route path="/print-studio/shared/:token" element={<PrintSharedDesign />} />
+                        <Route path="/print-studio/design/:slug" element={<PrintDesignDetail />} />
+                        <Route path="/print-studio/:momentKey" element={<PrintMomentPage />} />
                         <Route path="/stories" element={<Editorial />} />
                         <Route path="/stories/:slug" element={<EditorialPost />} />
                       </Route>
@@ -287,6 +298,7 @@ const App = () => {
                         <Route path="looks" element={<AdminSbLooks />} />
                         <Route path="campaigns" element={<AdminSbCampaigns />} />
                         <Route path="storefront" element={<AdminSbStorefront />} />
+                        <Route path="print-studio" element={<AdminSbPrintStudio />} />
                       </Route>
                     )}
 

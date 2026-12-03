@@ -1,0 +1,309 @@
+import { SB_BRAND_ID } from "@/data/sbArchitecture";
+
+export const SB_PRINT_BRAND_ID = SB_BRAND_ID;
+
+export type PrintMomentKey =
+  | "birthday"
+  | "anniversary"
+  | "wedding"
+  | "baby"
+  | "graduation"
+  | "friends"
+  | "sports"
+  | "other";
+
+export interface PrintMoment {
+  key: PrintMomentKey;
+  emoji: string;
+  label: string;
+  headline: string;
+  description: string;
+  cta: string;
+  cardTone: string;
+}
+
+export const PRINT_MOMENTS: PrintMoment[] = [
+  {
+    key: "birthday",
+    emoji: "🎂",
+    label: "Birthday",
+    headline: "Make their birthday unforgettable.",
+    description:
+      "Personalised birthday T-shirts, age designs, names, birthday crews and matching shirts.",
+    cta: "Shop Birthday Designs",
+    cardTone: "from-[#102C54] to-[#1a3f73]",
+  },
+  {
+    key: "anniversary",
+    emoji: "❤️",
+    label: "Anniversary",
+    headline: "Some dates deserve to be worn.",
+    description:
+      "Couple T-shirts, names, dates, relationship designs and personalised romantic pieces.",
+    cta: "Shop Anniversary Designs",
+    cardTone: "from-[#2a1f2f] to-[#102C54]",
+  },
+  {
+    key: "wedding",
+    emoji: "💍",
+    label: "Wedding",
+    headline: "One day. One crew. One story.",
+    description:
+      "Bride, groom, bridesmaids, groomsmen, family and wedding crew T-shirts.",
+    cta: "Shop Wedding Designs",
+    cardTone: "from-[#1f2937] to-[#102C54]",
+  },
+  {
+    key: "baby",
+    emoji: "👶",
+    label: "Baby",
+    headline: "Small moments. Big memories.",
+    description:
+      "Baby shower, mum-to-be, dad-to-be, newborn and first-birthday designs.",
+    cta: "Shop Baby Designs",
+    cardTone: "from-[#334155] to-[#102C54]",
+  },
+  {
+    key: "graduation",
+    emoji: "🎓",
+    label: "Graduation",
+    headline: "You earned the moment. Wear it.",
+    description:
+      "Graduate names, degree/programme, graduation year and class designs.",
+    cta: "Shop Graduation Designs",
+    cardTone: "from-[#111827] to-[#102C54]",
+  },
+  {
+    key: "friends",
+    emoji: "👯",
+    label: "Friends/Group",
+    headline: "Your people. Your identity.",
+    description:
+      "Friendship groups, trips, reunions, squads and matching group T-shirts.",
+    cta: "Shop Group Designs",
+    cardTone: "from-[#102C54] to-[#0f172a]",
+  },
+  {
+    key: "sports",
+    emoji: "⚽",
+    label: "Sports",
+    headline: "Represent your team.",
+    description:
+      "Team shirts, supporter designs, player numbers, names and sports groups.",
+    cta: "Shop Sports Designs",
+    cardTone: "from-[#0f172a] to-[#102C54]",
+  },
+  {
+    key: "other",
+    emoji: "✨",
+    label: "Other",
+    headline: "Your idea. Our craft.",
+    description:
+      "Describe any other occasion and request a custom design made for your moment.",
+    cta: "Request Custom Design",
+    cardTone: "from-[#1e293b] to-[#102C54]",
+  },
+];
+
+export const getPrintMoment = (key: string) =>
+  PRINT_MOMENTS.find((moment) => moment.key === key);
+
+export interface PrintField {
+  key: string;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  type?: "text" | "date" | "number" | "select";
+  options?: string[];
+}
+
+export const MOMENT_FIELDS: Record<PrintMomentKey, PrintField[]> = {
+  birthday: [
+    { key: "name", label: "Name", placeholder: "e.g. Tadiwa", required: true },
+    { key: "age", label: "Age", placeholder: "e.g. 25", type: "number" },
+    { key: "date", label: "Birthday date", type: "date" },
+    { key: "message", label: "Optional message", placeholder: "Short message" },
+  ],
+  anniversary: [
+    { key: "name1", label: "Name 1", placeholder: "First name", required: true },
+    { key: "name2", label: "Name 2", placeholder: "Second name", required: true },
+    { key: "date", label: "Date", type: "date" },
+    { key: "message", label: "Optional message", placeholder: "Short message" },
+  ],
+  wedding: [
+    { key: "bride", label: "Bride name", placeholder: "Bride name" },
+    { key: "groom", label: "Groom name", placeholder: "Groom name" },
+    { key: "date", label: "Wedding date", type: "date" },
+    {
+      key: "role",
+      label: "Role",
+      type: "select",
+      options: ["Bride", "Groom", "Bridesmaid", "Groomsman", "Guest", "Family"],
+    },
+  ],
+  baby: [
+    { key: "name", label: "Name", placeholder: "Name or family name" },
+    { key: "date", label: "Date", type: "date" },
+    {
+      key: "role",
+      label: "Role",
+      type: "select",
+      options: ["Mum-to-be", "Dad-to-be", "Newborn", "Family", "Guest"],
+    },
+    { key: "message", label: "Optional message", placeholder: "Short message" },
+  ],
+  graduation: [
+    { key: "name", label: "Graduate name", placeholder: "Full name", required: true },
+    { key: "programme", label: "Degree / programme", placeholder: "e.g. BSc Computer Science" },
+    { key: "school", label: "University / school", placeholder: "School name" },
+    { key: "year", label: "Graduation year", placeholder: "2027", type: "number" },
+  ],
+  friends: [
+    { key: "group", label: "Group / crew name", placeholder: "e.g. The Squad", required: true },
+    { key: "date", label: "Date / year", placeholder: "2026" },
+    { key: "message", label: "Optional message", placeholder: "Short message" },
+  ],
+  sports: [
+    { key: "team", label: "Team name", placeholder: "Team name", required: true },
+    { key: "player", label: "Player name", placeholder: "Player name" },
+    { key: "number", label: "Number", placeholder: "10", type: "number" },
+    { key: "slogan", label: "Optional slogan", placeholder: "Short slogan" },
+  ],
+  other: [
+    { key: "occasion", label: "Occasion", placeholder: "What's the moment?", required: true },
+    { key: "message", label: "What should it say?", placeholder: "Wording / idea", required: true },
+  ],
+};
+
+export const PRINT_TSHIRT_STYLES = ["Standard", "Oversized"] as const;
+export const PRINT_TSHIRT_COLOURS = ["Black", "White", "Navy", "Sand"] as const;
+export const PRINT_TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+
+export type PrintProductionStatus =
+  | "awaiting_payment"
+  | "payment_confirmed"
+  | "design_confirmed"
+  | "in_production"
+  | "quality_check"
+  | "ready"
+  | "collected"
+  | "delivered"
+  | "completed";
+
+export const PRINT_PRODUCTION_STEPS: { key: PrintProductionStatus; label: string }[] = [
+  { key: "awaiting_payment", label: "Awaiting Payment" },
+  { key: "payment_confirmed", label: "Payment Confirmed" },
+  { key: "design_confirmed", label: "Design Confirmed" },
+  { key: "in_production", label: "In Production" },
+  { key: "quality_check", label: "Quality Check" },
+  { key: "ready", label: "Ready" },
+  { key: "collected", label: "Collected/Delivered" },
+  { key: "completed", label: "Completed" },
+];
+
+export const PRINT_REQUEST_STATUSES = [
+  "new",
+  "reviewing",
+  "quoted",
+  "approved",
+  "in_production",
+  "completed",
+  "declined",
+] as const;
+
+export type PrintRequestStatus = (typeof PRINT_REQUEST_STATUSES)[number];
+
+export interface PrintPricingConfig {
+  singleBasePriceMwk: number;
+  blankTshirtCostMwk: number;
+  printingCostMwk: number;
+  designSetupFeeMwk: number;
+  personalisationFeeMwk: number;
+  rushFeeMwk: number;
+  deliveryFeeMwk: number;
+  groupDiscount5PlusPct: number;
+  groupDiscount10PlusPct: number;
+  groupDiscount20PlusPct: number;
+  customDesignFeeMwk: number;
+  productionDaysMin: number;
+  productionDaysMax: number;
+}
+
+export const DEFAULT_PRINT_PRICING: PrintPricingConfig = {
+  singleBasePriceMwk: 18000,
+  blankTshirtCostMwk: 8000,
+  printingCostMwk: 5000,
+  designSetupFeeMwk: 0,
+  personalisationFeeMwk: 0,
+  rushFeeMwk: 5000,
+  deliveryFeeMwk: 2500,
+  groupDiscount5PlusPct: 5,
+  groupDiscount10PlusPct: 10,
+  groupDiscount20PlusPct: 15,
+  customDesignFeeMwk: 5000,
+  productionDaysMin: 2,
+  productionDaysMax: 4,
+};
+
+export function groupDiscountPct(quantity: number, pricing: PrintPricingConfig) {
+  if (quantity >= 20) return pricing.groupDiscount20PlusPct;
+  if (quantity >= 10) return pricing.groupDiscount10PlusPct;
+  if (quantity >= 5) return pricing.groupDiscount5PlusPct;
+  return 0;
+}
+
+export function calculatePrintUnitPrice(
+  pricing: PrintPricingConfig,
+  quantity: number,
+  opts?: { rush?: boolean; custom?: boolean; baseOverride?: number | null },
+) {
+  const base = opts?.baseOverride ?? pricing.singleBasePriceMwk;
+  const discount = groupDiscountPct(quantity, pricing);
+  const discounted = Math.round(base * (1 - discount / 100));
+  const customFeePerOrder = opts?.custom ? pricing.customDesignFeeMwk : 0;
+  const rushFeePerOrder = opts?.rush ? pricing.rushFeeMwk : 0;
+  // per-order fees spread across quantity for unit display; line total uses exact math below.
+  const perUnit = discounted + Math.round((customFeePerOrder + rushFeePerOrder) / Math.max(quantity, 1));
+  return { base, discount, discounted, perUnit };
+}
+
+export function calculatePrintLineTotal(
+  pricing: PrintPricingConfig,
+  quantity: number,
+  opts?: { rush?: boolean; custom?: boolean; baseOverride?: number | null },
+) {
+  const { discounted } = calculatePrintUnitPrice(pricing, quantity, opts);
+  const customFee = opts?.custom ? pricing.customDesignFeeMwk : 0;
+  const rushFee = opts?.rush ? pricing.rushFeeMwk : 0;
+  return discounted * quantity + customFee + rushFee;
+}
+
+export function estimateCompletionDate(
+  eventDate: string | undefined,
+  pricing: PrintPricingConfig,
+  rush: boolean,
+) {
+  const start = new Date();
+  const days = rush ? Math.max(1, pricing.productionDaysMin - 1) : pricing.productionDaysMax;
+  const est = new Date(start);
+  est.setDate(est.getDate() + days);
+  if (eventDate) {
+    const event = new Date(eventDate);
+    if (!Number.isNaN(event.getTime()) && event < est) return { ok: false, date: est };
+  }
+  return { ok: true, date: est };
+}
+
+export const PRINT_ORDER_REF_PREFIX = "SBP";
+
+export const buildPrintRequestRef = () => {
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `SBR-${stamp}-${suffix}`;
+};
+
+export const buildPrintShareToken = () => {
+  const random = Math.random().toString(36).slice(2, 10);
+  return `${Date.now().toString(36)}${random}`;
+};

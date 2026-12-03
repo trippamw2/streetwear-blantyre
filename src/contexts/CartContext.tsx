@@ -1,5 +1,34 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useDeliverySettings } from "@/hooks/useDeliverySettings";
+import {
+  calculatePrintLineTotal,
+  groupDiscountPct,
+  type PrintPricingConfig,
+} from "@/data/sbPrintStudio";
+
+export interface CartPrintMeta {
+  designId?: string;
+  designSlug?: string;
+  momentKey: string;
+  designName: string;
+  tshirtStyle: string;
+  tshirtColour: string;
+  size: string;
+  personalisation: Record<string, string>;
+  groupPeople?: Array<Record<string, string>>;
+  eventDate?: string;
+  rush?: boolean;
+  isCustom?: boolean;
+  basePriceMwk?: number;
+  discountPct?: number;
+  rushFeeMwk?: number;
+  customFeeMwk?: number;
+  previewBg?: string;
+  previewAccent?: string;
+  previewText?: string;
+  /** Pricing snapshot so cart quantity changes keep group discounts exact. */
+  pricing?: PrintPricingConfig;
+}
 
 export interface CartItem {
   productKey: string;
@@ -8,6 +37,9 @@ export interface CartItem {
   price: number;
   image: string;
   quantity: number;
+  /** Exact line total when an item has per-order fees or group discounts. */
+  lineTotalMwk?: number;
+  print?: CartPrintMeta;
 }
 
 interface CartState {
@@ -54,11 +86,36 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const remove: CartState["remove"] = (key) => setItems((p) => p.filter((i) => i.productKey !== key));
   const setQuantity: CartState["setQuantity"] = (key, qty) =>
-    setItems((p) => (qty <= 0 ? p.filter((i) => i.productKey !== key) : p.map((i) => (i.productKey === key ? { ...i, quantity: qty } : i))));
+    setItems((p) => {
+      if (qty <= 0) return p.filter((i) => i.productKey !== key);
+      return p.map((item) => {
+        if (item.productKey !== key) return item;
+        const pricing = item.print?.pricing;
+        if (!pricing) return { ...item, quantity: qty };
+
+        const lineTotal = calculatePrintLineTotal(pricing, qty, {
+          rush: item.print?.rush,
+          custom: item.print?.isCustom,
+          baseOverride: item.print?.basePriceMwk ?? null,
+        });
+        return {
+          ...item,
+          quantity: qty,
+          price: Math.round(lineTotal / qty),
+          lineTotalMwk: lineTotal,
+          print: item.print
+            ? { ...item.print, discountPct: groupDiscountPct(qty, pricing) }
+            : item.print,
+        };
+      });
+    });
   const clear = () => setItems([]);
 
   const count = items.reduce((s, i) => s + i.quantity, 0);
-  const subtotal = items.reduce((s, i) => s + i.quantity * i.price, 0);
+  const subtotal = items.reduce(
+    (s, i) => s + (i.lineTotalMwk ?? i.quantity * i.price),
+    0,
+  );
   const deliveryFee = subtotal >= settings.freeDeliveryThreshold ? 0 : subtotal > 0 ? settings.deliveryFee : 0;
   const total = subtotal + deliveryFee;
 

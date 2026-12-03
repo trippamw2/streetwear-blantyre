@@ -1,5 +1,6 @@
 ﻿import { SEO } from "@/components/SEO";
 import { StorefrontSections } from "@/components/sb/StorefrontSection";
+import { PrintStudioPromo } from "@/components/print-studio/PrintStudioPromo";
 
 const Home = () => (
   <div className="bg-[#fbfbfc] text-[#141414]">
@@ -9,6 +10,7 @@ const Home = () => (
       path="/"
     />
     <StorefrontSections pageKey="home" />
+    <PrintStudioPromo />
   </div>
 );
 

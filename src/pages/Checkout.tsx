@@ -177,6 +177,58 @@ const Checkout = () => {
         }
       }
 
+      // Print Studio lines reserve blank tees at checkout. Check availability
+      // before creating the order so a shortage never leaves a half-made order.
+      const printItems = items.filter((item) => item.print);
+      const printPayload = printItems.map((item) => ({
+        design_id: item.print?.designId || null,
+        moment_key: item.print?.momentKey || "other",
+        design_name: item.print?.designName || item.name,
+        tshirt_style: item.print?.tshirtStyle || "Standard",
+        tshirt_colour: item.print?.tshirtColour || "Black",
+        size: item.print?.size || "M",
+        quantity: item.quantity,
+        unit_price_mwk: item.price,
+        line_total_mwk: item.lineTotalMwk ?? item.price * item.quantity,
+        personalisation: item.print?.personalisation || {},
+        group_people: item.print?.groupPeople || [],
+        preview_snapshot: {
+          designSlug: item.print?.designSlug,
+          previewBg: item.print?.previewBg,
+          previewAccent: item.print?.previewAccent,
+          previewText: item.print?.previewText,
+          basePriceMwk: item.print?.basePriceMwk,
+          discountPct: item.print?.discountPct,
+          rush: item.print?.rush || false,
+          eventDate: item.print?.eventDate || null,
+        },
+      }));
+
+      if (printItems.length > 0) {
+        const { data: availability, error: availabilityError } = await (supabase as any).rpc(
+          "check_sb_print_availability",
+          { p_items: printPayload },
+        );
+        if (availabilityError) {
+          toast({
+            title: "Could not check blank stock",
+            description: availabilityError.message,
+            variant: "destructive",
+          });
+          setSubmitting(false);
+          return;
+        }
+        if (!availability?.ok) {
+          toast({
+            title: "Blank stock unavailable",
+            description: availability?.message || "Please choose another tee option.",
+            variant: "destructive",
+          });
+          setSubmitting(false);
+          return;
+        }
+      }
+
       // Redeem points on the server right before the order is created. The
       // returned discount is authoritative; the preview above only mirrors the
       // same caps so the customer knows what to expect.
@@ -249,6 +301,31 @@ const Checkout = () => {
         quantity: item.quantity,
       }));
       await supabase.from("order_items").insert(orderItems);
+
+      // Print Studio orders feed the existing checkout, then attach production
+      // metadata and reserve blank stock through a brand-scoped RPC.
+      if (printItems.length > 0) {
+        const eventDates = printItems
+          .map((item) => item.print?.eventDate)
+          .filter((value): value is string => Boolean(value))
+          .sort();
+        const { error: printError } = await (supabase as any).rpc("create_sb_print_order", {
+          p_order_id: orderId,
+          p_event_date: eventDates[0] || null,
+          p_rush: printItems.some((item) => item.print?.rush),
+          p_custom: printItems.some((item) => item.print?.isCustom),
+          p_items: printPayload,
+        });
+        if (printError) {
+          // A race can still exhaust stock between the check and reservation.
+          // Keep an auditable cancelled order instead of an unpaid print order.
+          await supabase
+            .from("orders")
+            .update({ status: "cancelled", notes: `${formData.deliveryNote}\nPrint Studio reservation failed: ${printError.message}` })
+            .eq("id", orderId);
+          throw printError;
+        }
+      }
 
       // Points are awarded by the admin payment transition (award_loyalty_for_order),
       // never at order creation, so unpaid orders earn nothing.
@@ -488,7 +565,7 @@ const Checkout = () => {
                       <span className="shrink-0 text-[10px] text-gray-600 font-medium">Only {stock} left</span>
                     )}
                   </div>
-                  <span className="shrink-0 ml-2">{formatMWK(item.price * item.quantity)}</span>
+                  <span className="shrink-0 ml-2">{formatMWK(item.lineTotalMwk ?? item.price * item.quantity)}</span>
                 </div>
               );
             })}

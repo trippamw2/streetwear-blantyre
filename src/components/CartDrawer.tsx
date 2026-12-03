@@ -53,7 +53,15 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
+                        {i.print && (
+                          <p className="mt-1 text-[11px] text-gray-500 leading-snug">
+                            {i.print.tshirtStyle} · {i.print.tshirtColour} · {i.print.size}
+                            {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` · ${i.print.groupPeople.length} people` : ""}
+                          </p>
+                        )}
+                      </div>
                       <button
                         onClick={() => remove(i.productKey)}
                         className="p-2 -mt-1 -mr-1 text-gray-400 hover:text-red-600 transition-colors shrink-0"
@@ -80,7 +88,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <p className="text-sm font-bold">{formatMWK(i.price * i.quantity)}</p>
+                      <p className="text-sm font-bold">{formatMWK(i.lineTotalMwk ?? i.price * i.quantity)}</p>
                     </div>
                   </div>
                 </div>

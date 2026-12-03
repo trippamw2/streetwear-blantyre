@@ -32,6 +32,7 @@ import {
   Megaphone,
   Percent,
   UserCog,
+  Shirt,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
@@ -67,6 +68,7 @@ const SB_LINK_GROUPS: AdminLinkGroup[] = [
       { to: "/collections?kind=drop", label: "Drops", icon: Tag },
       { to: "/looks", label: "Looks", icon: Camera },
       { to: "/inventory", label: "Inventory", icon: Warehouse },
+      { to: "/print-studio", label: "Print Studio", icon: Shirt },
       { to: "/product-types", label: "Product Types", icon: LayoutGrid },
     ],
   },

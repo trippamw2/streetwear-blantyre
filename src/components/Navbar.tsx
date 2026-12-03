@@ -15,10 +15,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const NAV_LINKS = [
+const NAV_LINKS: { to: string; label: string; highlight?: boolean }[] = [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop" },
   { to: "/collections", label: "Collections" },
+  { to: "/print-studio", label: "SB Print Studio", highlight: true },
   { to: "/shop?sort=new", label: "New Arrivals" },
   { to: "/about", label: "About" },
 ];
@@ -108,7 +109,10 @@ export const Navbar = () => {
               <Link
                 key={link.to + link.label}
                 to={link.to}
-                className="text-[13px] font-semibold uppercase tracking-[0.1em] text-gray-700 transition-colors hover:text-primary"
+                className={cn(
+                  "text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors hover:text-primary",
+                  link.highlight ? "text-primary" : "text-gray-700",
+                )}
               >
                 {link.label}
               </Link>
@@ -196,7 +200,10 @@ export const Navbar = () => {
               key={link.to + link.label}
               to={link.to}
               onClick={closeMobile}
-              className="border-b border-gray-100 py-3 text-sm font-semibold text-gray-900"
+              className={cn(
+                "border-b border-gray-100 py-3 text-sm font-semibold",
+                link.highlight ? "text-primary" : "text-gray-900",
+              )}
             >
               {link.label}
             </Link>

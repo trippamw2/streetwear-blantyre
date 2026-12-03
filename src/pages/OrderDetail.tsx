@@ -10,6 +10,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { redirectToPayChangu } from "@/lib/paychangu";
 import { buildSbPaymentRef } from "@/lib/paymentRefs";
 import { isOrderPayable } from "@/lib/paymentStatus";
+import { PRINT_PRODUCTION_STEPS } from "@/data/sbPrintStudio";
 import { verifyOrderPayment } from "@/lib/paymentVerify";
 import { ArrowLeft, Check, Truck, Package, MessageCircle, Sparkles, CreditCard } from "lucide-react";
 import { format } from "date-fns";
@@ -33,6 +34,29 @@ interface ItemRow {
   quantity: number;
 }
 
+interface PrintOrderRow {
+  id: string;
+  print_ref: string;
+  production_status: string;
+  event_date: string | null;
+  estimated_completion_date: string | null;
+  rush: boolean;
+  assigned_partner: string | null;
+}
+
+interface PrintItemRow {
+  id: string;
+  design_name: string;
+  moment_key: string;
+  tshirt_style: string;
+  tshirt_colour: string;
+  size: string;
+  quantity: number;
+  personalisation: Record<string, string> | null;
+  group_people: Array<Record<string, string>> | null;
+  preview_snapshot: Record<string, any> | null;
+}
+
 const steps = [
   { key: "new", label: "Order placed", icon: Check },
   { key: "confirmed", label: "Confirmed", icon: Sparkles },
@@ -48,6 +72,8 @@ const OrderDetailPage = () => {
   const { user, loading: authLoading } = useAuth();
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [items, setItems] = useState<ItemRow[]>([]);
+  const [printOrder, setPrintOrder] = useState<PrintOrderRow | null>(null);
+  const [printItems, setPrintItems] = useState<PrintItemRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [paymentNotice, setPaymentNotice] = useState<{ tone: "success" | "pending" | "error"; text: string } | null>(null);
   const paymentParam = searchParams.get("payment");
@@ -55,14 +81,38 @@ const OrderDetailPage = () => {
 
   useEffect(() => {
     if (!id || !user) return;
-    Promise.all([
-      supabase.from("orders").select("*").eq("id", id).maybeSingle(),
-      supabase.from("order_items").select("id, product_name, unit_price_mwk, quantity").eq("order_id", id),
-    ]).then(([o, i]) => {
+    let cancelled = false;
+
+    (async () => {
+      const [o, i] = await Promise.all([
+        supabase.from("orders").select("*").eq("id", id).maybeSingle(),
+        supabase.from("order_items").select("id, product_name, unit_price_mwk, quantity").eq("order_id", id),
+      ]);
+      if (cancelled) return;
       setOrder(o.data as any);
       setItems(i.data ?? []);
       setLoading(false);
-    });
+
+      if (!o.data) return;
+      const { data: production } = await (supabase as any)
+        .from("sb_print_orders")
+        .select("*")
+        .eq("order_id", id)
+        .maybeSingle();
+      if (cancelled || !production) return;
+      setPrintOrder(production as PrintOrderRow);
+
+      const { data: productionItems } = await (supabase as any)
+        .from("sb_print_order_items")
+        .select("*")
+        .eq("print_order_id", production.id)
+        .order("created_at", { ascending: true });
+      if (!cancelled) setPrintItems((productionItems || []) as PrintItemRow[]);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id, user]);
 
   // PayChangu redirects the browser back here after checkout. Ask the server to
@@ -111,6 +161,9 @@ const OrderDetailPage = () => {
   if (!order) return <div className="container py-20 text-center text-muted-foreground">Order not found.</div>;
 
   const idx = order.status === "cancelled" ? -1 : stepIndex(order.status);
+  const printStepIndex = printOrder
+    ? PRINT_PRODUCTION_STEPS.findIndex((step) => step.key === printOrder.production_status)
+    : -1;
 
   return (
     <div className="container py-12 max-w-3xl">
@@ -188,6 +241,78 @@ const OrderDetailPage = () => {
             </div>
             <div className="mt-3 h-1 bg-border rounded-full overflow-hidden">
               <div className="h-full bg-gradient-brand transition-all" style={{ width: `${((idx + 1) / steps.length) * 100}%` }} />
+            </div>
+          </div>
+        )}
+
+        {/* Print Studio production */}
+        {printOrder && (
+          <div className="rounded-2xl border border-primary/20 bg-primary/[0.03] p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">SB Print Studio</p>
+                <h2 className="font-display text-xl font-bold">Production · {printOrder.print_ref}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {printOrder.estimated_completion_date
+                    ? `Estimated completion: ${format(new Date(printOrder.estimated_completion_date), "PPP")}`
+                    : "Production timing will be confirmed by SB."}
+                  {printOrder.rush ? " · Rush production" : ""}
+                </p>
+              </div>
+              <span className="bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                {PRINT_PRODUCTION_STEPS.find((step) => step.key === printOrder.production_status)?.label || printOrder.production_status.replace(/_/g, " ")}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+              {PRINT_PRODUCTION_STEPS.filter((step) => step.key !== "completed").map((step, index) => {
+                const reached = printStepIndex >= index;
+                return (
+                  <div key={step.key} className="text-center">
+                    <div className={`mx-auto flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-bold ${reached ? "border-primary bg-primary text-white" : "border-border bg-white text-muted-foreground"}`}>
+                      {reached ? <Check className="h-3.5 w-3.5" /> : index + 1}
+                    </div>
+                    <p className={`mt-1.5 text-[9px] leading-tight ${reached ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{step.label}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-3 border-t border-primary/10 pt-4">
+              {printItems.map((item) => {
+                const details = Object.entries(item.personalisation || {}).filter(([, value]) => String(value || "").trim());
+                return (
+                  <div key={item.id} className="rounded-xl border border-border/60 bg-white p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <p className="font-semibold">{item.quantity} × {item.design_name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {item.tshirt_style} · {item.tshirt_colour} · {item.size}
+                          {item.group_people && item.group_people.length > 1 ? ` · ${item.group_people.length} people` : ""}
+                        </p>
+                      </div>
+                      {(item.preview_snapshot?.designSlug || item.moment_key) && (
+                        <Button asChild variant="outline" size="sm">
+                          <Link
+                            to={
+                              item.preview_snapshot?.designSlug
+                                ? `/print-studio/design/${item.preview_snapshot.designSlug}?reorder=${item.id}`
+                                : `/print-studio/${item.moment_key}`
+                            }
+                          >
+                            Reorder
+                          </Link>
+                        </Button>
+                      )}
+                    </div>
+                    {details.length > 0 && (
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {details.map(([key, value]) => `${key.replace(/[_-]+/g, " ")}: ${value}`).join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
