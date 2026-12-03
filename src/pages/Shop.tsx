@@ -5,9 +5,11 @@ import { SB_PRODUCT_TYPES } from "@/data/sbArchitecture";
 import { useProducts } from "@/hooks/useProducts";
 import { useSbSubcategories } from "@/hooks/useSbSubcategories";
 import { useWearableCategories } from "@/hooks/useWearableCategories";
+import { useSbStorefrontSections } from "@/hooks/useSbStorefront";
 import { ProductCard } from "@/components/ProductCard";
 import { PromotionSlider } from "@/components/PromotionSlider";
 import { SEO, defaultSEO } from "@/components/SEO";
+import { StorefrontExtras } from "@/components/sb/StorefrontSection";
 import { PageSkeleton } from "@/components/Skeletons";
 import { Search, X, SlidersHorizontal, ArrowUpDown, ChevronRight, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -26,6 +28,7 @@ const Shop = () => {
   const { products, loading: productsLoading } = useProducts();
   const { categories, loading: categoriesLoading } = useWearableCategories();
   const { subcategories, loading: subcategoriesLoading } = useSbSubcategories();
+  const { sections } = useSbStorefrontSections("shop");
   const loading = productsLoading || categoriesLoading || subcategoriesLoading;
 
   const categoryParam = searchParams.get("category") || "all";
@@ -665,6 +668,7 @@ const Shop = () => {
           </div>
         )}
       </div>
+      <StorefrontExtras sections={sections} />
     </div>
   );
 };

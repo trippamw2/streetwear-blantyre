@@ -89,7 +89,7 @@ const SB_LINK_GROUPS: AdminLinkGroup[] = [
   {
     heading: "Content",
     links: [
-      { to: "/campaigns", label: "Homepage", icon: Home },
+      { to: "/storefront", label: "Storefront", icon: Home },
       { to: "/campaigns", label: "Campaigns", icon: Megaphone },
       { to: "/culture-stories", label: "Stories", icon: BookOpen },
       { to: "/lookbooks", label: "Lookbooks", icon: Camera },

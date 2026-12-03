@@ -80,6 +80,7 @@ const AdminSbProductTypes = lazy(() => import("./pages/admin/SbProductTypes"));
 const AdminSbCollections = lazy(() => import("./pages/admin/SbCollections"));
 const AdminSbLooks = lazy(() => import("./pages/admin/SbLooks"));
 const AdminSbCampaigns = lazy(() => import("./pages/admin/SbCampaigns"));
+const AdminSbStorefront = lazy(() => import("./pages/admin/SbStorefront"));
 const AdminSbAnalytics = lazy(() => import("./pages/admin/SbAnalytics"));
 const AdminSbReturns = lazy(() => import("./pages/admin/SbReturns"));
 const Scan = lazy(() => import("./pages/Scan"));
@@ -221,6 +222,7 @@ const App = () => {
                         <Route path="/culture/:pillar" element={<Culture />} />
                         <Route path="/lookbook" element={<Navigate to="/looks" replace />} />
                         <Route path="/lookbook/:slug" element={<LookbookDetail />} />
+                        <Route path="/lookbooks" element={<Lookbooks />} />
                         <Route path="/collections" element={<Collections />} />
                         <Route path="/collections/:slug" element={<CollectionDetail />} />
                         <Route path="/looks" element={<Looks />} />
@@ -284,6 +286,7 @@ const App = () => {
                         <Route path="collections" element={<AdminSbCollections />} />
                         <Route path="looks" element={<AdminSbLooks />} />
                         <Route path="campaigns" element={<AdminSbCampaigns />} />
+                        <Route path="storefront" element={<AdminSbStorefront />} />
                       </Route>
                     )}
 

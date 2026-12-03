@@ -4245,6 +4245,95 @@ export type Database = {
           },
         ]
       }
+      sb_storefront_sections: {
+        Row: {
+          body: string | null
+          brand_id: string
+          created_at: string
+          cta_href: string | null
+          cta_label: string | null
+          eyebrow: string | null
+          heading: string | null
+          heading_accent: string | null
+          id: string
+          image_alt: string | null
+          image_url: string | null
+          is_active: boolean
+          items: Json
+          page_key: string
+          secondary_cta_href: string | null
+          secondary_cta_label: string | null
+          secondary_image_alt: string | null
+          secondary_image_url: string | null
+          section_key: string
+          section_type: string
+          settings: Json
+          sort_order: number
+          subheading: string | null
+          updated_at: string
+        }
+        Insert: {
+          body?: string | null
+          brand_id?: string
+          created_at?: string
+          cta_href?: string | null
+          cta_label?: string | null
+          eyebrow?: string | null
+          heading?: string | null
+          heading_accent?: string | null
+          id?: string
+          image_alt?: string | null
+          image_url?: string | null
+          is_active?: boolean
+          items?: Json
+          page_key: string
+          secondary_cta_href?: string | null
+          secondary_cta_label?: string | null
+          secondary_image_alt?: string | null
+          secondary_image_url?: string | null
+          section_key: string
+          section_type: string
+          settings?: Json
+          sort_order?: number
+          subheading?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body?: string | null
+          brand_id?: string
+          created_at?: string
+          cta_href?: string | null
+          cta_label?: string | null
+          eyebrow?: string | null
+          heading?: string | null
+          heading_accent?: string | null
+          id?: string
+          image_alt?: string | null
+          image_url?: string | null
+          is_active?: boolean
+          items?: Json
+          page_key?: string
+          secondary_cta_href?: string | null
+          secondary_cta_label?: string | null
+          secondary_image_alt?: string | null
+          secondary_image_url?: string | null
+          section_key?: string
+          section_type?: string
+          settings?: Json
+          sort_order?: number
+          subheading?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sb_storefront_sections_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sb_campaigns: {
         Row: {
           brand_id: string

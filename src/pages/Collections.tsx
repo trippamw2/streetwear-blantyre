@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { SEO, defaultSEO } from "@/components/SEO";
+import { StorefrontExtras, StorefrontHeader } from "@/components/sb/StorefrontSection";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/data/products";
 import { useProducts } from "@/hooks/useProducts";
 import { useSbMerchandising, type SbCollection } from "@/hooks/useSbMerchandising";
+import { useSbStorefrontSections } from "@/hooks/useSbStorefront";
 
 const formatReleaseDate = (value: string | null) => {
   if (!value) return null;
@@ -86,6 +88,7 @@ const EmptySection = ({ title, message }: { title: string; message: string }) =>
 const Collections = () => {
   const { products, loading: productsLoading } = useProducts();
   const { collections, loading: merchandisingLoading } = useSbMerchandising();
+  const { sections } = useSbStorefrontSections("collections");
   const loading = productsLoading || merchandisingLoading;
 
   const visible = collections.filter(
@@ -105,29 +108,7 @@ const Collections = () => {
     <div className="min-h-screen bg-[#fbfbfc] text-[#141414]">
       <SEO title="Collections | SB" description="Explore curated SB collections and limited drops designed for everyday urban style." path="/collections" />
 
-      <section className="relative overflow-hidden border-b border-black/[0.06] bg-[#0a0a0a] text-white">
-        <div className="absolute inset-0">
-          <img src="/images/sb/home-street.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover object-top bg-black/0 opacity-30" loading="eager" fetchPriority="high" decoding="async" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/35" />
-        </div>
-        <div className="container relative py-20 sm:py-28 lg:py-32">
-          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">Curated with care</p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] sm:text-6xl lg:text-7xl text-balance">
-            Collections <span className="text-white/45">&amp; drops.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Clothes that go well together. Shop full collections and limited drops.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#collections" className="inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white">
-              Explore collections
-            </a>
-            <Link to="/shop" className="inline-flex h-13 items-center justify-center gap-2 border border-white/25 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white/10">
-              Shop all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <StorefrontHeader sections={sections} />
 
       {loading ? (
         <div className="container flex justify-center py-24">
@@ -215,6 +196,7 @@ const Collections = () => {
           </section>
         </>
       )}
+      <StorefrontExtras sections={sections} />
     </div>
   );
 };

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShoppingBag, Shirt, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
+import { StorefrontExtras, StorefrontHeader } from "@/components/sb/StorefrontSection";
 import type { Product } from "@/data/products";
 import { useProducts } from "@/hooks/useProducts";
 import { useSbMerchandising, type SbLook } from "@/hooks/useSbMerchandising";
+import { useSbStorefrontSections } from "@/hooks/useSbStorefront";
 
 const lookCover = (look: SbLook, products: Product[]) => {
   if (look.heroImage) return look.heroImage;
@@ -14,12 +16,6 @@ const lookCover = (look: SbLook, products: Product[]) => {
   }
   return "";
 };
-
-const shoppablePoints = [
-  { icon: Shirt, title: "Real pieces", description: "Every item is real and ready to buy." },
-  { icon: ShoppingBag, title: "Add to bag", description: "Pick only what you want." },
-  { icon: Sparkles, title: "Easy styling", description: "See how to wear it." },
-];
 
 const LookCard = ({
   look,
@@ -111,6 +107,7 @@ const LookCard = ({
 const Looks = () => {
   const { products, loading: productsLoading } = useProducts();
   const { looks, loading: merchandisingLoading } = useSbMerchandising();
+  const { sections } = useSbStorefrontSections("looks");
   const loading = productsLoading || merchandisingLoading;
 
   const publishedLooks = looks.filter((look) => look.isPublished);
@@ -125,21 +122,7 @@ const Looks = () => {
         path="/looks"
       />
 
-      <section className="border-b border-gray-200 bg-gray-50">
-        <div className="container py-16 text-center sm:py-24">
-          <div className="mx-auto max-w-2xl space-y-5">
-            <span className="eyebrow inline-block rounded-full border border-gray-300 bg-white px-4 py-1.5 text-primary">
-              Styled with intention
-            </span>
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
-              Looks
-            </h1>
-            <p className="mx-auto max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base">
-              Full fits for everyday urban life. Every look is built from pieces you can wear, style your way, and shop right now.
-            </p>
-          </div>
-        </div>
-      </section>
+      <StorefrontHeader sections={sections} />
 
       <section className="container py-14 sm:py-20">
         {loading ? (
@@ -200,42 +183,7 @@ const Looks = () => {
         )}
       </section>
 
-      <section className="border-t border-gray-200 bg-gray-50 py-14 sm:py-20">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow mb-3 text-primary">Shop the story</p>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
-              Every look is shoppable
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-              Nothing here is just for the camera. Open any look to see the exact pieces, why each one
-              is in the edit, and add your favourites straight to the bag.
-            </p>
-            <Button asChild variant="hero" size="lg" className="mt-7">
-              <Link to="/shop">
-                Shop all <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-6">
-            {shoppablePoints.map((point) => {
-              const Icon = point.icon;
-              return (
-                <div key={point.title} className="rounded-2xl border border-gray-200 bg-white p-5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-bold tracking-tight text-gray-950">
-                    {point.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{point.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <StorefrontExtras sections={sections} />
     </div>
   );
 };
