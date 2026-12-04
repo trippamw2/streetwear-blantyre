@@ -5,6 +5,7 @@ import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { PrintDesignPreview } from "@/components/print-studio/PrintDesignPreview";
 import { supabase } from "@/integrations/supabase/client";
+import { safePrintArtworkUrl } from "@/lib/sbPrintUpload";
 import { usePrintDesign } from "@/hooks/useSbPrintStudio";
 
 interface SharedPayload {
@@ -14,8 +15,17 @@ interface SharedPayload {
   colour?: string;
   size?: string;
   clothType?: string;
+  garmentTypeKey?: string;
+  garmentTypeName?: string;
   printMethodKey?: string;
   printMethodName?: string;
+  printArea?: string;
+  artworkUrl?: string;
+  artworkName?: string;
+  artworkDpi?: number;
+  artworkScale?: number;
+  artworkOffsetX?: number;
+  artworkOffsetY?: number;
   quantity?: number;
   personalisation?: Record<string, string>;
   groupPeople?: Array<{ name?: string }>;
@@ -93,8 +103,13 @@ const PrintSharedDesign = () => {
               previewBg={design?.previewBg}
               previewAccent={design?.previewAccent}
               previewText={design?.previewText}
+              artworkUrl={payload.artworkUrl || design?.artworkUrl}
               personalisation={payload.personalisation || {}}
               colour={payload.colour || "Black"}
+              printArea={payload.printArea}
+              artworkScale={payload.artworkScale}
+              artworkOffsetX={payload.artworkOffsetX}
+              artworkOffsetY={payload.artworkOffsetY}
               className="bg-[#f1f1ee]"
             />
           </div>
@@ -105,6 +120,15 @@ const PrintSharedDesign = () => {
               <p className="mt-1 text-sm text-gray-600">Quantity: {payload.quantity || 1}</p>
               {payload.clothType && <p className="mt-1 text-sm text-gray-600">Cloth: {payload.clothType}</p>}
               {payload.printMethodName && <p className="mt-1 text-sm text-gray-600">Print method: {payload.printMethodName}</p>}
+              {payload.printArea && <p className="mt-1 text-sm text-gray-600">Print area: {payload.printArea.replace("-", " ")}</p>}
+              {safePrintArtworkUrl(payload.artworkUrl) && (
+                <p className="mt-1 text-sm text-gray-600">
+                  Artwork:{" "}
+                  <a href={safePrintArtworkUrl(payload.artworkUrl) ?? undefined} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                    {payload.artworkName || "view file"}
+                  </a>
+                </p>
+              )}
               {payload.eventDate && <p className="mt-1 text-sm text-gray-600">Event date: {payload.eventDate}</p>}
               {payload.rush && <p className="mt-1 text-sm font-semibold text-primary">Rush production requested</p>}
             </div>

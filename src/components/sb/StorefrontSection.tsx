@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   Check,
   Compass,
   Heart,
@@ -9,7 +10,6 @@ import {
   MessageCircle,
   Shirt,
   ShoppingBag,
-  Sparkles,
   Star,
 } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
@@ -301,8 +301,8 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
   const variant = settingString(section.settings, "variant", "centered");
   const icons =
     variant === "split"
-      ? [Sparkles, Layers, Compass, Heart]
-      : [Shirt, ShoppingBag, Sparkles];
+      ? [BadgeCheck, Layers, Compass, Heart]
+      : [Shirt, ShoppingBag, BadgeCheck];
 
   if (variant === "split") {
     return (

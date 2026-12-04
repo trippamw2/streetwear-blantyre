@@ -20,36 +20,40 @@ import {
   PRINT_REQUEST_STATUSES,
   PRINT_TSHIRT_COLOURS,
   PRINT_TSHIRT_SIZES,
-  PRINT_TSHIRT_STYLES,
   type PrintPricingConfig,
 } from "@/data/sbPrintStudio";
+import { PRINT_UPLOAD_ACCEPT, safePrintArtworkUrl, uploadPrintArtwork } from "@/lib/sbPrintUpload";
 import {
   BarChart3,
   Check,
   ExternalLink,
+  ImagePlus,
   Layers,
   Loader2,
   Package,
   Palette,
   Plus,
   RefreshCw,
+  Ruler,
   Settings2,
   Shirt,
   Trash2,
   Truck,
   Users,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BRAND_ID = "11111111-1111-1111-1111-111111111111";
 const db = supabase as any;
 
-type Tab = "overview" | "designs" | "methods" | "production" | "requests" | "pricing" | "blanks" | "partners";
+type Tab = "overview" | "designs" | "garments" | "methods" | "production" | "requests" | "pricing" | "blanks" | "partners";
 type Row = Record<string, any>;
 
 const TABS: { key: Tab; label: string; icon: typeof BarChart3 }[] = [
   { key: "overview", label: "Overview", icon: BarChart3 },
   { key: "designs", label: "Designs", icon: Palette },
+  { key: "garments", label: "Garment Types", icon: Ruler },
   { key: "methods", label: "Print Methods", icon: Layers },
   { key: "production", label: "Production", icon: Shirt },
   { key: "requests", label: "Custom Requests", icon: Users },
@@ -70,6 +74,7 @@ const PRICING_FIELDS: { key: keyof PrintPricingConfig; label: string; suffix?: s
   { key: "rushFeeMwk", label: "Rush production fee", suffix: "MWK" },
   { key: "deliveryFeeMwk", label: "Print delivery fee", suffix: "MWK" },
   { key: "customDesignFeeMwk", label: "Custom design review fee", suffix: "MWK" },
+  { key: "artworkFeeMwk", label: "Customer artwork handling fee", suffix: "MWK" },
   { key: "groupDiscount5PlusPct", label: "Group discount at 5+", suffix: "%" },
   { key: "groupDiscount10PlusPct", label: "Group discount at 10+", suffix: "%" },
   { key: "groupDiscount20PlusPct", label: "Group discount at 20+", suffix: "%" },
@@ -86,12 +91,24 @@ const emptyDesign = {
   preview_bg: "#102C54",
   preview_accent: "#FFFFFF",
   preview_text: "",
+  artwork_url: "",
   base_price_mwk: "",
   allows_personalisation: true,
   is_custom_request: false,
   is_active: true,
   sort_order: "0",
   fields_csv: "",
+};
+
+const emptyGarment = {
+  type_key: "",
+  name: "",
+  description: "",
+  price_adjustment_mwk: "0",
+  sizes_csv: "XS, S, M, L, XL, XXL",
+  colours_csv: "Black, White, Navy, Sand",
+  is_active: true,
+  sort_order: "0",
 };
 
 const emptyMethod = {
@@ -130,6 +147,7 @@ const SbPrintStudio = () => {
   const [tab, setTab] = useState<Tab>("overview");
   const [loading, setLoading] = useState(true);
   const [designs, setDesigns] = useState<Row[]>([]);
+  const [garments, setGarments] = useState<Row[]>([]);
   const [methods, setMethods] = useState<Row[]>([]);
   const [printOrders, setPrintOrders] = useState<Row[]>([]);
   const [printItems, setPrintItems] = useState<Row[]>([]);
@@ -144,6 +162,15 @@ const SbPrintStudio = () => {
   const [editingDesign, setEditingDesign] = useState<Row | null>(null);
   const [designForm, setDesignForm] = useState(emptyDesign);
   const [savingDesign, setSavingDesign] = useState(false);
+  const [uploadingDesignArtwork, setUploadingDesignArtwork] = useState(false);
+
+  const [garmentDialogOpen, setGarmentDialogOpen] = useState(false);
+  const [editingGarment, setEditingGarment] = useState<Row | null>(null);
+  const [garmentForm, setGarmentForm] = useState(emptyGarment);
+  const [savingGarment, setSavingGarment] = useState(false);
+
+  const [blankForm, setBlankForm] = useState({ style: "Standard", colour: "Black", size: "M", quantity: "25" });
+  const [savingBlank, setSavingBlank] = useState(false);
 
   const [methodDialogOpen, setMethodDialogOpen] = useState(false);
   const [editingMethod, setEditingMethod] = useState<Row | null>(null);
@@ -155,8 +182,9 @@ const SbPrintStudio = () => {
 
   const fetchAll = async (silent = false) => {
     if (!silent) setLoading(true);
-    const [designRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes] = await Promise.all([
+    const [designRes, garmentRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes] = await Promise.all([
       db.from("sb_print_designs").select("*").eq("brand_id", BRAND_ID).order("moment_key").order("sort_order"),
+      db.from("sb_print_garment_types").select("*").eq("brand_id", BRAND_ID).order("sort_order"),
       db.from("sb_print_methods").select("*").eq("brand_id", BRAND_ID).order("sort_order"),
       db.from("sb_print_orders").select("*").eq("brand_id", BRAND_ID).order("created_at", { ascending: false }).limit(200),
       db.from("sb_print_order_items").select("*").eq("brand_id", BRAND_ID).order("created_at", { ascending: false }).limit(500),
@@ -166,12 +194,13 @@ const SbPrintStudio = () => {
       db.from("sb_print_pricing").select("*").eq("brand_id", BRAND_ID).maybeSingle(),
     ]);
 
-    const failed = [designRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes].find((result) => result.error);
+    const failed = [designRes, garmentRes, methodRes, orderRes, itemRes, requestRes, blankRes, partnerRes, pricingRes].find((result) => result.error);
     if (failed?.error) {
       toast({ title: "Could not load Print Studio", description: failed.error.message, variant: "destructive" });
     }
 
     setDesigns(designRes.data || []);
+    setGarments(garmentRes.data || []);
     setMethods(methodRes.data || []);
     setPrintOrders(orderRes.data || []);
     setPrintItems(itemRes.data || []);
@@ -192,6 +221,7 @@ const SbPrintStudio = () => {
         groupDiscount10PlusPct: pricingRes.data.group_discount_10plus_pct,
         groupDiscount20PlusPct: pricingRes.data.group_discount_20plus_pct,
         customDesignFeeMwk: pricingRes.data.custom_design_fee_mwk,
+        artworkFeeMwk: pricingRes.data.artwork_fee_mwk ?? 0,
         productionDaysMin: pricingRes.data.production_days_min,
         productionDaysMax: pricingRes.data.production_days_max,
       });
@@ -255,6 +285,7 @@ const SbPrintStudio = () => {
       preview_bg: design.preview_bg || "#102C54",
       preview_accent: design.preview_accent || "#FFFFFF",
       preview_text: design.preview_text || "",
+      artwork_url: design.artwork_url || "",
       base_price_mwk: design.base_price_mwk ? String(design.base_price_mwk) : "",
       allows_personalisation: design.allows_personalisation !== false,
       is_custom_request: Boolean(design.is_custom_request),
@@ -284,6 +315,7 @@ const SbPrintStudio = () => {
         preview_bg: designForm.preview_bg || "#102C54",
         preview_accent: designForm.preview_accent || "#FFFFFF",
         preview_text: designForm.preview_text.trim() || null,
+        artwork_url: designForm.artwork_url.trim() || null,
         base_price_mwk: designForm.base_price_mwk ? numberValue(designForm.base_price_mwk, 0) : null,
         allows_personalisation: designForm.allows_personalisation,
         personalisation_fields: designForm.fields_csv
@@ -335,6 +367,156 @@ const SbPrintStudio = () => {
       .eq("id", design.id);
     if (error) toast({ title: "Could not update", description: error.message, variant: "destructive" });
     else await fetchAll(true);
+  };
+
+  const handleDesignArtworkUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setUploadingDesignArtwork(true);
+    try {
+      const uploaded = await uploadPrintArtwork(file, "designs");
+      setDesignForm((current) => ({ ...current, artwork_url: uploaded.url }));
+      toast({ title: "Artwork uploaded", description: "Save the design to publish this artwork." });
+    } catch (error) {
+      toast({
+        title: "Could not upload artwork",
+        description: error instanceof Error ? error.message : "Try another image.",
+        variant: "destructive",
+      });
+    } finally {
+      setUploadingDesignArtwork(false);
+    }
+  };
+
+  const openNewGarment = () => {
+    setEditingGarment(null);
+    setGarmentForm(emptyGarment);
+    setGarmentDialogOpen(true);
+  };
+
+  const openEditGarment = (garment: Row) => {
+    setEditingGarment(garment);
+    setGarmentForm({
+      type_key: garment.type_key || "",
+      name: garment.name || "",
+      description: garment.description || "",
+      price_adjustment_mwk: String(garment.price_adjustment_mwk ?? 0),
+      sizes_csv: Array.isArray(garment.sizes) ? garment.sizes.join(", ") : "",
+      colours_csv: Array.isArray(garment.colours) ? garment.colours.join(", ") : "",
+      is_active: garment.is_active !== false,
+      sort_order: String(garment.sort_order ?? 0),
+    });
+    setGarmentDialogOpen(true);
+  };
+
+  const saveGarment = async () => {
+    if (!garmentForm.name.trim()) {
+      toast({ title: "Name the garment type", variant: "destructive" });
+      return;
+    }
+    setSavingGarment(true);
+    try {
+      const payload = {
+        brand_id: BRAND_ID,
+        type_key: garmentForm.type_key.trim() || slugify(garmentForm.name),
+        name: garmentForm.name.trim(),
+        description: garmentForm.description.trim() || null,
+        price_adjustment_mwk: numberValue(garmentForm.price_adjustment_mwk, 0),
+        sizes: garmentForm.sizes_csv.split(",").map((value) => value.trim()).filter(Boolean),
+        colours: garmentForm.colours_csv.split(",").map((value) => value.trim()).filter(Boolean),
+        is_active: garmentForm.is_active,
+        sort_order: numberValue(garmentForm.sort_order, 0),
+        updated_at: new Date().toISOString(),
+      };
+      if (editingGarment) {
+        const { error } = await db.from("sb_print_garment_types").update(payload).eq("id", editingGarment.id);
+        if (error) throw error;
+      } else {
+        const { error } = await db.from("sb_print_garment_types").insert(payload);
+        if (error) throw error;
+      }
+      toast({ title: editingGarment ? "Garment type updated" : "Garment type added" });
+      setGarmentDialogOpen(false);
+      await fetchAll(true);
+    } catch (error) {
+      toast({
+        title: "Could not save garment type",
+        description: error instanceof Error ? error.message : "Try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingGarment(false);
+    }
+  };
+
+  const toggleGarment = async (garment: Row) => {
+    const { error } = await db
+      .from("sb_print_garment_types")
+      .update({ is_active: !garment.is_active, updated_at: new Date().toISOString() })
+      .eq("id", garment.id);
+    if (error) toast({ title: "Could not update", description: error.message, variant: "destructive" });
+    else await fetchAll(true);
+  };
+
+  const removeGarment = async (garment: Row) => {
+    if (!window.confirm(`Delete "${garment.name}"? Existing orders keep their garment record.`)) return;
+    const { error } = await db.from("sb_print_garment_types").delete().eq("id", garment.id);
+    if (error) {
+      toast({ title: "Could not delete", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Garment type removed" });
+    await fetchAll(true);
+  };
+
+  const addBlankStock = async () => {
+    if (!blankForm.style.trim() || !blankForm.colour.trim() || !blankForm.size.trim()) {
+      toast({ title: "Choose a style, colour and size", variant: "destructive" });
+      return;
+    }
+    setSavingBlank(true);
+    const style = blankForm.style.trim();
+    const colour = blankForm.colour.trim();
+    const size = blankForm.size.trim();
+    const added = Math.max(0, numberValue(blankForm.quantity, 0));
+    const { data: existing, error: readError } = await db
+      .from("sb_print_blank_inventory")
+      .select("id, quantity")
+      .eq("brand_id", BRAND_ID)
+      .eq("style", style)
+      .eq("colour", colour)
+      .eq("size", size)
+      .maybeSingle();
+    if (readError) {
+      setSavingBlank(false);
+      toast({ title: "Could not read blank stock", description: readError.message, variant: "destructive" });
+      return;
+    }
+    const { error } = existing
+      ? await db
+          .from("sb_print_blank_inventory")
+          .update({
+            quantity: Math.max(0, (existing.quantity ?? 0) + added),
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", existing.id)
+      : await db.from("sb_print_blank_inventory").insert({
+          brand_id: BRAND_ID,
+          style,
+          colour,
+          size,
+          quantity: added,
+          updated_at: new Date().toISOString(),
+        });
+    setSavingBlank(false);
+    if (error) {
+      toast({ title: "Could not add blank stock", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({
+      title: existing ? "Blank stock topped up" : "Blank stock added",
+      description: `${added} × ${style} / ${colour} / ${size}`,
+    });
+    await fetchAll(true);
   };
 
   const openNewMethod = () => {
@@ -446,6 +628,7 @@ const SbPrintStudio = () => {
         group_discount_10plus_pct: pricing.groupDiscount10PlusPct,
         group_discount_20plus_pct: pricing.groupDiscount20PlusPct,
         custom_design_fee_mwk: pricing.customDesignFeeMwk,
+        artwork_fee_mwk: pricing.artworkFeeMwk,
         production_days_min: pricing.productionDaysMin,
         production_days_max: pricing.productionDaysMax,
         updated_at: new Date().toISOString(),
@@ -477,6 +660,18 @@ const SbPrintStudio = () => {
       return;
     }
     toast({ title: "Production updated" });
+    await fetchAll(true);
+  };
+
+  const updateItemProof = async (item: Row, proof_status: string) => {
+    const { error } = await db
+      .from("sb_print_order_items")
+      .update({ proof_status, updated_at: new Date().toISOString() })
+      .eq("id", item.id);
+    if (error) {
+      toast({ title: "Could not update proof status", description: error.message, variant: "destructive" });
+      return;
+    }
     await fetchAll(true);
   };
 
@@ -537,7 +732,7 @@ const SbPrintStudio = () => {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary">SB Print Studio</p>
           <h1 className="font-display text-3xl font-bold tracking-tight">Personalisation studio</h1>
-          <p className="mt-1 text-sm text-gray-500">Designs, print methods, pricing, production, custom requests, blank stock and print partners.</p>
+          <p className="mt-1 text-sm text-gray-500">Designs, garment types, print methods, pricing, production, custom requests, blank stock and print partners.</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => fetchAll()}>
@@ -660,8 +855,19 @@ const SbPrintStudio = () => {
                 {designs.map((design) => (
                   <tr key={design.id} className="hover:bg-gray-50/70">
                     <td className="px-4 py-3">
-                      <p className="font-semibold">{design.name}</p>
-                      <p className="text-xs text-gray-500">/print-studio/design/{design.slug}</p>
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border border-gray-200 bg-[#f6f6f4]">
+                          {design.artwork_url ? (
+                            <img src={design.artwork_url} alt="" className="h-full w-full object-contain" loading="lazy" />
+                          ) : (
+                            <Palette className="h-5 w-5 text-gray-300" />
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-semibold">{design.name}</p>
+                          <p className="text-xs text-gray-500">/print-studio/design/{design.slug}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3 capitalize">{design.moment_key}</td>
                     <td className="px-4 py-3">{design.base_price_mwk ? formatMWK(design.base_price_mwk) : "Default"}</td>
@@ -692,6 +898,73 @@ const SbPrintStudio = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {tab === "garments" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-gray-200 bg-white p-4">
+            <div>
+              <h2 className="font-display text-lg font-bold">Garment types</h2>
+              <p className="mt-1 max-w-2xl text-xs text-gray-500">
+                These are the blanks customers choose from. Each type controls its own sizes, colours and price adjustment. Launch product is T-shirts; add hoodies, caps or totes when you are ready to produce them.
+              </p>
+            </div>
+            <Button variant="hero" onClick={openNewGarment}><Plus /> Add Garment Type</Button>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-2">
+            {garments.map((garment) => (
+              <div key={garment.id} className="rounded-xl border border-gray-200 bg-white p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-semibold">{garment.name}</p>
+                      <button
+                        type="button"
+                        onClick={() => toggleGarment(garment)}
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-[9px] font-bold uppercase",
+                          garment.is_active ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-500",
+                        )}
+                      >
+                        {garment.is_active ? "Live" : "Hidden"}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs text-gray-500">{garment.description || "No description yet."}</p>
+                    <p className="mt-1 text-[10px] uppercase tracking-wide text-gray-400">Key: {garment.type_key}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-bold">{garment.price_adjustment_mwk > 0 ? `+${formatMWK(garment.price_adjustment_mwk)}` : "Included"}</p>
+                    <p className="text-[10px] uppercase tracking-wide text-gray-400">per tee</p>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {(Array.isArray(garment.sizes) ? garment.sizes : []).map((size: string) => (
+                    <span key={`size-${size}`} className="bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-600">{size}</span>
+                  ))}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {(Array.isArray(garment.colours) ? garment.colours : []).map((colour: string) => (
+                    <span key={`colour-${colour}`} className="border border-gray-200 px-2 py-1 text-[10px] font-semibold text-gray-600">{colour}</span>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-gray-100 pt-3">
+                  <p className="text-[11px] text-gray-500">Sort order {garment.sort_order ?? 0}</p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => openEditGarment(garment)}>Edit</Button>
+                    <Button variant="ghost" size="sm" onClick={() => removeGarment(garment)} aria-label={`Delete ${garment.name}`}>
+                      <Trash2 className="text-red-600" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {garments.length === 0 && (
+              <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500 lg:col-span-2">
+                No garment types yet. Add Standard and Oversized tees to open Print Studio.
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -798,8 +1071,31 @@ const SbPrintStudio = () => {
                             <p key={item.id}>
                               {item.quantity} × {item.design_name} · {item.tshirt_colour} · {item.size}
                               <span className="block text-gray-500">
-                                {item.cloth_type || "100% Cotton"} · {item.print_method_name || "Method TBC"}
+                                {item.garment_type_name || item.tshirt_style || "Standard"} · {item.cloth_type || "100% Cotton"} · {item.print_method_name || "Method TBC"}
+                                {item.print_area ? ` · ${String(item.print_area).replace("-", " ")}` : ""}
                               </span>
+                              {safePrintArtworkUrl(item.artwork_url) && (
+                                <a
+                                  href={safePrintArtworkUrl(item.artwork_url) ?? undefined}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="mt-1 inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                                >
+                                  <ImagePlus className="h-3 w-3" /> Artwork{item.artwork_name ? ` · ${item.artwork_name}` : ""}
+                                </a>
+                              )}
+                              <div className="mt-1.5">
+                                <select
+                                  className="h-7 w-full max-w-[180px] rounded-none border border-gray-200 bg-white px-2 text-[10px]"
+                                  value={item.proof_status || (item.artwork_url ? "pending_review" : "not_required")}
+                                  onChange={(event) => updateItemProof(item, event.target.value)}
+                                >
+                                  <option value="pending_review">Proof: pending review</option>
+                                  <option value="approved">Proof: approved</option>
+                                  <option value="changes_requested">Proof: changes requested</option>
+                                  <option value="not_required">Proof: not required</option>
+                                </select>
+                              </div>
                             </p>
                           ))}
                         </div>
@@ -992,6 +1288,38 @@ const SbPrintStudio = () => {
           <div className="rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-600">
             Blank stock is reserved automatically at checkout. <strong className="text-gray-900">{metrics.availableBlanks}</strong> pieces are currently available.
           </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-4">
+            <h2 className="font-display text-lg font-bold">Add or top up blank stock</h2>
+            <p className="mt-1 text-xs text-gray-500">Adds pieces to an existing style, colour and size, or creates a new stock row. Reserved pieces stay reserved.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div>
+                <Label className="text-[10px] uppercase tracking-wide text-gray-500">Style</Label>
+                <select className={selectClass} value={blankForm.style} onChange={(event) => setBlankForm({ ...blankForm, style: event.target.value })}>
+                  {garments.map((garment) => (
+                    <option key={garment.id} value={garment.name}>{garment.name}</option>
+                  ))}
+                  {garments.length === 0 && <option value="Standard">Standard</option>}
+                </select>
+              </div>
+              <div>
+                <Label className="text-[10px] uppercase tracking-wide text-gray-500">Colour</Label>
+                <Input value={blankForm.colour} onChange={(event) => setBlankForm({ ...blankForm, colour: event.target.value })} placeholder="Black" />
+              </div>
+              <div>
+                <Label className="text-[10px] uppercase tracking-wide text-gray-500">Size</Label>
+                <Input value={blankForm.size} onChange={(event) => setBlankForm({ ...blankForm, size: event.target.value })} placeholder="M" />
+              </div>
+              <div>
+                <Label className="text-[10px] uppercase tracking-wide text-gray-500">Total quantity</Label>
+                <Input type="number" min={0} value={blankForm.quantity} onChange={(event) => setBlankForm({ ...blankForm, quantity: event.target.value })} />
+              </div>
+              <div className="flex items-end">
+                <Button className="w-full" variant="hero" onClick={addBlankStock} disabled={savingBlank}>
+                  {savingBlank ? <Loader2 className="animate-spin" /> : <Plus />} Save Stock
+                </Button>
+              </div>
+            </div>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {blanks.map((blank) => (
               <BlankStockCard key={blank.id} blank={blank} onSave={async (quantity) => {
@@ -1108,6 +1436,55 @@ const SbPrintStudio = () => {
         </DialogContent>
       </Dialog>
 
+      <Dialog open={garmentDialogOpen} onOpenChange={setGarmentDialogOpen}>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{editingGarment ? "Edit garment type" : "Add garment type"}</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <Label className="text-xs">Name</Label>
+              <Input value={garmentForm.name} onChange={(event) => setGarmentForm({ ...garmentForm, name: event.target.value })} placeholder="Standard, Oversized, Hoodie..." />
+            </div>
+            <div>
+              <Label className="text-xs">Key</Label>
+              <Input value={garmentForm.type_key} onChange={(event) => setGarmentForm({ ...garmentForm, type_key: event.target.value })} placeholder="auto-from-name" />
+              <p className="mt-1 text-[11px] text-gray-500">Stable key stored on orders. Avoid changing it after launch.</p>
+            </div>
+            <div className="sm:col-span-2">
+              <Label className="text-xs">Description</Label>
+              <Textarea value={garmentForm.description} onChange={(event) => setGarmentForm({ ...garmentForm, description: event.target.value })} rows={2} placeholder="Fit, fabric and feel." />
+            </div>
+            <div>
+              <Label className="text-xs">Price adjustment per tee (MWK)</Label>
+              <Input type="number" min={0} value={garmentForm.price_adjustment_mwk} onChange={(event) => setGarmentForm({ ...garmentForm, price_adjustment_mwk: event.target.value })} />
+            </div>
+            <div>
+              <Label className="text-xs">Sort order</Label>
+              <Input type="number" value={garmentForm.sort_order} onChange={(event) => setGarmentForm({ ...garmentForm, sort_order: event.target.value })} />
+            </div>
+            <div>
+              <Label className="text-xs">Sizes</Label>
+              <Input value={garmentForm.sizes_csv} onChange={(event) => setGarmentForm({ ...garmentForm, sizes_csv: event.target.value })} placeholder="XS, S, M, L, XL, XXL" />
+            </div>
+            <div>
+              <Label className="text-xs">Colours</Label>
+              <Input value={garmentForm.colours_csv} onChange={(event) => setGarmentForm({ ...garmentForm, colours_csv: event.target.value })} placeholder="Black, White, Navy, Sand" />
+            </div>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={garmentForm.is_active} onChange={(event) => setGarmentForm({ ...garmentForm, is_active: event.target.checked })} />
+              Live on storefront
+            </label>
+          </div>
+          <div className="mt-5 flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setGarmentDialogOpen(false)}>Cancel</Button>
+            <Button variant="hero" onClick={saveGarment} disabled={savingGarment}>
+              {savingGarment ? <Loader2 className="animate-spin" /> : <Check />} Save Garment Type
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={designDialogOpen} onOpenChange={setDesignDialogOpen}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           <DialogHeader>
@@ -1137,6 +1514,45 @@ const SbPrintStudio = () => {
             <div className="sm:col-span-2">
               <Label className="text-xs">Description</Label>
               <Textarea value={designForm.description} onChange={(event) => setDesignForm({ ...designForm, description: event.target.value })} rows={2} />
+            </div>
+            <div className="sm:col-span-2">
+              <Label className="text-xs">Design artwork</Label>
+              <div className="mt-1 flex flex-wrap items-center gap-3 border border-gray-200 p-3">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-gray-200 bg-[#f6f6f4]">
+                  {designForm.artwork_url ? (
+                    <img src={designForm.artwork_url} alt="Design artwork" className="h-full w-full object-contain" />
+                  ) : (
+                    <Palette className="h-6 w-6 text-gray-300" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-gray-500">
+                    Upload the actual print artwork. Customers see it on the tee preview instead of the typographic fallback.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <label className="inline-flex cursor-pointer items-center gap-2 border border-gray-300 bg-white px-3 py-2 text-xs font-semibold hover:border-primary">
+                      {uploadingDesignArtwork ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+                      {uploadingDesignArtwork ? "Uploading..." : designForm.artwork_url ? "Replace artwork" : "Upload artwork"}
+                      <input
+                        type="file"
+                        accept={PRINT_UPLOAD_ACCEPT}
+                        className="sr-only"
+                        disabled={uploadingDesignArtwork}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = "";
+                          void handleDesignArtworkUpload(file);
+                        }}
+                      />
+                    </label>
+                    {designForm.artwork_url && (
+                      <Button variant="ghost" size="sm" onClick={() => setDesignForm({ ...designForm, artwork_url: "" })}>
+                        <X /> Remove
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
             <div>
               <Label className="text-xs">Preview background</Label>
@@ -1184,7 +1600,7 @@ const SbPrintStudio = () => {
       </Dialog>
 
       <div className="grid gap-3 rounded-xl border border-gray-200 bg-white p-4 text-xs text-gray-500 sm:grid-cols-3">
-        <p><strong className="text-gray-900">Tee styles:</strong> {PRINT_TSHIRT_STYLES.join(", ")}</p>
+        <p><strong className="text-gray-900">Garment types:</strong> {garments.map((garment) => garment.name).join(", ") || "None yet"}</p>
         <p><strong className="text-gray-900">Colours:</strong> {PRINT_TSHIRT_COLOURS.join(", ")}</p>
         <p><strong className="text-gray-900">Sizes:</strong> {PRINT_TSHIRT_SIZES.join(", ")}</p>
       </div>

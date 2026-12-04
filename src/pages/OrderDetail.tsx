@@ -10,6 +10,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { redirectToPayChangu } from "@/lib/paychangu";
 import { buildSbPaymentRef } from "@/lib/paymentRefs";
 import { isOrderPayable } from "@/lib/paymentStatus";
+import { safePrintArtworkUrl } from "@/lib/sbPrintUpload";
 import { PRINT_PRODUCTION_STEPS } from "@/data/sbPrintStudio";
 import { verifyOrderPayment } from "@/lib/paymentVerify";
 import { ArrowLeft, Check, Truck, Package, MessageCircle, Sparkles, CreditCard } from "lucide-react";
@@ -54,6 +55,12 @@ interface PrintItemRow {
   cloth_type: string | null;
   print_method_key: string | null;
   print_method_name: string | null;
+  garment_type_key: string | null;
+  garment_type_name: string | null;
+  print_area: string | null;
+  artwork_url: string | null;
+  artwork_name: string | null;
+  proof_status: string | null;
   quantity: number;
   personalisation: Record<string, string> | null;
   group_people: Array<Record<string, string>> | null;
@@ -284,6 +291,7 @@ const OrderDetailPage = () => {
             <div className="space-y-3 border-t border-primary/10 pt-4">
               {printItems.map((item) => {
                 const details = Object.entries(item.personalisation || {}).filter(([, value]) => String(value || "").trim());
+                const artworkHref = safePrintArtworkUrl(item.artwork_url);
                 return (
                   <div key={item.id} className="rounded-xl border border-border/60 bg-white p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -293,8 +301,25 @@ const OrderDetailPage = () => {
                           {item.tshirt_style} · {item.tshirt_colour} · {item.size}
                           {item.cloth_type ? ` · ${item.cloth_type}` : ""}
                           {item.print_method_name ? ` · ${item.print_method_name}` : ""}
+                          {item.print_area ? ` · ${item.print_area.replace("-", " ")}` : ""}
+                          {item.artwork_url ? " · custom artwork" : ""}
                           {item.group_people && item.group_people.length > 1 ? ` · ${item.group_people.length} people` : ""}
                         </p>
+                        {artworkHref && (
+                          <a
+                            href={artworkHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 inline-flex text-xs font-semibold text-primary hover:underline"
+                          >
+                            View artwork{item.artwork_name ? ` · ${item.artwork_name}` : ""}
+                          </a>
+                        )}
+                        {item.proof_status && item.proof_status !== "not_required" && (
+                          <p className="mt-1 text-[11px] text-muted-foreground">
+                            Artwork proof: {String(item.proof_status).replace(/_/g, " ")}
+                          </p>
+                        )}
                       </div>
                       {(item.preview_snapshot?.designSlug || item.moment_key) && (
                         <Button asChild variant="outline" size="sm">

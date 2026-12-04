@@ -15,13 +15,14 @@ export const PrintDesignCard = ({ design, basePrice }: Props) => {
       to={`/print-studio/design/${design.slug}`}
       className="group flex h-full flex-col overflow-hidden border border-black/[0.06] bg-white transition-all duration-500 hover:border-black/15 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.18)]"
     >
-      <div className="bg-[#f6f6f4] p-4 sm:p-5">
+      <div className="overflow-hidden border-b border-black/[0.05] bg-[#eceae5]">
         <PrintDesignPreview
           name={design.name}
           previewBg={design.previewBg}
           previewAccent={design.previewAccent}
           previewText={design.previewText}
-          className="border-0 rounded-xl"
+          artworkUrl={design.artworkUrl}
+          className="transition-transform duration-700 group-hover:scale-[1.02]"
         />
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">

@@ -15,9 +15,22 @@ export interface CartPrintMeta {
   tshirtColour: string;
   size: string;
   clothType?: string;
+  garmentTypeKey?: string;
+  garmentTypeName?: string;
+  garmentSurchargeMwk?: number;
   printMethodKey?: string;
   printMethodName?: string;
   methodSurchargeMwk?: number;
+  printArea?: string;
+  artworkUrl?: string;
+  artworkName?: string;
+  artworkFeeMwk?: number;
+  artworkWidth?: number;
+  artworkHeight?: number;
+  artworkDpi?: number;
+  artworkScale?: number;
+  artworkOffsetX?: number;
+  artworkOffsetY?: number;
   personalisation: Record<string, string>;
   groupPeople?: Array<Record<string, string>>;
   eventDate?: string;
@@ -102,6 +115,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           custom: item.print?.isCustom,
           baseOverride: item.print?.basePriceMwk ?? null,
           methodSurchargeMwk: item.print?.methodSurchargeMwk ?? 0,
+          garmentSurchargeMwk: item.print?.garmentSurchargeMwk ?? 0,
+          artworkSurchargeMwk: item.print?.artworkFeeMwk ?? 0,
         });
         return {
           ...item,

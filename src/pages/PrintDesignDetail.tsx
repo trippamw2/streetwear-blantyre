@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
+  BookmarkPlus,
   CalendarDays,
   Check,
   Clock,
@@ -12,8 +13,9 @@ import {
   Share2,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
+  Upload,
   Users,
+  X,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -28,23 +30,28 @@ import { formatMWK } from "@/data/products";
 import {
   DEFAULT_PRINT_CLOTH_TYPE,
   MOMENT_FIELDS,
+  PRINT_AREAS,
   PRINT_TSHIRT_COLOURS,
   PRINT_TSHIRT_SIZES,
-  PRINT_TSHIRT_STYLES,
   buildPrintShareToken,
   calculatePrintLineTotal,
   calculatePrintUnitPrice,
   estimateCompletionDate,
+  getPrintArea,
   getPrintClothTypes,
+  getPrintDpi,
+  getPrintGarmentTypes,
   getPrintMethodsForCloth,
   getPrintMoment,
+  resolvePrintGarment,
   resolvePrintMethod,
   type PrintField,
   type PrintMomentKey,
 } from "@/data/sbPrintStudio";
-import { usePrintDesign, usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
+import { usePrintDesign, usePrintGarmentTypes, usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { PRINT_DPI_MIN, PRINT_DPI_WARN, PRINT_UPLOAD_ACCEPT, getPrintDpiStatus, uploadPrintArtwork } from "@/lib/sbPrintUpload";
 
 const selectClass =
   "flex h-11 w-full rounded-none border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -63,14 +70,24 @@ const PrintDesignDetail = () => {
   const { design, loading } = usePrintDesign(slug);
   const { pricing } = usePrintPricing();
   const { methods } = usePrintMethods();
+  const { garments } = usePrintGarmentTypes();
   const { add } = useCart();
   const { user } = useAuth();
 
-  const [style, setStyle] = useState<string>(PRINT_TSHIRT_STYLES[0]);
+  const [garmentTypeKey, setGarmentTypeKey] = useState<string>("standard");
   const [colour, setColour] = useState<string>(PRINT_TSHIRT_COLOURS[0]);
   const [size, setSize] = useState<string>(PRINT_TSHIRT_SIZES[2]);
   const [clothType, setClothType] = useState<string>(DEFAULT_PRINT_CLOTH_TYPE);
   const [printMethodKey, setPrintMethodKey] = useState<string>("");
+  const [printArea, setPrintArea] = useState<string>("front");
+  const [artworkUrl, setArtworkUrl] = useState<string | null>(null);
+  const [artworkName, setArtworkName] = useState<string>("");
+  const [artworkDimensions, setArtworkDimensions] = useState<{ width: number; height: number } | null>(null);
+  const [artworkScale, setArtworkScale] = useState(1);
+  const [artworkOffsetX, setArtworkOffsetX] = useState(0);
+  const [artworkOffsetY, setArtworkOffsetY] = useState(0);
+  const [uploadingArtwork, setUploadingArtwork] = useState(false);
+  const [savingDesign, setSavingDesign] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [personalisation, setPersonalisation] = useState<Record<string, string>>({});
   const [eventDate, setEventDate] = useState("");
@@ -82,6 +99,33 @@ const PrintDesignDetail = () => {
 
   const moment = design ? getPrintMoment(design.momentKey) : undefined;
   const momentKey = (design?.momentKey || "other") as PrintMomentKey;
+
+  const garmentList = useMemo(() => getPrintGarmentTypes(garments), [garments]);
+  const selectedGarment = useMemo(
+    () => resolvePrintGarment(garments, garmentTypeKey),
+    [garments, garmentTypeKey],
+  );
+  const style = selectedGarment.name;
+  const availableSizes = selectedGarment.sizes.length > 0 ? selectedGarment.sizes : [...PRINT_TSHIRT_SIZES];
+  const availableColours = selectedGarment.colours.length > 0 ? selectedGarment.colours : [...PRINT_TSHIRT_COLOURS];
+  const activePrintArea = getPrintArea(printArea);
+  const artworkDpi = artworkDimensions
+    ? getPrintDpi(artworkDimensions.width, activePrintArea.widthIn)
+    : 0;
+  const artworkDpiStatus = artworkUrl ? getPrintDpiStatus(artworkDpi) : "ok";
+  const artworkFee = artworkUrl ? pricing.artworkFeeMwk : 0;
+
+  useEffect(() => {
+    if (garmentList.length === 0) return;
+    if (!garmentList.some((garment) => garment.key === garmentTypeKey)) {
+      setGarmentTypeKey(garmentList[0].key);
+    }
+  }, [garmentList, garmentTypeKey]);
+
+  useEffect(() => {
+    if (!availableSizes.includes(size)) setSize(availableSizes[Math.min(2, availableSizes.length - 1)]);
+    if (!availableColours.includes(colour)) setColour(availableColours[0]);
+  }, [availableSizes, availableColours, size, colour]);
 
   const clothTypes = useMemo(() => getPrintClothTypes(methods), [methods]);
   const compatibleMethods = useMemo(
@@ -119,11 +163,21 @@ const PrintDesignDetail = () => {
       .maybeSingle()
       .then(({ data }) => {
         if (cancelled || !data) return;
-        setStyle(data.tshirt_style || PRINT_TSHIRT_STYLES[0]);
+        setGarmentTypeKey(
+          data.garment_type_key
+            || data.preview_snapshot?.garmentTypeKey
+            || String(data.tshirt_style || "standard").toLowerCase(),
+        );
         setColour(data.tshirt_colour || PRINT_TSHIRT_COLOURS[0]);
         setSize(data.size || PRINT_TSHIRT_SIZES[2]);
         setClothType(data.cloth_type || data.preview_snapshot?.clothType || DEFAULT_PRINT_CLOTH_TYPE);
         setPrintMethodKey(data.print_method_key || data.preview_snapshot?.printMethodKey || "");
+        setPrintArea(data.print_area || data.preview_snapshot?.printArea || "front");
+        setArtworkUrl(data.artwork_url || data.preview_snapshot?.artworkUrl || null);
+        setArtworkName(data.artwork_name || data.preview_snapshot?.artworkName || "");
+        setArtworkScale(Number(data.artwork_scale ?? data.preview_snapshot?.artworkScale ?? 1));
+        setArtworkOffsetX(Number(data.artwork_offset_x ?? data.preview_snapshot?.artworkOffsetX ?? 0));
+        setArtworkOffsetY(Number(data.artwork_offset_y ?? data.preview_snapshot?.artworkOffsetY ?? 0));
         setQuantity(data.quantity || 1);
         setPersonalisation((data.personalisation as Record<string, string>) || {});
         setRush(Boolean(data.preview_snapshot?.rush));
@@ -157,11 +211,18 @@ const PrintDesignDetail = () => {
       .then(({ data }: { data: { payload?: Record<string, any> } | null }) => {
         if (cancelled || !data?.payload) return;
         const payload = data.payload;
-        if (payload.style) setStyle(payload.style);
+        if (payload.garmentTypeKey) setGarmentTypeKey(payload.garmentTypeKey);
+        else if (payload.style) setGarmentTypeKey(String(payload.style).toLowerCase());
         if (payload.colour) setColour(payload.colour);
         if (payload.size) setSize(payload.size);
         if (payload.clothType) setClothType(payload.clothType);
         if (payload.printMethodKey) setPrintMethodKey(payload.printMethodKey);
+        if (payload.printArea) setPrintArea(payload.printArea);
+        if (payload.artworkUrl) setArtworkUrl(payload.artworkUrl);
+        if (payload.artworkName) setArtworkName(payload.artworkName);
+        if (payload.artworkScale !== undefined) setArtworkScale(Number(payload.artworkScale));
+        if (payload.artworkOffsetX !== undefined) setArtworkOffsetX(Number(payload.artworkOffsetX));
+        if (payload.artworkOffsetY !== undefined) setArtworkOffsetY(Number(payload.artworkOffsetY));
         if (payload.quantity) setQuantity(payload.quantity);
         if (payload.personalisation) setPersonalisation(payload.personalisation);
         if (payload.eventDate) setEventDate(payload.eventDate);
@@ -209,6 +270,8 @@ const PrintDesignDetail = () => {
     custom: false,
     baseOverride: design?.basePriceMwk ?? null,
     methodSurchargeMwk: selectedMethod?.priceAdjustmentMwk ?? 0,
+    garmentSurchargeMwk: selectedGarment.priceAdjustmentMwk ?? 0,
+    artworkSurchargeMwk: artworkFee,
   };
   const unitPricing = calculatePrintUnitPrice(pricing, effectiveQuantity, pricingOptions);
   const lineTotal = calculatePrintLineTotal(pricing, effectiveQuantity, pricingOptions);
@@ -254,6 +317,14 @@ const PrintDesignDetail = () => {
       });
       return;
     }
+    if (artworkUrl && artworkDpiStatus === "blocked") {
+      toast({
+        title: "Artwork resolution is too low",
+        description: `This file is about ${artworkDpi} DPI at ${activePrintArea.label} size. Use at least ${PRINT_DPI_MIN} DPI, or choose a smaller print area.`,
+        variant: "destructive",
+      });
+      return;
+    }
 
     const groupPeople = groupList.map((name) => ({ name }));
     const key = [
@@ -263,6 +334,12 @@ const PrintDesignDetail = () => {
       colour,
       size,
       clothType,
+      garmentTypeKey,
+      printArea,
+      artworkUrl || "no-artwork",
+      String(artworkScale),
+      String(artworkOffsetX),
+      String(artworkOffsetY),
       selectedMethod?.key || "method",
       JSON.stringify(personalisation),
       groupPeople.map((person) => person.name).join("|"),
@@ -287,9 +364,22 @@ const PrintDesignDetail = () => {
           tshirtColour: colour,
           size,
           clothType,
+          garmentTypeKey: selectedGarment.key,
+          garmentTypeName: selectedGarment.name,
+          garmentSurchargeMwk: selectedGarment.priceAdjustmentMwk ?? 0,
           printMethodKey: selectedMethod?.key,
           printMethodName: selectedMethod?.name,
           methodSurchargeMwk: selectedMethod?.priceAdjustmentMwk ?? 0,
+          printArea,
+          artworkUrl: artworkUrl || undefined,
+          artworkName: artworkName || undefined,
+          artworkFeeMwk: artworkFee,
+          artworkWidth: artworkDimensions?.width,
+          artworkHeight: artworkDimensions?.height,
+          artworkDpi: artworkDpi || undefined,
+          artworkScale,
+          artworkOffsetX,
+          artworkOffsetY,
           personalisation,
           groupPeople: groupPeople.length > 1 ? groupPeople : undefined,
           eventDate: eventDate || undefined,
@@ -310,8 +400,112 @@ const PrintDesignDetail = () => {
     window.dispatchEvent(new Event("sb:cart-open"));
     toast({
       title: "Added to your bag",
-      description: `${design.name} · ${style} · ${colour} · ${size} · ${clothType} · ${selectedMethod?.name || "print method"}`,
+      description: `${design.name} · ${style} · ${colour} · ${size} · ${clothType} · ${selectedMethod?.name || "print method"}${artworkUrl ? " · your artwork" : ""}`,
     });
+  };
+
+  const buildDesignPayload = () => ({
+    designSlug: design?.slug,
+    designName: design?.name,
+    garmentTypeKey: selectedGarment.key,
+    garmentTypeName: selectedGarment.name,
+    style,
+    colour,
+    size,
+    clothType,
+    printMethodKey: selectedMethod?.key,
+    printMethodName: selectedMethod?.name,
+    printArea,
+    artworkUrl: artworkUrl || undefined,
+    artworkName: artworkName || undefined,
+    artworkDpi: artworkDpi || undefined,
+    artworkScale,
+    artworkOffsetX,
+    artworkOffsetY,
+    quantity: effectiveQuantity,
+    personalisation,
+    groupPeople: groupList.map((name) => ({ name })),
+    eventDate,
+    rush,
+  });
+
+  const handleArtworkChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setUploadingArtwork(true);
+    try {
+      const uploaded = await uploadPrintArtwork(file);
+      setArtworkUrl(uploaded.url);
+      setArtworkName(uploaded.name);
+      setArtworkDimensions({ width: uploaded.width, height: uploaded.height });
+      setArtworkScale(1);
+      setArtworkOffsetX(0);
+      setArtworkOffsetY(0);
+      const dpi = getPrintDpi(uploaded.width, activePrintArea.widthIn);
+      const status = getPrintDpiStatus(dpi);
+      toast({
+        title: status === "blocked" ? "Artwork needs a larger file" : "Artwork added",
+        description:
+          status === "blocked"
+            ? `This file is about ${dpi} DPI at ${activePrintArea.label} size. Minimum is ${PRINT_DPI_MIN} DPI. Upload a larger image or choose a smaller print area.`
+            : status === "warning"
+              ? `That image is about ${dpi} DPI at ${activePrintArea.label} size. It may print softly; ${PRINT_DPI_WARN}+ DPI is best.`
+              : "Your artwork is ready. Check the live preview before adding to bag.",
+        variant: status === "blocked" ? "destructive" : "default",
+      });
+    } catch (error) {
+      toast({
+        title: "Could not add artwork",
+        description: error instanceof Error ? error.message : "Try another image.",
+        variant: "destructive",
+      });
+    } finally {
+      setUploadingArtwork(false);
+    }
+  };
+
+  const handleSaveDesign = async () => {
+    if (!user) {
+      try {
+        const token = buildPrintShareToken();
+        const payload = buildDesignPayload();
+        const current = JSON.parse(localStorage.getItem("sb-print-saved-designs") || "[]");
+        localStorage.setItem(
+          "sb-print-saved-designs",
+          JSON.stringify([
+            { token, designSlug: design?.slug, designName: design?.name, createdAt: new Date().toISOString(), payload },
+            ...(Array.isArray(current) ? current : []),
+          ].slice(0, 30)),
+        );
+        toast({ title: "Saved on this device", description: "Sign in later to keep designs in your account." });
+      } catch {
+        toast({ title: "Could not save design", variant: "destructive" });
+      }
+      return;
+    }
+    setSavingDesign(true);
+    try {
+      const token = buildPrintShareToken();
+      const { error } = await (supabase as any).from("sb_print_saved_designs").insert({
+        brand_id: "11111111-1111-1111-1111-111111111111",
+        user_id: user.id,
+        share_token: token,
+        design_id: design?.id || null,
+        moment_key: design?.momentKey || "other",
+        payload: buildDesignPayload(),
+      });
+      if (error) throw error;
+      toast({ title: "Saved to My Designs", description: "Open My Designs to reload or share it later." });
+    } catch (error) {
+      toast({
+        title: "Could not save design",
+        description: error instanceof Error ? error.message : "Try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSavingDesign(false);
+    }
   };
 
   const handleShare = async () => {
@@ -325,21 +519,7 @@ const PrintDesignDetail = () => {
         share_token: token,
         design_id: design.id,
         moment_key: design.momentKey,
-        payload: {
-          designSlug: design.slug,
-          designName: design.name,
-          style,
-          colour,
-          size,
-          clothType,
-          printMethodKey: selectedMethod?.key,
-          printMethodName: selectedMethod?.name,
-          quantity: effectiveQuantity,
-          personalisation,
-          groupPeople: groupList.map((name) => ({ name })),
-          eventDate,
-          rush,
-        },
+        payload: buildDesignPayload(),
       });
       if (error) throw error;
       const url = `${window.location.origin}/print-studio/shared/${token}`;
@@ -388,6 +568,12 @@ const PrintDesignDetail = () => {
         >
           <ArrowLeft className="h-3.5 w-3.5" /> {moment?.label || design.momentKey} designs
         </Link>
+        <Link
+          to="/print-studio/my-designs"
+          className="ml-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500 hover:text-primary"
+        >
+          My designs
+        </Link>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.9fr)] lg:gap-12">
           <div className="lg:sticky lg:top-24 lg:self-start">
@@ -396,8 +582,13 @@ const PrintDesignDetail = () => {
               previewBg={design.previewBg}
               previewAccent={design.previewAccent}
               previewText={design.previewText}
+              artworkUrl={artworkUrl || design.artworkUrl}
               personalisation={personalisation}
               colour={colour}
+              printArea={printArea}
+              artworkScale={artworkScale}
+              artworkOffsetX={artworkOffsetX}
+              artworkOffsetY={artworkOffsetY}
               className="bg-[#f1f1ee]"
             />
             <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-gray-500">
@@ -432,7 +623,6 @@ const PrintDesignDetail = () => {
               {fields.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-primary" />
                     <h2 className="font-display text-xl font-bold">Personalise it</h2>
                   </div>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -482,17 +672,26 @@ const PrintDesignDetail = () => {
                 <h2 className="font-display text-xl font-bold">Choose your tee</h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <Label className="text-xs font-semibold">Style</Label>
-                    <select className={selectClass} value={style} onChange={(event) => setStyle(event.target.value)}>
-                      {PRINT_TSHIRT_STYLES.map((option) => (
-                        <option key={option} value={option}>{option}</option>
+                    <Label className="text-xs font-semibold">Garment</Label>
+                    <select
+                      className={selectClass}
+                      value={selectedGarment.key}
+                      onChange={(event) => setGarmentTypeKey(event.target.value)}
+                    >
+                      {garmentList.map((garment) => (
+                        <option key={garment.key} value={garment.key}>
+                          {garment.name}{garment.priceAdjustmentMwk > 0 ? ` (+${formatMWK(garment.priceAdjustmentMwk)})` : ""}
+                        </option>
                       ))}
                     </select>
+                    {selectedGarment.description && (
+                      <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{selectedGarment.description}</p>
+                    )}
                   </div>
                   <div>
                     <Label className="text-xs font-semibold">Colour</Label>
                     <select className={selectClass} value={colour} onChange={(event) => setColour(event.target.value)}>
-                      {PRINT_TSHIRT_COLOURS.map((option) => (
+                      {availableColours.map((option) => (
                         <option key={option} value={option}>{option}</option>
                       ))}
                     </select>
@@ -501,7 +700,7 @@ const PrintDesignDetail = () => {
                 <div className="mt-4">
                   <Label className="text-xs font-semibold">Size</Label>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {PRINT_TSHIRT_SIZES.map((option) => (
+                    {availableSizes.map((option) => (
                       <button
                         key={option}
                         type="button"
@@ -583,6 +782,126 @@ const PrintDesignDetail = () => {
                   </div>
                   <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
                     Final blank and method are confirmed by SB before printing. Prices update with your selection.
+                  </p>
+                </div>
+
+                <div className="border border-black/[0.08] bg-white p-4 sm:p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-xl font-bold">Add your artwork</h2>
+                      <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                        Upload your own logo, photo or illustration. PNG, JPG, WEBP or GIF up to 5MB. We only print files that pass SB quality check.
+                      </p>
+                    </div>
+                    <span className="bg-[#f1f1ee] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-gray-600">
+                      Optional
+                    </span>
+                  </div>
+
+                  <div className="mt-4">
+                    <Label className="text-xs font-semibold">Print area</Label>
+                    <select className={selectClass} value={printArea} onChange={(event) => setPrintArea(event.target.value)}>
+                      {PRINT_AREAS.map((area) => (
+                        <option key={area.key} value={area.key}>{area.label} · {area.widthIn} × {area.heightIn} in</option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{activePrintArea.description}</p>
+                  </div>
+
+                  {artworkUrl ? (
+                    <div className="mt-4 border border-gray-200 p-3">
+                      <div className="flex items-start gap-3">
+                        <img src={artworkUrl} alt={artworkName || "Your artwork"} className="h-20 w-20 shrink-0 border border-gray-100 bg-[#f6f6f4] object-contain" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold">{artworkName || "Your artwork"}</p>
+                          {artworkDimensions && (
+                            <p className="mt-1 text-[11px] text-gray-500">
+                              {artworkDimensions.width} × {artworkDimensions.height}px · about {artworkDpi} DPI at {activePrintArea.label} size
+                            </p>
+                          )}
+                          <span className={cn(
+                            "mt-2 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em]",
+                            artworkDpiStatus === "ok"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : artworkDpiStatus === "warning"
+                                ? "bg-amber-50 text-amber-800"
+                                : "bg-red-50 text-red-700",
+                          )}>
+                            {artworkDpiStatus === "ok" ? "Print ready" : artworkDpiStatus === "warning" ? "Check resolution" : "Too low for print"}
+                          </span>
+                          {artworkDpiStatus !== "ok" && (
+                            <p className={cn("mt-2 text-[11px] leading-relaxed", artworkDpiStatus === "warning" ? "text-amber-800" : "text-red-700")}>
+                              {artworkDpiStatus === "warning"
+                                ? `This may look soft at ${activePrintArea.label} size. For the sharpest finish, upload a larger version or choose Left chest / Sleeve.`
+                                : `This file is below ${PRINT_DPI_MIN} DPI for ${activePrintArea.label}. Upload a larger image or choose a smaller print area before adding to bag.`}
+                            </p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setArtworkUrl(null);
+                            setArtworkName("");
+                            setArtworkDimensions(null);
+                            setArtworkScale(1);
+                            setArtworkOffsetX(0);
+                            setArtworkOffsetY(0);
+                          }}
+                          className="shrink-0 p-1 text-gray-500 hover:text-red-600"
+                          aria-label="Remove artwork"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                        <div>
+                          <Label className="text-[11px] text-gray-500">Artwork size</Label>
+                          <input type="range" min={60} max={140} value={Math.round(artworkScale * 100)} onChange={(e) => setArtworkScale(Number(e.target.value) / 100)} className="mt-1 w-full" />
+                        </div>
+                        <div>
+                          <Label className="text-[11px] text-gray-500">Horizontal position</Label>
+                          <input type="range" min={-25} max={25} value={artworkOffsetX} onChange={(e) => setArtworkOffsetX(Number(e.target.value))} className="mt-1 w-full" />
+                        </div>
+                        <div>
+                          <Label className="text-[11px] text-gray-500">Vertical position</Label>
+                          <input type="range" min={-25} max={25} value={artworkOffsetY} onChange={(e) => setArtworkOffsetY(Number(e.target.value))} className="mt-1 w-full" />
+                        </div>
+                      </div>
+                      <button type="button" className="mt-2 text-[11px] font-semibold text-gray-500 hover:text-primary" onClick={() => { setArtworkScale(1); setArtworkOffsetX(0); setArtworkOffsetY(0); }}>
+                        Reset artwork position
+                      </button>
+                    </div>
+                  ) : (
+                    <label
+                      htmlFor="print-artwork"
+                      className="mt-4 flex cursor-pointer items-center gap-3 border border-dashed border-gray-300 bg-[#fafafa] px-4 py-5 text-sm text-gray-600 transition-colors hover:border-primary"
+                    >
+                      {uploadingArtwork ? <Loader2 className="h-5 w-5 animate-spin text-primary" /> : <Upload className="h-5 w-5 text-primary" />}
+                      <span>
+                        <span className="block font-semibold text-[#141414]">
+                          {uploadingArtwork ? "Uploading artwork..." : "Upload your artwork"}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-gray-500">
+                          {design.artworkUrl ? "Upload yours to replace the SB design artwork." : "Transparent PNG works best for logos."}
+                        </span>
+                      </span>
+                      <input
+                        id="print-artwork"
+                        type="file"
+                        accept={PRINT_UPLOAD_ACCEPT}
+                        className="sr-only"
+                        onChange={handleArtworkChange}
+                        disabled={uploadingArtwork}
+                      />
+                    </label>
+                  )}
+
+                  <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
+                    {artworkFee > 0
+                      ? `Artwork handling adds ${formatMWK(artworkFee)} per tee. ` 
+                      : ""}
+                    SB confirms the final print file on WhatsApp before production. Delivery is calculated at checkout.
                   </p>
                 </div>
 
@@ -700,6 +1019,18 @@ const PrintDesignDetail = () => {
                       <span>{formatMWK(unitPricing.methodSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
+                  {unitPricing.garmentSurcharge > 0 && (
+                    <div className="flex justify-between text-gray-600">
+                      <span>{selectedGarment.name} · {effectiveQuantity} × {formatMWK(unitPricing.garmentSurcharge)}</span>
+                      <span>{formatMWK(unitPricing.garmentSurcharge * effectiveQuantity)}</span>
+                    </div>
+                  )}
+                  {unitPricing.artworkSurcharge > 0 && (
+                    <div className="flex justify-between text-gray-600">
+                      <span>Artwork handling · {effectiveQuantity} × {formatMWK(unitPricing.artworkSurcharge)}</span>
+                      <span>{formatMWK(unitPricing.artworkSurcharge * effectiveQuantity)}</span>
+                    </div>
+                  )}
                   {unitPricing.discount > 0 && (
                     <div className="flex justify-between text-emerald-700">
                       <span>Group discount</span>
@@ -722,11 +1053,14 @@ const PrintDesignDetail = () => {
                 <Button type="button" variant="hero" size="lg" className="mt-5 w-full" onClick={handleAdd}>
                   <ShoppingBag /> Add to Bag
                 </Button>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <Button type="button" variant="outline" onClick={handleShare} disabled={sharing}>
-                    {sharing ? <Loader2 className="animate-spin" /> : <Share2 />} Save & Share
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <Button type="button" variant="outline" onClick={handleSaveDesign} disabled={savingDesign}>
+                    {savingDesign ? <Loader2 className="animate-spin" /> : <BookmarkPlus />} Save
                   </Button>
-                  <Button type="button" variant="outline" asChild>
+                  <Button type="button" variant="outline" onClick={handleShare} disabled={sharing}>
+                    {sharing ? <Loader2 className="animate-spin" /> : <Share2 />} Share
+                  </Button>
+                  <Button type="button" variant="outline" asChild className="col-span-2 sm:col-span-1">
                     <a
                       href={`https://wa.me/265982972977?text=${encodeURIComponent(`Hi SB, I need help with the ${design.name} Print Studio design.`)}`}
                       target="_blank"
@@ -740,7 +1074,7 @@ const PrintDesignDetail = () => {
 
               <div className="grid gap-3 text-sm text-gray-600 sm:grid-cols-2">
                 <div className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-primary" /> Quality-checked before handover.</div>
-                <div className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" /> Standard production {pricing.productionDaysMin}–{pricing.productionDaysMax} working days.</div>
+                <div className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" /> Standard production {pricing.productionDaysMin} to {pricing.productionDaysMax} working days.</div>
               </div>
             </div>
           </div>

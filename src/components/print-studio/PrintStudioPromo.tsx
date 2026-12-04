@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const PrintStudioPromo = () => (
@@ -26,15 +26,12 @@ export const PrintStudioPromo = () => (
 
       <div className="flex items-center px-5 py-14 sm:px-10 sm:py-20 lg:px-14">
         <div className="max-w-lg">
-          <div className="flex items-center gap-2 text-white/55">
-            <Sparkles className="h-4 w-4" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em]">Personalise it</p>
-          </div>
-          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.03em] sm:text-5xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/55">SB Print Studio</p>
+          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.03em] sm:text-5xl text-balance">
             Your moment.<br />Your design.<br /><span className="text-white/55">Your tee.</span>
           </h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
-            Birthdays, weddings, crews, graduations, teams — SB Print Studio turns the moment into a tee you can wear.
+            Birthdays, weddings, crews, graduations, teams. Turn the moments that matter into a tee you can actually wear.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="hero" size="lg" className="bg-white text-[#141414] hover:bg-white/90">
@@ -45,7 +42,7 @@ export const PrintStudioPromo = () => (
             </Button>
           </div>
           <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40">
-            Group orders · Rush production · PayChangu checkout
+            Group orders. Rush production. PayChangu checkout.
           </p>
         </div>
       </div>

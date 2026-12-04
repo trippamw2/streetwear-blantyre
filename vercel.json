@@ -1,28 +1,54 @@
 {
   "rewrites": [
-    { "source": "/api/payment/callback", "destination": "/api/payment/callback" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/api/payment/callback",
+      "destination": "/api/payment/callback"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
   ],
   "crons": [
-    { "path": "/api/cron/charge-subscriptions", "schedule": "0 6 * * *" },
-    { "path": "/api/cron/support-sla", "schedule": "0 * * * *" },
-    { "path": "/api/cron/lf-lifecycle", "schedule": "30 7 * * *" }
+    {
+      "path": "/api/cron/charge-subscriptions",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/support-sla",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/lf-lifecycle",
+      "schedule": "30 7 * * *"
+    }
   ],
   "headers": [
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Service-Worker-Allowed", "value": "/" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
       ]
     },
     {
       "source": "/brand/lake-fresh/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
     }
   ]
 }
-

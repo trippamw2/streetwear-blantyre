@@ -14,7 +14,6 @@ export type PrintMomentKey =
 
 export interface PrintMoment {
   key: PrintMomentKey;
-  emoji: string;
   label: string;
   headline: string;
   description: string;
@@ -25,7 +24,6 @@ export interface PrintMoment {
 export const PRINT_MOMENTS: PrintMoment[] = [
   {
     key: "birthday",
-    emoji: "🎂",
     label: "Birthday",
     headline: "Make their birthday unforgettable.",
     description:
@@ -35,7 +33,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "anniversary",
-    emoji: "❤️",
     label: "Anniversary",
     headline: "Some dates deserve to be worn.",
     description:
@@ -45,7 +42,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "wedding",
-    emoji: "💍",
     label: "Wedding",
     headline: "One day. One crew. One story.",
     description:
@@ -55,7 +51,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "baby",
-    emoji: "👶",
     label: "Baby",
     headline: "Small moments. Big memories.",
     description:
@@ -65,7 +60,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "graduation",
-    emoji: "🎓",
     label: "Graduation",
     headline: "You earned the moment. Wear it.",
     description:
@@ -75,7 +69,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "friends",
-    emoji: "👯",
     label: "Friends/Group",
     headline: "Your people. Your identity.",
     description:
@@ -85,7 +78,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "sports",
-    emoji: "⚽",
     label: "Sports",
     headline: "Represent your team.",
     description:
@@ -95,7 +87,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
   },
   {
     key: "other",
-    emoji: "✨",
     label: "Other",
     headline: "Your idea. Our craft.",
     description:
@@ -180,6 +171,99 @@ export const PRINT_TSHIRT_COLOURS = ["Black", "White", "Navy", "Sand"] as const;
 export const PRINT_TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
 export const DEFAULT_PRINT_CLOTH_TYPE = "100% Cotton";
+
+export interface PrintGarmentType {
+  key: string;
+  name: string;
+  description: string;
+  /** Per-piece price adjustment in MWK. Admin-controlled. */
+  priceAdjustmentMwk: number;
+  sizes: string[];
+  colours: string[];
+  isActive: boolean;
+  sortOrder: number;
+}
+
+export const FALLBACK_PRINT_GARMENT_TYPES: PrintGarmentType[] = [
+  {
+    key: "standard",
+    name: "Standard",
+    description: "Classic everyday fit with a clean shoulder and straight hem.",
+    priceAdjustmentMwk: 0,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colours: ["Black", "White", "Navy", "Sand"],
+    isActive: true,
+    sortOrder: 10,
+  },
+  {
+    key: "oversized",
+    name: "Oversized",
+    description: "Relaxed streetwear fit with dropped shoulders and extra room.",
+    priceAdjustmentMwk: 0,
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colours: ["Black", "White", "Navy", "Sand"],
+    isActive: true,
+    sortOrder: 20,
+  },
+];
+
+export const getPrintGarmentTypes = (garments: PrintGarmentType[]) =>
+  garments
+    .filter((garment) => garment.isActive !== false)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
+export function resolvePrintGarment(garments: PrintGarmentType[], key?: string) {
+  const active = getPrintGarmentTypes(garments);
+  if (active.length === 0) return FALLBACK_PRINT_GARMENT_TYPES[0];
+  return active.find((garment) => garment.key === key) || active[0];
+}
+
+export interface PrintArea {
+  key: string;
+  label: string;
+  description: string;
+  widthIn: number;
+  heightIn: number;
+}
+
+export const PRINT_AREAS: PrintArea[] = [
+  {
+    key: "front",
+    label: "Front",
+    description: "Full front print, 12 × 16 in. Best for bold statements and names.",
+    widthIn: 12,
+    heightIn: 16,
+  },
+  {
+    key: "back",
+    label: "Back",
+    description: "Full back print, 12 × 16 in. Best for teams, events and large artwork.",
+    widthIn: 12,
+    heightIn: 16,
+  },
+  {
+    key: "left-chest",
+    label: "Left chest",
+    description: "Small chest print, 4 × 4 in. Best for logos and minimal marks.",
+    widthIn: 4,
+    heightIn: 4,
+  },
+  {
+    key: "sleeve",
+    label: "Sleeve",
+    description: "Sleeve hit, 3 × 3 in. Best for small slogans and numbers.",
+    widthIn: 3,
+    heightIn: 3,
+  },
+];
+
+export const getPrintArea = (key?: string) =>
+  PRINT_AREAS.find((area) => area.key === key) || PRINT_AREAS[0];
+
+export function getPrintDpi(imageWidthPx: number, printWidthIn: number) {
+  if (!imageWidthPx || !printWidthIn) return 0;
+  return Math.round(imageWidthPx / printWidthIn);
+}
 
 export const FALLBACK_PRINT_CLOTH_TYPES = [
   "100% Cotton",
@@ -347,6 +431,7 @@ export interface PrintPricingConfig {
   groupDiscount10PlusPct: number;
   groupDiscount20PlusPct: number;
   customDesignFeeMwk: number;
+  artworkFeeMwk: number;
   productionDaysMin: number;
   productionDaysMax: number;
 }
@@ -363,6 +448,7 @@ export const DEFAULT_PRINT_PRICING: PrintPricingConfig = {
   groupDiscount10PlusPct: 10,
   groupDiscount20PlusPct: 15,
   customDesignFeeMwk: 5000,
+  artworkFeeMwk: 0,
   productionDaysMin: 2,
   productionDaysMax: 4,
 };
@@ -382,18 +468,31 @@ export function calculatePrintUnitPrice(
     custom?: boolean;
     baseOverride?: number | null;
     methodSurchargeMwk?: number;
+    garmentSurchargeMwk?: number;
+    artworkSurchargeMwk?: number;
   },
 ) {
   const base = opts?.baseOverride ?? pricing.singleBasePriceMwk;
   const discount = groupDiscountPct(quantity, pricing);
   const baseDiscounted = Math.round(base * (1 - discount / 100));
   const methodSurcharge = Math.max(0, opts?.methodSurchargeMwk ?? 0);
-  const discounted = baseDiscounted + methodSurcharge;
+  const garmentSurcharge = Math.max(0, opts?.garmentSurchargeMwk ?? 0);
+  const artworkSurcharge = Math.max(0, opts?.artworkSurchargeMwk ?? 0);
+  const discounted = baseDiscounted + methodSurcharge + garmentSurcharge + artworkSurcharge;
   const customFeePerOrder = opts?.custom ? pricing.customDesignFeeMwk : 0;
   const rushFeePerOrder = opts?.rush ? pricing.rushFeeMwk : 0;
   // per-order fees spread across quantity for unit display; line total uses exact math below.
   const perUnit = discounted + Math.round((customFeePerOrder + rushFeePerOrder) / Math.max(quantity, 1));
-  return { base, discount, baseDiscounted, methodSurcharge, discounted, perUnit };
+  return {
+    base,
+    discount,
+    baseDiscounted,
+    methodSurcharge,
+    garmentSurcharge,
+    artworkSurcharge,
+    discounted,
+    perUnit,
+  };
 }
 
 export function calculatePrintLineTotal(
@@ -404,6 +503,8 @@ export function calculatePrintLineTotal(
     custom?: boolean;
     baseOverride?: number | null;
     methodSurchargeMwk?: number;
+    garmentSurchargeMwk?: number;
+    artworkSurchargeMwk?: number;
   },
 ) {
   const { discounted } = calculatePrintUnitPrice(pricing, quantity, opts);

@@ -7,7 +7,6 @@ import {
   ImagePlus,
   Loader2,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -18,14 +17,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatMWK } from "@/data/products";
 import {
   DEFAULT_PRINT_CLOTH_TYPE,
-  PRINT_TSHIRT_COLOURS,
   buildPrintRequestRef,
   getPrintClothTypes,
+  getPrintGarmentTypes,
   getPrintMethodsForCloth,
+  resolvePrintGarment,
   resolvePrintMethod,
 } from "@/data/sbPrintStudio";
-import { usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
+import { usePrintGarmentTypes, usePrintMethods, usePrintPricing } from "@/hooks/useSbPrintStudio";
 import { toast } from "@/hooks/use-toast";
+import { PRINT_UPLOAD_ACCEPT, uploadPrintArtwork } from "@/lib/sbPrintUpload";
 
 const selectClass =
   "flex h-11 w-full rounded-none border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -35,6 +36,7 @@ const STYLES = ["Typographic", "Photo / illustration", "Minimal", "Something els
 const PrintCustomRequest = () => {
   const { pricing } = usePrintPricing();
   const { methods } = usePrintMethods();
+  const { garments } = usePrintGarmentTypes();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -43,6 +45,7 @@ const PrintCustomRequest = () => {
     wording: "",
     style: "",
     colour: "",
+    garmentTypeKey: "standard",
     clothType: DEFAULT_PRINT_CLOTH_TYPE,
     printMethodKey: "",
     quantity: 1,
@@ -53,6 +56,11 @@ const PrintCustomRequest = () => {
   const [submitting, setSubmitting] = useState(false);
   const [requestRef, setRequestRef] = useState<string | null>(null);
 
+  const garmentList = useMemo(() => getPrintGarmentTypes(garments), [garments]);
+  const selectedGarment = useMemo(
+    () => resolvePrintGarment(garments, form.garmentTypeKey),
+    [garments, form.garmentTypeKey],
+  );
   const clothTypes = useMemo(() => getPrintClothTypes(methods), [methods]);
   const compatibleMethods = useMemo(
     () => getPrintMethodsForCloth(methods, form.clothType),
@@ -88,19 +96,8 @@ const PrintCustomRequest = () => {
     try {
       let referenceImageUrl: string | null = null;
       if (referenceFile) {
-        if (!referenceFile.type.startsWith("image/")) {
-          throw new Error("Reference files need to be an image.");
-        }
-        if (referenceFile.size > 5 * 1024 * 1024) {
-          throw new Error("Keep the reference image under 5MB.");
-        }
-        const extension = referenceFile.name.split(".").pop()?.toLowerCase() || "jpg";
-        const path = `sb/print-requests/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
-        const { error: uploadError } = await supabase.storage
-          .from("product-images")
-          .upload(path, referenceFile, { cacheControl: "3600", upsert: false });
-        if (uploadError) throw uploadError;
-        referenceImageUrl = supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+        const uploaded = await uploadPrintArtwork(referenceFile, "requests");
+        referenceImageUrl = uploaded.url;
       }
 
       const ref = buildPrintRequestRef();
@@ -114,6 +111,7 @@ const PrintCustomRequest = () => {
         desired_wording: form.wording.trim(),
         preferred_style: form.style || null,
         tshirt_colour: form.colour || null,
+        garment_type: selectedGarment.name,
         cloth_type: form.clothType || null,
         print_method_key: form.printMethodKey || null,
         print_method_name: selectedMethod?.name || null,
@@ -234,7 +232,7 @@ const PrintCustomRequest = () => {
                   <Label htmlFor="custom-wording" className="text-xs font-semibold">What should it say? *</Label>
                   <Textarea id="custom-wording" value={form.wording} onChange={(event) => update("wording", event.target.value)} placeholder="Names, dates, phrase, numbers, or the full idea." rows={4} className="mt-1 rounded-none" required />
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-3">
                   <div>
                     <Label htmlFor="custom-style" className="text-xs font-semibold">Preferred style</Label>
                     <select id="custom-style" className={selectClass} value={form.style} onChange={(event) => update("style", event.target.value)}>
@@ -243,10 +241,18 @@ const PrintCustomRequest = () => {
                     </select>
                   </div>
                   <div>
+                    <Label htmlFor="custom-garment" className="text-xs font-semibold">Garment</Label>
+                    <select id="custom-garment" className={selectClass} value={selectedGarment.key} onChange={(event) => update("garmentTypeKey", event.target.value)}>
+                      {garmentList.map((garment) => (
+                        <option key={garment.key} value={garment.key}>{garment.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
                     <Label htmlFor="custom-colour" className="text-xs font-semibold">Tee colour</Label>
                     <select id="custom-colour" className={selectClass} value={form.colour} onChange={(event) => update("colour", event.target.value)}>
                       <option value="">SB can recommend</option>
-                      {PRINT_TSHIRT_COLOURS.map((colour) => <option key={colour} value={colour}>{colour}</option>)}
+                      {selectedGarment.colours.map((colour) => <option key={colour} value={colour}>{colour}</option>)}
                     </select>
                   </div>
                 </div>
@@ -293,7 +299,7 @@ const PrintCustomRequest = () => {
                   <input
                     id="custom-reference"
                     type="file"
-                    accept="image/*"
+                    accept={PRINT_UPLOAD_ACCEPT}
                     className="sr-only"
                     onChange={(event) => setReferenceFile(event.target.files?.[0] || null)}
                   />
@@ -308,7 +314,7 @@ const PrintCustomRequest = () => {
 
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <div className="border border-black/[0.06] bg-[#141414] p-5 text-white">
-              <Sparkles className="h-6 w-6 text-white/60" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">The plan</p>
               <h2 className="mt-4 font-display text-xl font-bold">How custom works</h2>
               <ol className="mt-4 space-y-3 text-sm text-white/70">
                 {[

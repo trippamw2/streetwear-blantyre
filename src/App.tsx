@@ -81,6 +81,7 @@ const PrintMomentPage = lazy(() => import("./pages/PrintMomentPage"));
 const PrintDesignDetail = lazy(() => import("./pages/PrintDesignDetail"));
 const PrintCustomRequest = lazy(() => import("./pages/PrintCustomRequest"));
 const PrintSharedDesign = lazy(() => import("./pages/PrintSharedDesign"));
+const PrintMyDesigns = lazy(() => import("./pages/PrintMyDesigns"));
 const AdminSbProductTypes = lazy(() => import("./pages/admin/SbProductTypes"));
 const AdminSbCollections = lazy(() => import("./pages/admin/SbCollections"));
 const AdminSbLooks = lazy(() => import("./pages/admin/SbLooks"));
@@ -234,8 +235,10 @@ const App = () => {
                         <Route path="/looks" element={<Looks />} />
                         <Route path="/looks/:slug" element={<LookDetail />} />
                         <Route path="/print-studio" element={<PrintStudio />} />
+                        <Route path="/print-studio/designs" element={<PrintMomentPage />} />
                         <Route path="/print-studio/custom" element={<PrintCustomRequest />} />
                         <Route path="/print-studio/shared/:token" element={<PrintSharedDesign />} />
+                        <Route path="/print-studio/my-designs" element={<PrintMyDesigns />} />
                         <Route path="/print-studio/design/:slug" element={<PrintDesignDetail />} />
                         <Route path="/print-studio/:momentKey" element={<PrintMomentPage />} />
                         <Route path="/stories" element={<Editorial />} />

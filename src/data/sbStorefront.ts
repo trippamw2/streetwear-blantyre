@@ -296,7 +296,32 @@ const homeDefaults: SbStorefrontSection[] = [
       "Made For Malawi",
     ].map((label) => ({ label })),
   }),
-  section("home", "category-grid", "category_grid", 30, {
+  section("home", "editorial-split", "editorial_split", 30, {
+    eyebrow: "The SB standard",
+    heading: "Look sharp.",
+    headingAccent: "Feel easy.",
+    body:
+      "You should not have to overthink getting dressed. SB makes everyday streetwear simple, with quality pieces made for real life in Malawi.",
+    ctaLabel: "Our story",
+    ctaHref: "/about",
+    imageUrl: LIFESTYLE,
+    imageAlt: "People wearing SB streetwear in Malawi",
+    items: [
+      {
+        title: "Quality you can feel",
+        copy: "Clean fits, comfortable fabrics, made to wear often.",
+      },
+      {
+        title: "Simple to style",
+        copy: "Tees, vests, shirts, and shorts that work together.",
+      },
+      {
+        title: "Easy to get",
+        copy: "Order on your phone and get delivery across Malawi.",
+      },
+    ],
+  }),
+  section("home", "category-grid", "category_grid", 40, {
     eyebrow: "The wardrobe",
     heading: "Built for how you live.",
     ctaLabel: "Shop all",
@@ -329,31 +354,6 @@ const homeDefaults: SbStorefrontSection[] = [
         image: STREET_CAMPAIGN,
         caption: "SB Clothing",
         cta: "Shop now",
-      },
-    ],
-  }),
-  section("home", "editorial-split", "editorial_split", 40, {
-    eyebrow: "The SB standard",
-    heading: "Look sharp.",
-    headingAccent: "Feel easy.",
-    body:
-      "SB is everyday streetwear for Malawi. Simple pieces. Good quality. Made for the way you move.",
-    ctaLabel: "Our story",
-    ctaHref: "/about",
-    imageUrl: LIFESTYLE,
-    imageAlt: "People wearing SB streetwear in Malawi",
-    items: [
-      {
-        title: "Quality you can feel",
-        copy: "Clean fits, comfortable fabrics, made to wear often.",
-      },
-      {
-        title: "Simple to style",
-        copy: "Tees, vests, shirts, and shorts that work together.",
-      },
-      {
-        title: "Easy to get",
-        copy: "Order on your phone and get delivery across Malawi.",
       },
     ],
   }),

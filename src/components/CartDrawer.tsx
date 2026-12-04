@@ -60,6 +60,8 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                             {i.print.tshirtStyle} · {i.print.tshirtColour} · {i.print.size}
                             {i.print.clothType ? ` · ${i.print.clothType}` : ""}
                             {i.print.printMethodName ? ` · ${i.print.printMethodName}` : ""}
+                            {i.print.printArea ? ` · ${i.print.printArea.replace("-", " ")}` : ""}
+                            {i.print.artworkUrl ? " · your artwork" : ""}
                             {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` · ${i.print.groupPeople.length} people` : ""}
                           </p>
                         )}
