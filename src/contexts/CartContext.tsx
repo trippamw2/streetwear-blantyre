@@ -31,6 +31,10 @@ export interface CartPrintMeta {
   artworkScale?: number;
   artworkOffsetX?: number;
   artworkOffsetY?: number;
+  artworkRotation?: number;
+  textColor?: string;
+  textScale?: number;
+  fontFamily?: "display" | "serif" | "mono";
   personalisation: Record<string, string>;
   groupPeople?: Array<Record<string, string>>;
   eventDate?: string;

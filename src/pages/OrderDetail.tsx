@@ -61,6 +61,8 @@ interface PrintItemRow {
   artwork_url: string | null;
   artwork_name: string | null;
   proof_status: string | null;
+  proof_note?: string | null;
+  proof_reviewed_at?: string | null;
   quantity: number;
   personalisation: Record<string, string> | null;
   group_people: Array<Record<string, string>> | null;
@@ -86,6 +88,8 @@ const OrderDetailPage = () => {
   const [printItems, setPrintItems] = useState<PrintItemRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [paymentNotice, setPaymentNotice] = useState<{ tone: "success" | "pending" | "error"; text: string } | null>(null);
+  const [proofNotes, setProofNotes] = useState<Record<string, string>>({});
+  const [reviewingProofId, setReviewingProofId] = useState<string | null>(null);
   const paymentParam = searchParams.get("payment");
   const verifiedRef = useRef(false);
 
@@ -162,6 +166,34 @@ const OrderDetailPage = () => {
       cancelled = true;
     };
   }, [paymentParam, id, user]);
+
+  const handleProofReview = async (itemId: string, status: "approved" | "changes_requested") => {
+    setReviewingProofId(itemId);
+    try {
+      const note = (proofNotes[itemId] || "").trim();
+      const { data, error } = await (supabase as any).rpc("sb_review_print_proof", {
+        p_order_item_id: itemId,
+        p_status: status,
+        p_note: note || null,
+      });
+      if (error) throw error;
+      setPrintItems((current) =>
+        current.map((item) =>
+          item.id === itemId
+            ? { ...item, proof_status: data?.proof_status || status, proof_note: data?.proof_note ?? (note || null), proof_reviewed_at: new Date().toISOString() }
+            : item,
+        ),
+      );
+      setPaymentNotice({
+        tone: "success",
+        text: status === "approved" ? "Artwork proof approved. SB can move it into production." : "Change request sent. SB will review your note.",
+      });
+    } catch (error: any) {
+      setPaymentNotice({ tone: "error", text: error?.message || "Could not update proof status." });
+    } finally {
+      setReviewingProofId(null);
+    }
+  };
 
   if (authLoading || loading) return <PageSkeleton />;
   if (!user) {
@@ -316,9 +348,51 @@ const OrderDetailPage = () => {
                           </a>
                         )}
                         {item.proof_status && item.proof_status !== "not_required" && (
-                          <p className="mt-1 text-[11px] text-muted-foreground">
-                            Artwork proof: {String(item.proof_status).replace(/_/g, " ")}
-                          </p>
+                          <div className="mt-3 rounded-lg border border-border/60 bg-background/60 p-3 space-y-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Artwork proof</p>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${
+                                item.proof_status === "approved"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : item.proof_status === "changes_requested"
+                                    ? "bg-amber-100 text-amber-800"
+                                    : "bg-gray-100 text-gray-700"
+                              }`}>
+                                {String(item.proof_status).replace(/_/g, " ")}
+                              </span>
+                            </div>
+                            {item.proof_note && (
+                              <p className="text-xs text-muted-foreground"><span className="font-medium text-foreground">Note:</span> {item.proof_note}</p>
+                            )}
+                            {(item.proof_status === "pending_review" || item.proof_status === "changes_requested" || item.proof_status === "approved") && (
+                              <div className="space-y-2">
+                                {item.proof_status !== "approved" && (
+                                  <textarea
+                                    value={proofNotes[item.id] ?? item.proof_note ?? ""}
+                                    onChange={(e) => setProofNotes((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                                    placeholder="Optional note for SB (changes, spelling, placement...)"
+                                    className="w-full rounded-md border border-input bg-white px-3 py-2 text-xs"
+                                    rows={2}
+                                  />
+                                )}
+                                <div className="flex flex-wrap gap-2">
+                                  {item.proof_status !== "approved" && (
+                                    <Button size="sm" onClick={() => handleProofReview(item.id, "approved")} disabled={reviewingProofId === item.id}>
+                                      {reviewingProofId === item.id ? "Saving..." : "Approve proof"}
+                                    </Button>
+                                  )}
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => handleProofReview(item.id, "changes_requested")}
+                                    disabled={reviewingProofId === item.id}
+                                  >
+                                    {reviewingProofId === item.id ? "Saving..." : item.proof_status === "approved" ? "Request changes" : "Request changes"}
+                                  </Button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         )}
                       </div>
                       {(item.preview_snapshot?.designSlug || item.moment_key) && (

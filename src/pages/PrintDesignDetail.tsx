@@ -86,6 +86,10 @@ const PrintDesignDetail = () => {
   const [artworkScale, setArtworkScale] = useState(1);
   const [artworkOffsetX, setArtworkOffsetX] = useState(0);
   const [artworkOffsetY, setArtworkOffsetY] = useState(0);
+  const [artworkRotation, setArtworkRotation] = useState(0);
+  const [textColor, setTextColor] = useState("");
+  const [textScale, setTextScale] = useState(1);
+  const [fontFamily, setFontFamily] = useState<"display" | "serif" | "mono">("display");
   const [uploadingArtwork, setUploadingArtwork] = useState(false);
   const [savingDesign, setSavingDesign] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -178,6 +182,10 @@ const PrintDesignDetail = () => {
         setArtworkScale(Number(data.artwork_scale ?? data.preview_snapshot?.artworkScale ?? 1));
         setArtworkOffsetX(Number(data.artwork_offset_x ?? data.preview_snapshot?.artworkOffsetX ?? 0));
         setArtworkOffsetY(Number(data.artwork_offset_y ?? data.preview_snapshot?.artworkOffsetY ?? 0));
+        setArtworkRotation(Number(data.artwork_rotation ?? data.preview_snapshot?.artworkRotation ?? 0));
+        setTextColor(String(data.preview_snapshot?.textColor || ""));
+        setTextScale(Number(data.preview_snapshot?.textScale || 1));
+        setFontFamily((data.preview_snapshot?.fontFamily as any) || "display");
         setQuantity(data.quantity || 1);
         setPersonalisation((data.personalisation as Record<string, string>) || {});
         setRush(Boolean(data.preview_snapshot?.rush));
@@ -223,6 +231,10 @@ const PrintDesignDetail = () => {
         if (payload.artworkScale !== undefined) setArtworkScale(Number(payload.artworkScale));
         if (payload.artworkOffsetX !== undefined) setArtworkOffsetX(Number(payload.artworkOffsetX));
         if (payload.artworkOffsetY !== undefined) setArtworkOffsetY(Number(payload.artworkOffsetY));
+        if (payload.artworkRotation !== undefined) setArtworkRotation(Number(payload.artworkRotation));
+        if (payload.textColor !== undefined) setTextColor(String(payload.textColor || ""));
+        if (payload.textScale !== undefined) setTextScale(Number(payload.textScale || 1));
+        if (payload.fontFamily) setFontFamily(payload.fontFamily);
         if (payload.quantity) setQuantity(payload.quantity);
         if (payload.personalisation) setPersonalisation(payload.personalisation);
         if (payload.eventDate) setEventDate(payload.eventDate);
@@ -291,15 +303,15 @@ const PrintDesignDetail = () => {
     setPersonalisation((current) => ({ ...current, [key]: value }));
   };
 
-  const handleAdd = () => {
-    if (!design) return;
+  const handleAdd = (opts?: { keepOpenForAnotherPlacement?: boolean }) => {
+    if (!design) return false;
     if (requiredMissing.length > 0) {
       toast({
         title: "Finish your personalisation",
         description: `Add ${requiredMissing.map((field) => field.label.toLowerCase()).join(", ")} first.`,
         variant: "destructive",
       });
-      return;
+      return false;
     }
     if (groupInvalid) {
       toast({
@@ -307,7 +319,7 @@ const PrintDesignDetail = () => {
         description: "Enter at least two names, one per line.",
         variant: "destructive",
       });
-      return;
+      return false;
     }
     if (eventDate && !completion.ok && !rush) {
       toast({
@@ -315,7 +327,7 @@ const PrintDesignDetail = () => {
         description: `Standard production needs until ${completion.date.toLocaleDateString()}. Add rush production or choose a later date.`,
         variant: "destructive",
       });
-      return;
+      return false;
     }
     if (artworkUrl && artworkDpiStatus === "blocked") {
       toast({
@@ -323,7 +335,7 @@ const PrintDesignDetail = () => {
         description: `This file is about ${artworkDpi} DPI at ${activePrintArea.label} size. Use at least ${PRINT_DPI_MIN} DPI, or choose a smaller print area.`,
         variant: "destructive",
       });
-      return;
+      return false;
     }
 
     const groupPeople = groupList.map((name) => ({ name }));
@@ -340,6 +352,9 @@ const PrintDesignDetail = () => {
       String(artworkScale),
       String(artworkOffsetX),
       String(artworkOffsetY),
+      String(artworkRotation),
+      textColor || "default-text",
+      String(textScale),
       selectedMethod?.key || "method",
       JSON.stringify(personalisation),
       groupPeople.map((person) => person.name).join("|"),
@@ -380,6 +395,10 @@ const PrintDesignDetail = () => {
           artworkScale,
           artworkOffsetX,
           artworkOffsetY,
+          artworkRotation,
+          textColor: textColor || undefined,
+          textScale,
+          fontFamily,
           personalisation,
           groupPeople: groupPeople.length > 1 ? groupPeople : undefined,
           eventDate: eventDate || undefined,
@@ -397,11 +416,22 @@ const PrintDesignDetail = () => {
       effectiveQuantity,
     );
 
+    if (opts?.keepOpenForAnotherPlacement) {
+      toast({
+        title: "Placement added to bag",
+        description: `${activePrintArea.label} added. Choose another print area for the next placement.`,
+      });
+      const nextArea = printArea === "front" ? "back" : printArea === "back" ? "left-chest" : "front";
+      setPrintArea(nextArea);
+      return true;
+    }
+
     window.dispatchEvent(new Event("sb:cart-open"));
     toast({
       title: "Added to your bag",
-      description: `${design.name} · ${style} · ${colour} · ${size} · ${clothType} · ${selectedMethod?.name || "print method"}${artworkUrl ? " · your artwork" : ""}`,
+      description: ` -  -  -  -  - `,
     });
+    return true;
   };
 
   const buildDesignPayload = () => ({
@@ -422,6 +452,10 @@ const PrintDesignDetail = () => {
     artworkScale,
     artworkOffsetX,
     artworkOffsetY,
+    artworkRotation,
+    textColor: textColor || undefined,
+    textScale,
+    fontFamily,
     quantity: effectiveQuantity,
     personalisation,
     groupPeople: groupList.map((name) => ({ name })),
@@ -442,6 +476,7 @@ const PrintDesignDetail = () => {
       setArtworkScale(1);
       setArtworkOffsetX(0);
       setArtworkOffsetY(0);
+      setArtworkRotation(0);
       const dpi = getPrintDpi(uploaded.width, activePrintArea.widthIn);
       const status = getPrintDpiStatus(dpi);
       toast({
@@ -589,6 +624,10 @@ const PrintDesignDetail = () => {
               artworkScale={artworkScale}
               artworkOffsetX={artworkOffsetX}
               artworkOffsetY={artworkOffsetY}
+              artworkRotation={artworkRotation}
+              textColor={textColor || undefined}
+              textScale={textScale}
+              fontFamily={fontFamily}
               className="bg-[#f1f1ee]"
             />
             <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-gray-500">
@@ -596,6 +635,33 @@ const PrintDesignDetail = () => {
               <div className="border border-black/[0.06] bg-white p-3">Premium tee</div>
               <div className="border border-black/[0.06] bg-white p-3">Made in Malawi</div>
             </div>
+
+            {!artworkUrl && (
+              <div className="mt-4 border border-black/[0.06] bg-white p-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">Text style</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <Label className="text-[11px] text-gray-500">Font</Label>
+                    <select value={fontFamily} onChange={(e) => setFontFamily(e.target.value as any)} className="mt-1 h-10 w-full border border-gray-300 bg-white px-3 text-sm">
+                      <option value="display">Display</option>
+                      <option value="serif">Serif</option>
+                      <option value="mono">Mono</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-[11px] text-gray-500">Text colour</Label>
+                    <div className="mt-1 flex gap-2">
+                      <input type="color" value={textColor || (colour === "White" || colour === "Sand" ? "#141414" : "#F6F4EF")} onChange={(e) => setTextColor(e.target.value)} className="h-10 w-12 border border-gray-200" />
+                      <Button type="button" variant="outline" size="sm" className="h-10 px-3" onClick={() => setTextColor("")}>Reset</Button>
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-[11px] text-gray-500">Text size</Label>
+                    <input type="range" min={80} max={130} value={Math.round(textScale * 100)} onChange={(e) => setTextScale(Number(e.target.value) / 100)} className="mt-2 w-full" />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <div>
@@ -846,6 +912,7 @@ const PrintDesignDetail = () => {
                             setArtworkScale(1);
                             setArtworkOffsetX(0);
                             setArtworkOffsetY(0);
+                            setArtworkRotation(0);
                           }}
                           className="shrink-0 p-1 text-gray-500 hover:text-red-600"
                           aria-label="Remove artwork"
@@ -854,10 +921,14 @@ const PrintDesignDetail = () => {
                         </button>
                       </div>
 
-                      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <div>
                           <Label className="text-[11px] text-gray-500">Artwork size</Label>
                           <input type="range" min={60} max={140} value={Math.round(artworkScale * 100)} onChange={(e) => setArtworkScale(Number(e.target.value) / 100)} className="mt-1 w-full" />
+                        </div>
+                        <div>
+                          <Label className="text-[11px] text-gray-500">Rotation</Label>
+                          <input type="range" min={-45} max={45} value={artworkRotation} onChange={(e) => setArtworkRotation(Number(e.target.value))} className="mt-1 w-full" />
                         </div>
                         <div>
                           <Label className="text-[11px] text-gray-500">Horizontal position</Label>
@@ -868,7 +939,7 @@ const PrintDesignDetail = () => {
                           <input type="range" min={-25} max={25} value={artworkOffsetY} onChange={(e) => setArtworkOffsetY(Number(e.target.value))} className="mt-1 w-full" />
                         </div>
                       </div>
-                      <button type="button" className="mt-2 text-[11px] font-semibold text-gray-500 hover:text-primary" onClick={() => { setArtworkScale(1); setArtworkOffsetX(0); setArtworkOffsetY(0); }}>
+                      <button type="button" className="mt-2 text-[11px] font-semibold text-gray-500 hover:text-primary" onClick={() => { setArtworkScale(1); setArtworkOffsetX(0); setArtworkOffsetY(0); setArtworkRotation(0); }}>
                         Reset artwork position
                       </button>
                     </div>
@@ -1050,9 +1121,13 @@ const PrintDesignDetail = () => {
                   <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. Production begins after payment is confirmed.</p>
                 </div>
 
-                <Button type="button" variant="hero" size="lg" className="mt-5 w-full" onClick={handleAdd}>
+                <Button type="button" variant="hero" size="lg" className="mt-5 w-full" onClick={() => handleAdd()}>
                   <ShoppingBag /> Add to Bag
                 </Button>
+                <Button type="button" variant="outline" size="sm" className="mt-2 w-full" onClick={() => handleAdd({ keepOpenForAnotherPlacement: true })}>
+                  Add this placement and set up another
+                </Button>
+                <p className="mt-2 text-[11px] text-gray-500">Need front and back? Add one placement to bag, then set up the next placement as another item.</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <Button type="button" variant="outline" onClick={handleSaveDesign} disabled={savingDesign}>
                     {savingDesign ? <Loader2 className="animate-spin" /> : <BookmarkPlus />} Save

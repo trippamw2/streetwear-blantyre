@@ -12,6 +12,10 @@ interface Props {
   artworkScale?: number;
   artworkOffsetX?: number;
   artworkOffsetY?: number;
+  artworkRotation?: number;
+  textColor?: string;
+  textScale?: number;
+  fontFamily?: "display" | "serif" | "mono";
   className?: string;
 }
 
@@ -48,12 +52,16 @@ export const PrintDesignPreview = ({
   artworkScale = 1,
   artworkOffsetX = 0,
   artworkOffsetY = 0,
+  artworkRotation = 0,
+  textColor,
+  textScale = 1,
+  fontFamily = "display",
   className,
 }: Props) => {
   const shirt = COLOUR_MAP[colour] || COLOUR_MAP.Black;
   const isLightShirt = colour === "White" || colour === "Sand";
   const accent = isLightShirt ? previewBg : previewAccent;
-  const ink = isLightShirt ? "#141414" : "#F6F4EF";
+  const ink = textColor || (isLightShirt ? "#141414" : "#F6F4EF");
   const muted = isLightShirt ? "rgba(20,20,20,0.58)" : "rgba(246,244,239,0.68)";
   const rule = isLightShirt ? "rgba(20,20,20,0.18)" : "rgba(246,244,239,0.22)";
   const lines = Object.values(personalisation)
@@ -63,6 +71,7 @@ export const PrintDesignPreview = ({
   const display = (previewText || name).trim();
   const textLines = splitPreviewText(display);
   const isGeneratedDesignArt = typeof artworkUrl === "string" && artworkUrl.includes("/sb/print-uploads/design-art/");
+  const fontClass = fontFamily === "serif" ? "font-serif" : fontFamily === "mono" ? "font-mono tracking-[0.02em]" : "font-display";
 
   return (
     <div
@@ -100,7 +109,7 @@ export const PrintDesignPreview = ({
                     style={{
                       mixBlendMode: isLightShirt && !isGeneratedDesignArt ? "multiply" : "normal",
                       filter: isLightShirt && isGeneratedDesignArt ? "invert(1) contrast(1.02)" : "contrast(1.04)",
-                      transform: `translate(${artworkOffsetX}%, ${artworkOffsetY}%) scale(${artworkScale})`,
+                      transform: `translate(${artworkOffsetX}%, ${artworkOffsetY}%) rotate(${artworkRotation}deg) scale(${artworkScale})`,
                       transformOrigin: "center",
                     }}
                     loading="lazy"
@@ -120,10 +129,10 @@ export const PrintDesignPreview = ({
                   {textLines.map((line, i) => (
                     <p
                       key={i}
-                      className="font-display font-extrabold uppercase tracking-[0.06em] leading-[0.92] text-balance"
+                      className={cn(fontClass, "font-extrabold uppercase tracking-[0.06em] leading-[0.92] text-balance")}
                       style={{
                         color: ink,
-                        fontSize: display.length > 20 ? "clamp(0.9rem,2.2vw,1.35rem)" : "clamp(1rem,2.6vw,1.7rem)",
+                        fontSize: `calc(${display.length > 20 ? "clamp(0.9rem,2.2vw,1.35rem)" : "clamp(1rem,2.6vw,1.7rem)"} * ${textScale})`,
                       }}
                     >
                       {line}
