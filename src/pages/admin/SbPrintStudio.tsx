@@ -23,6 +23,7 @@ import {
   type PrintPricingConfig,
 } from "@/data/sbPrintStudio";
 import { PRINT_UPLOAD_ACCEPT, safePrintArtworkUrl, uploadPrintArtwork } from "@/lib/sbPrintUpload";
+import { PrintDesignPreview } from "@/components/print-studio/PrintDesignPreview";
 import {
   BarChart3,
   Check,
@@ -888,6 +889,9 @@ const SbPrintStudio = () => {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
+                        <Button variant="outline" size="sm" asChild>
+                          <a href={`/print-studio/design/${design.slug}`} target="_blank" rel="noopener noreferrer">Preview</a>
+                        </Button>
                         <Button variant="outline" size="sm" onClick={() => openEditDesign(design)}>Edit</Button>
                         <Button variant="ghost" size="sm" onClick={() => removeDesign(design)} aria-label={`Delete ${design.name}`}>
                           <Trash2 className="text-red-600" />
@@ -1553,6 +1557,21 @@ const SbPrintStudio = () => {
                   </div>
                 </div>
               </div>
+            </div>
+            <div className="sm:col-span-2">
+              <Label className="text-xs">Tee preview</Label>
+              <div className="mt-2 max-w-[280px] border border-gray-200 bg-[#f6f6f4]">
+                <PrintDesignPreview
+                  name={designForm.name || "Design preview"}
+                  previewBg={designForm.preview_bg}
+                  previewAccent={designForm.preview_accent}
+                  previewText={designForm.preview_text || designForm.name}
+                  artworkUrl={designForm.artwork_url || null}
+                  colour="Black"
+                  printArea="front"
+                />
+              </div>
+              <p className="mt-2 text-[11px] text-gray-500">This shows how the saved artwork/text will appear on the tee preview.</p>
             </div>
             <div>
               <Label className="text-xs">Preview background</Label>
