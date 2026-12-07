@@ -1151,6 +1151,15 @@ const PrintDesignDetail = () => {
                 <div className="flex gap-2"><ShieldCheck className="h-4 w-4 shrink-0 text-primary" /> Quality-checked before handover.</div>
                 <div className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" /> Standard production {pricing.productionDaysMin} to {pricing.productionDaysMax} working days.</div>
               </div>
+
+              <div className="border border-black/[0.06] bg-white p-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">What happens next</p>
+                <ol className="mt-3 space-y-2 text-sm text-gray-600">
+                  <li><span className="font-semibold text-[#141414]">1.</span> Personalise your tee and add it to bag.</li>
+                  <li><span className="font-semibold text-[#141414]">2.</span> Checkout securely with PayChangu (or confirm your order).</li>
+                  <li><span className="font-semibold text-[#141414]">3.</span> We review/produce your print after confirmation. You can track updates in your order.</li>
+                </ol>
+              </div>
             </div>
           </div>
         </div>

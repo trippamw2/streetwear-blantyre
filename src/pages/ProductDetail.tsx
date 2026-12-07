@@ -304,8 +304,8 @@ const ProductDetail = () => {
     { label: "Brand", value: getBrandName(product.brand) },
     { label: "Category", value: getProductTypeLabel(product) },
     ...(product.subcategory ? [{ label: "Style", value: product.subcategory }] : []),
-    { label: "Fit", value: product.fit || "Relaxed fit" },
-    { label: "Material", value: product.material || "Cotton blend" },
+    { label: "Fit", value: product.fit || "See size guide" },
+    { label: "Material", value: product.material || "See product details" },
     { label: "Gender", value: product.gender_classification || "Unisex" },
     { label: "SKU", value: selectedVariant?.sku || product.sku || product.id.toUpperCase() },
     { label: "Quality", value: "Checked before dispatch" },
@@ -559,14 +559,14 @@ const ProductDetail = () => {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-700">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gray-900">Quick facts</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gray-900">What to know</p>
               <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
-                <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "Relaxed fit"}</p>
-                <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "Check product details"}</p>
-                <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1-3 days, other areas 3-5 days</p>
+                <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide / ask on WhatsApp"}</p>
+                <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See product details"}</p>
+                <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (calculated at checkout)</p>
                 <p><span className="font-semibold text-gray-900">Exchange:</span> 14 days on eligible items</p>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-gray-600">{product.model_fit_note || "Need size help? Check the size guide or WhatsApp us."}</p>
+              <p className="mt-3 text-xs leading-relaxed text-gray-600">{product.model_fit_note || "Need size help? Use the size guide or message us on WhatsApp before ordering."}</p>
               {product.care_instructions && <p className="mt-2 text-xs leading-relaxed"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-gray-200 pt-3 text-xs font-semibold">
                 <Link to="/faq#size-guide" className="text-primary hover:underline">Size guide</Link>
@@ -780,7 +780,7 @@ const ProductDetail = () => {
                   <span className="w-10 text-center font-semibold text-gray-900">{qty}</span>
                   <button onClick={() => setQty((q) => Math.max(1, Math.min(q + 1, Math.max(stock, 1))))} className="p-3 text-gray-600 hover:text-primary" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button>
                 </div>
-                <p className="text-xs text-gray-500">Delivery in 1-5 days in Malawi</p>
+                <p className="text-xs text-gray-500">Delivery across Malawi (at checkout)</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <Button onClick={handleAdd} variant="hero" size="lg" className="w-full" disabled={!inStock}><ShoppingBag className="h-5 w-5" /> {inStock ? "Add to bag" : "Sold Out"}</Button>
