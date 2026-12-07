@@ -429,24 +429,24 @@ const ProductDetail = () => {
                     <h3 className="mb-4 font-display text-xl font-bold text-gray-900">
                       Share This Piece
                     </h3>
-                    <div className="grid grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <button
                         onClick={() => handleShare("whatsapp")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <MessageCircle className="h-7 w-7 text-green-600" />
                         <span className="text-[11px] font-medium text-gray-700">WhatsApp</span>
                       </button>
                       <button
                         onClick={() => handleShare("facebook")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <Facebook className="h-7 w-7 text-blue-700" />
                         <span className="text-[11px] font-medium text-gray-700">Facebook</span>
                       </button>
                       <button
                         onClick={() => handleShare("twitter")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <svg
                           className="h-7 w-7 text-gray-900"
@@ -459,7 +459,7 @@ const ProductDetail = () => {
                       </button>
                       <button
                         onClick={() => handleShare("copy")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <Link2 className="h-7 w-7 text-gray-600" />
                         <span className="text-[11px] font-medium text-gray-700">Copy</span>
@@ -800,13 +800,13 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 backdrop-blur md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 backdrop-blur supports-[padding:env(safe-area-inset-bottom)]:pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:hidden">
           <div className="mx-auto flex max-w-lg items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
               <p className="text-xs text-gray-600">{formatMWK(displayPrice)} · {inStock ? "In stock" : "Sold out"}</p>
             </div>
-            <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>
+            <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0 min-h-10" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>
           </div>
         </div>
 
@@ -1121,3 +1121,4 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
 };
 
 export default ProductDetail;
+

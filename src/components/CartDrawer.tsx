@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
@@ -57,12 +57,12 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                         <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
                         {i.print && (
                           <p className="mt-1 text-[11px] text-gray-500 leading-snug">
-                            {i.print.tshirtStyle} · {i.print.tshirtColour} · {i.print.size}
-                            {i.print.clothType ? ` · ${i.print.clothType}` : ""}
-                            {i.print.printMethodName ? ` · ${i.print.printMethodName}` : ""}
-                            {i.print.printArea ? ` · ${i.print.printArea.replace("-", " ")}` : ""}
-                            {i.print.artworkUrl ? " · your artwork" : ""}
-                            {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` · ${i.print.groupPeople.length} people` : ""}
+                            {i.print.tshirtStyle} Â· {i.print.tshirtColour} Â· {i.print.size}
+                            {i.print.clothType ? ` Â· ${i.print.clothType}` : ""}
+                            {i.print.printMethodName ? ` Â· ${i.print.printMethodName}` : ""}
+                            {i.print.printArea ? ` Â· ${i.print.printArea.replace("-", " ")}` : ""}
+                            {i.print.artworkUrl ? " Â· your artwork" : ""}
+                            {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` Â· ${i.print.groupPeople.length} people` : ""}
                           </p>
                         )}
                       </div>
@@ -153,7 +153,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">14-day exchange</div>
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">WhatsApp help</div>
               </div>
-              <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard · <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
+              <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard Â· <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
             </div>
           </>
         )}
