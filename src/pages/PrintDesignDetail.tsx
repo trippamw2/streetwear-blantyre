@@ -25,6 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PrintDesignPreview } from "@/components/print-studio/PrintDesignPreview";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { trackSbEvent } from "@/lib/analytics";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMWK } from "@/data/products";
 import {
@@ -513,6 +514,7 @@ const PrintDesignDetail = () => {
             ...(Array.isArray(current) ? current : []),
           ].slice(0, 30)),
         );
+        trackSbEvent("print_design_save", { design_slug: design?.slug, moment: design?.momentKey, signed_in: false });
         toast({ title: "Saved on this device", description: "Sign in later to keep designs in your account." });
       } catch {
         toast({ title: "Could not save design", variant: "destructive" });
@@ -531,6 +533,7 @@ const PrintDesignDetail = () => {
         payload: buildDesignPayload(),
       });
       if (error) throw error;
+      trackSbEvent("print_design_save", { design_slug: design?.slug, moment: design?.momentKey, signed_in: true });
       toast({ title: "Saved to My Designs", description: "Open My Designs to reload or share it later." });
     } catch (error) {
       toast({
@@ -560,6 +563,7 @@ const PrintDesignDetail = () => {
       const url = `${window.location.origin}/print-studio/shared/${token}`;
       try {
         await navigator.clipboard.writeText(url);
+        trackSbEvent('print_design_share',{design_slug:design.slug, moment:design.momentKey});
         toast({ title: "Share link copied", description: "Send it to your group so everyone sees the design." });
       } catch {
         toast({ title: "Share link ready", description: url });
@@ -1182,4 +1186,8 @@ const PrintDesignDetail = () => {
 };
 
 export default PrintDesignDetail;
+
+
+
+
 

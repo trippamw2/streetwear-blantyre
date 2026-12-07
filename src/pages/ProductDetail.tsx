@@ -1122,3 +1122,5 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
 
 export default ProductDetail;
 
+
+

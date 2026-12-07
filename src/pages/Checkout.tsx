@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/contexts/CartContext";
@@ -18,6 +18,7 @@ import { getDeliveryOptions, FREE_DELIVERY_THRESHOLD } from "@/lib/deliveryRules
 import { buildSbPaymentRef } from "@/lib/paymentRefs";
 import { ArrowLeft, Check, Loader2, CreditCard, Zap, Gift, ShoppingBag, Truck } from "lucide-react";
 import { SB_BRAND_ID } from "@/lib/adminBrand";
+import { trackSbEvent } from "@/lib/analytics";
 
 const Checkout = () => {
   const { user } = useAuth();
@@ -43,6 +44,11 @@ const Checkout = () => {
   const [stockMap, setStockMap] = useState<Map<string, number>>(new Map());
   const [step, setStep] = useState(0);
   const paymentMethod = "paychangu";
+
+  useEffect(() => {
+    if (items.length > 0) trackSbEvent('begin_checkout', { items: items.length, value: total });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length]);
 
   // Fetch inventory for cart items
   useEffect(() => {
@@ -375,6 +381,15 @@ const Checkout = () => {
       const orderRef = orderId.slice(0, 8).toUpperCase();
       const txRef = buildSbPaymentRef(orderId);
 
+      trackSbEvent("purchase", {
+        order_id: orderId,
+        value: finalTotal,
+        currency: "MWK",
+        items: items.length,
+        payment_method: paymentMethod,
+        has_print: items.some((i) => Boolean(i.print)),
+      });
+
       // PayChangu online payment, redirect via form POST (no secret key exposed)
       clear();
       const { redirectToPayChangu } = await import("@/lib/paychangu");
@@ -644,7 +659,7 @@ const Checkout = () => {
 
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs sm:text-sm text-gray-600 space-y-2">
           <p><span className="font-semibold text-gray-900">Before you pay:</span> check size, location, and phone number.</p>
-          <p>14 day size exchange. 30 day quality cover. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
+          <p>14 day size exchange. 30 day quality cover. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> Â· <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
         </div>
 
         <div className="sticky bottom-0 z-10 mt-6 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:p-4">
@@ -665,3 +680,4 @@ const Checkout = () => {
 };
 
 export default Checkout;
+

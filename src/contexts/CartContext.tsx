@@ -5,6 +5,7 @@ import {
   groupDiscountPct,
   type PrintPricingConfig,
 } from "@/data/sbPrintStudio";
+import { trackSbEvent } from "@/lib/analytics";
 
 export interface CartPrintMeta {
   designId?: string;
@@ -94,6 +95,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, [items]);
 
   const add: CartState["add"] = (item, qty = 1) => {
+    trackSbEvent("add_to_bag", {
+      product_id: item.productId || item.productKey,
+      name: item.name,
+      quantity: qty,
+      value: item.lineTotalMwk ?? item.price * qty,
+      print: Boolean(item.print),
+    });
     setItems((prev) => {
       const found = prev.find((p) => p.productKey === item.productKey);
       if (found) {
