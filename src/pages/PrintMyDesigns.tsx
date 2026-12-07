@@ -5,6 +5,7 @@ import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { safePrintArtworkUrl } from "@/lib/sbPrintUpload";
 
 interface SavedDesign {
   id: string;
@@ -218,7 +219,11 @@ const PrintMyDesigns = () => {
                       .filter(Boolean)
                       .join(" · ") || "Print Studio design"}
                   </p>
-                  {payload.artworkUrl && <p className="mt-1 text-xs font-semibold text-gray-700">With your artwork</p>}
+                  {safePrintArtworkUrl(payload.artworkUrl) && (
+                    <div className="mt-3 overflow-hidden border border-black/[0.06] bg-[#f6f6f4]">
+                      <img src={safePrintArtworkUrl(payload.artworkUrl) || ""} alt={design.designName || "Saved design artwork"} className="aspect-[4/3] w-full object-contain p-3" loading="lazy" decoding="async" />
+                    </div>
+                  )}
                   <p className="mt-2 text-[11px] text-gray-400">
                     {new Date(design.createdAt).toLocaleDateString()}
                   </p>
