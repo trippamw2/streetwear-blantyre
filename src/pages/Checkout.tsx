@@ -422,7 +422,7 @@ const Checkout = () => {
       <h1 className="font-display font-bold text-2xl sm:text-3xl mb-6 text-gray-900">Checkout</h1>
 
       {items.length > 0 && (
-        <ol className="mb-8" aria-label="Checkout progress">
+        <ol className="mb-8 flex items-center gap-2" aria-label="Checkout progress">
           {(["Bag", "Delivery & details", "Payment"] as const).map((label, index) => {
             const state = index < currentStep ? "done" : index === currentStep ? "active" : "todo";
             return (

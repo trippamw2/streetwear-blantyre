@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ChangeEvent } from "react";
+﻿import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -366,7 +366,7 @@ const PrintDesignDetail = () => {
     add(
       {
         productKey: key,
-        name: `SB Print Studio · ${design.name}`,
+        name: `SB Print Studio Â· ${design.name}`,
         price: averageUnit,
         image: "/images/sb/hero-campaign.jpg",
         lineTotalMwk: lineTotal,
@@ -596,7 +596,7 @@ const PrintDesignDetail = () => {
         path={`/print-studio/design/${design.slug}`}
       />
 
-      <div className="container py-8 sm:py-12">
+      <div className="container py-8 pb-32 sm:py-12 lg:pb-12">
         <Link
           to={`/print-studio/${design.momentKey}`}
           className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500 hover:text-primary"
@@ -834,8 +834,8 @@ const PrintDesignDetail = () => {
                           </div>
                           <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{method.description}</p>
                           <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
-                            {method.clothTypes.length > 0 ? method.clothTypes.join(" · ") : "All cloth types"}
-                            {method.productionDaysExtra > 0 ? ` · +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
+                            {method.clothTypes.length > 0 ? method.clothTypes.join(" Â· ") : "All cloth types"}
+                            {method.productionDaysExtra > 0 ? ` Â· +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
                           </p>
                         </button>
                       );
@@ -868,7 +868,7 @@ const PrintDesignDetail = () => {
                     <Label className="text-xs font-semibold">Print area</Label>
                     <select className={selectClass} value={printArea} onChange={(event) => setPrintArea(event.target.value)}>
                       {PRINT_AREAS.map((area) => (
-                        <option key={area.key} value={area.key}>{area.label} · {area.widthIn} × {area.heightIn} in</option>
+                        <option key={area.key} value={area.key}>{area.label} Â· {area.widthIn} Ã— {area.heightIn} in</option>
                       ))}
                     </select>
                     <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{activePrintArea.description}</p>
@@ -882,7 +882,7 @@ const PrintDesignDetail = () => {
                           <p className="truncate text-sm font-semibold">{artworkName || "Your artwork"}</p>
                           {artworkDimensions && (
                             <p className="mt-1 text-[11px] text-gray-500">
-                              {artworkDimensions.width} × {artworkDimensions.height}px · about {artworkDpi} DPI at {activePrintArea.label} size
+                              {artworkDimensions.width} Ã— {artworkDimensions.height}px Â· about {artworkDpi} DPI at {activePrintArea.label} size
                             </p>
                           )}
                           <span className={cn(
@@ -1086,26 +1086,26 @@ const PrintDesignDetail = () => {
                   </div>
                   {unitPricing.methodSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedMethod?.name || "Print method"} · {effectiveQuantity} × {formatMWK(unitPricing.methodSurcharge)}</span>
+                      <span>{selectedMethod?.name || "Print method"} Â· · {effectiveQuantity} × {formatMWK(unitPricing.methodSurcharge)}</span>
                       <span>{formatMWK(unitPricing.methodSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.garmentSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedGarment.name} · {effectiveQuantity} × {formatMWK(unitPricing.garmentSurcharge)}</span>
+                      <span>{selectedGarment.name} Â· · {effectiveQuantity} × {formatMWK(unitPricing.garmentSurcharge)}</span>
                       <span>{formatMWK(unitPricing.garmentSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.artworkSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>Artwork handling · {effectiveQuantity} × {formatMWK(unitPricing.artworkSurcharge)}</span>
+                      <span>Artwork handling Â· · {effectiveQuantity} × {formatMWK(unitPricing.artworkSurcharge)}</span>
                       <span>{formatMWK(unitPricing.artworkSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.discount > 0 && (
                     <div className="flex justify-between text-emerald-700">
                       <span>Group discount</span>
-                      <span>−{formatMWK(unitPricing.base * effectiveQuantity - unitPricing.baseDiscounted * effectiveQuantity)}</span>
+                      <span>-{formatMWK(unitPricing.base * effectiveQuantity - unitPricing.baseDiscounted * effectiveQuantity)}</span>
                     </div>
                   )}
                   {rush && (
@@ -1155,8 +1155,22 @@ const PrintDesignDetail = () => {
           </div>
         </div>
       </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.08] bg-white/96 px-4 py-3 shadow-[0_-10px_30px_-20px_rgba(0,0,0,0.35)] backdrop-blur supports-[padding:env(safe-area-inset-bottom)]:pb-[calc(env(safe-area-inset-bottom)+0.75rem)] lg:hidden">
+        <div className="mx-auto flex max-w-[560px] items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">Total</p>
+            <p className="truncate font-display text-lg font-extrabold leading-tight">{formatMWK(lineTotal)}</p>
+            <p className="text-[10px] text-gray-500">{effectiveQuantity} item{effectiveQuantity === 1 ? "" : "s"}{rush ? " â€¢ rush" : ""}</p>
+          </div>
+          <Button type="button" variant="hero" size="lg" className="h-12 shrink-0 px-5" onClick={() => handleAdd()}>
+            <ShoppingBag className="h-4 w-4" /> Add to bag
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };
 
 export default PrintDesignDetail;
+

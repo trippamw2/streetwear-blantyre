@@ -100,7 +100,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
             </div>
 
             {/* Footer - Pinned at bottom */}
-            <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0">
+            <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
               {items.length > 0 && subtotal < settings.freeDeliveryThreshold && (
                 <div>
                   <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
