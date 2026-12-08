@@ -55,74 +55,76 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
           </div>
         ) : (
           <>
-            {/* Scrollable Items */}
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3">
-              {items.map((i) => (
-                <div key={i.productKey} className="flex gap-4 p-3 bg-[#f6f6f4]">
-                  <div className="h-24 w-20 sm:h-28 sm:w-24 overflow-hidden shrink-0 bg-[#eee]">
-                    <img src={i.image} alt={i.name} className="h-full w-full object-cover object-center bg-gray-100" loading="lazy" decoding="async" />
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col justify-between">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
-                        {i.print && (
-                          <p className="mt-1 text-[11px] text-gray-500 leading-snug">
-                            {[i.print.tshirtStyle, i.print.tshirtColour, i.print.size, i.print.clothType, i.print.printMethodName, i.print.printArea?.replace(/-/g, " "), i.print.artworkUrl ? "your artwork" : null, i.print.groupPeople && i.print.groupPeople.length > 1 ? `${i.print.groupPeople.length} people` : null].filter(Boolean).join(" · ")}
-                          </p>
-                        )}
-                      </div>
-                      <button
-                        onClick={() => remove(i.productKey)}
-                        className="p-2 -mt-1 -mr-1 text-gray-400 hover:text-red-600 transition-colors shrink-0"
-                        aria-label="Remove item"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+            {/* Scrollable content (items + upsell) */}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+              <div className="px-4 sm:px-6 py-4 space-y-3">
+                {items.map((i) => (
+                  <div key={i.productKey} className="flex gap-4 p-3 bg-[#f6f6f4]">
+                    <div className="h-24 w-20 sm:h-28 sm:w-24 overflow-hidden shrink-0 bg-[#eee]">
+                      <img src={i.image} alt={i.name} className="h-full w-full object-cover object-center bg-gray-100" loading="lazy" decoding="async" />
                     </div>
-                    <div className="flex items-center justify-between mt-2">
-                      <div className="flex items-center gap-1">
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
+                          {i.print && (
+                            <p className="mt-1 text-[11px] text-gray-500 leading-snug">
+                              {[i.print.tshirtStyle, i.print.tshirtColour, i.print.size, i.print.clothType, i.print.printMethodName, i.print.printArea?.replace(/-/g, " "), i.print.artworkUrl ? "your artwork" : null, i.print.groupPeople && i.print.groupPeople.length > 1 ? `${i.print.groupPeople.length} people` : null].filter(Boolean).join(" · ")}
+                            </p>
+                          )}
+                        </div>
                         <button
-                          onClick={() => setQuantity(i.productKey, i.quantity - 1)}
-                          className="h-9 w-9 border border-black/10 bg-white hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                          aria-label="Decrease quantity"
+                          onClick={() => remove(i.productKey)}
+                          className="p-2 -mt-1 -mr-1 text-gray-400 hover:text-red-600 transition-colors shrink-0"
+                          aria-label="Remove item"
                         >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="w-9 text-center text-sm font-bold">{i.quantity}</span>
-                        <button
-                          onClick={() => setQuantity(i.productKey, i.quantity + 1)}
-                          className="h-9 w-9 border border-black/10 bg-white hover:bg-black hover:text-white flex items-center justify-center transition-colors"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <p className="text-sm font-bold">{formatMWK(i.lineTotalMwk ?? i.price * i.quantity)}</p>
+                      <div className="flex items-center justify-between mt-2">
+                        <div className="flex items-center gap-1">
+                          <button
+                            onClick={() => setQuantity(i.productKey, i.quantity - 1)}
+                            className="h-9 w-9 border border-black/10 bg-white hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="w-9 text-center text-sm font-bold">{i.quantity}</span>
+                          <button
+                            onClick={() => setQuantity(i.productKey, i.quantity + 1)}
+                            className="h-9 w-9 border border-black/10 bg-white hover:bg-black hover:text-white flex items-center justify-center transition-colors"
+                            aria-label="Increase quantity"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <p className="text-sm font-bold">{formatMWK(i.lineTotalMwk ?? i.price * i.quantity)}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            {upsell.length > 0 && (
-              <div className="border-t border-black/[0.08] px-5 sm:px-6 py-4 bg-[#fbfbfc] shrink-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">Complete the look</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {upsell.map((p) => (
-                    <Link key={p.id} to={`/product/${p.id}`} onClick={() => setOpen(false)} className="group border border-black/[0.06] bg-white">
-                      <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
-                        <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                      </div>
-                      <div className="p-2.5">
-                        <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
-                        <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                ))}
               </div>
-            )}
+
+              {upsell.length > 0 && (
+                <div className="border-t border-black/[0.08] px-5 sm:px-6 py-4 bg-[#fbfbfc]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">Complete the look</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    {upsell.map((p) => (
+                      <Link key={p.id} to={`/product/${p.id}`} onClick={() => setOpen(false)} className="group border border-black/[0.06] bg-white">
+                        <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
+                          <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                        </div>
+                        <div className="p-2.5">
+                          <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
+                          <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Footer - Pinned at bottom */}
             <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
