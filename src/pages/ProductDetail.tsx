@@ -565,6 +565,8 @@ const ProductDetail = () => {
                 <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See product details"}</p>
                 <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (calculated at checkout)</p>
                 <p><span className="font-semibold text-gray-900">Exchange:</span> 14 days on eligible items</p>
+                <p><span className="font-semibold text-gray-900">Payment:</span> Secure PayChangu checkout</p>
+                <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp +265 982 972 977</a></p>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-gray-600">{product.model_fit_note || "Need size help? Use the size guide or message us on WhatsApp before ordering."}</p>
               {product.care_instructions && <p className="mt-2 text-xs leading-relaxed"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
@@ -804,7 +806,9 @@ const ProductDetail = () => {
           <div className="mx-auto flex max-w-lg items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
-              <p className="text-xs text-gray-600">{formatMWK(displayPrice)} · {inStock ? "In stock" : "Sold out"}</p>
+              <p className="text-xs text-gray-600">
+                {formatMWK(displayPrice)} · {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
+              </p>
             </div>
             <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0 min-h-10" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>
           </div>

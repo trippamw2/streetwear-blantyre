@@ -367,7 +367,7 @@ const PrintDesignDetail = () => {
     add(
       {
         productKey: key,
-        name: `SB Print Studio Â· ${design.name}`,
+        name: `SB Print Studio · ${design.name}`,
         price: averageUnit,
         image: "/images/sb/hero-campaign.jpg",
         lineTotalMwk: lineTotal,
@@ -838,8 +838,8 @@ const PrintDesignDetail = () => {
                           </div>
                           <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{method.description}</p>
                           <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
-                            {method.clothTypes.length > 0 ? method.clothTypes.join(" Â· ") : "All cloth types"}
-                            {method.productionDaysExtra > 0 ? ` Â· +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
+                            {method.clothTypes.length > 0 ? method.clothTypes.join(" · ") : "All cloth types"}
+                            {method.productionDaysExtra > 0 ? ` · +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
                           </p>
                         </button>
                       );
@@ -872,7 +872,7 @@ const PrintDesignDetail = () => {
                     <Label className="text-xs font-semibold">Print area</Label>
                     <select className={selectClass} value={printArea} onChange={(event) => setPrintArea(event.target.value)}>
                       {PRINT_AREAS.map((area) => (
-                        <option key={area.key} value={area.key}>{area.label} Â· {area.widthIn} Ã— {area.heightIn} in</option>
+                        <option key={area.key} value={area.key}>{area.label} · {area.widthIn} x {area.heightIn} in</option>
                       ))}
                     </select>
                     <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{activePrintArea.description}</p>
@@ -886,7 +886,7 @@ const PrintDesignDetail = () => {
                           <p className="truncate text-sm font-semibold">{artworkName || "Your artwork"}</p>
                           {artworkDimensions && (
                             <p className="mt-1 text-[11px] text-gray-500">
-                              {artworkDimensions.width} Ã— {artworkDimensions.height}px Â· about {artworkDpi} DPI at {activePrintArea.label} size
+                              {artworkDimensions.width} Ã— {artworkDimensions.height}px · about {artworkDpi} DPI at {activePrintArea.label} size
                             </p>
                           )}
                           <span className={cn(
@@ -1085,24 +1085,24 @@ const PrintDesignDetail = () => {
               <div className="border border-black/[0.08] bg-white p-5">
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">{effectiveQuantity} × {formatMWK(unitPricing.baseDiscounted)}</span>
+                    <span className="text-gray-600">{effectiveQuantity} x {formatMWK(unitPricing.baseDiscounted)}</span>
                     <span>{formatMWK(unitPricing.baseDiscounted * effectiveQuantity)}</span>
                   </div>
                   {unitPricing.methodSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedMethod?.name || "Print method"} Â· · {effectiveQuantity} × {formatMWK(unitPricing.methodSurcharge)}</span>
+                      <span>{selectedMethod?.name || "Print method"} · · {effectiveQuantity} x {formatMWK(unitPricing.methodSurcharge)}</span>
                       <span>{formatMWK(unitPricing.methodSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.garmentSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedGarment.name} Â· · {effectiveQuantity} × {formatMWK(unitPricing.garmentSurcharge)}</span>
+                      <span>{selectedGarment.name} · · {effectiveQuantity} x {formatMWK(unitPricing.garmentSurcharge)}</span>
                       <span>{formatMWK(unitPricing.garmentSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.artworkSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>Artwork handling Â· · {effectiveQuantity} × {formatMWK(unitPricing.artworkSurcharge)}</span>
+                      <span>Artwork handling · · {effectiveQuantity} x {formatMWK(unitPricing.artworkSurcharge)}</span>
                       <span>{formatMWK(unitPricing.artworkSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
