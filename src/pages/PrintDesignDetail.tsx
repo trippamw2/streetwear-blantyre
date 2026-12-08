@@ -1141,7 +1141,7 @@ const PrintDesignDetail = () => {
                   </Button>
                   <Button type="button" variant="outline" asChild className="col-span-2 sm:col-span-1">
                     <a
-                      href={`https://wa.me/265982972977?text=${encodeURIComponent(`Hi SB, I need help with the ${design.name} Print Studio design.`)}`}
+                      href={`https://wa.me/265884565963?text=${encodeURIComponent(`Hi SB, I need help with the ${design.name} Print Studio design.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

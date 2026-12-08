@@ -178,7 +178,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">14-day exchange</div>
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">WhatsApp help</div>
               </div>
-              <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard · <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
+              <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard · <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 884 565 963</a></p>
             </div>
           </>
         )}

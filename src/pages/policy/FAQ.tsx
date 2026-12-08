@@ -72,7 +72,7 @@ const faqGroups = [
       },
       {
         q: "Do you offer cash on delivery?",
-        a: "No cash on delivery now. Secure online pay helps us confirm your order fast. Need help? WhatsApp +265 982 972 977.",
+        a: "No cash on delivery now. Secure online pay helps us confirm your order fast. Need help? WhatsApp +265 884 565 963.",
       },
       {
         q: "What if my payment fails?",

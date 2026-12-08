@@ -560,7 +560,7 @@ const Checkout = () => {
               <li>You pay safely on PayChangu.</li>
               <li>After pay, you come back to your order page.</li>
               <li>If pay fails, your order is saved. You can try again.</li>
-              <li>Need help? <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 982 972 977</a>.</li>
+              <li>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a>.</li>
             </ul>
             <p className="text-[11px] text-gray-500">No cash on delivery. Secure pay helps us send your order faster.</p>
           </div>
@@ -676,7 +676,7 @@ const Checkout = () => {
           <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
           <p>Secure payment via PayChangu. Available methods can include Airtel Money, TNM Mpamba, card, or bank depending on PayChangu checkout.</p>
           <p>After payment, SB may contact you on WhatsApp or phone if delivery details need confirmation.</p>
-          <p>Need help before paying? <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 982 972 977</a></p>
+          <p>Need help before paying? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
         </div>
 
         <div className="sticky bottom-0 z-10 mt-6 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:p-4">

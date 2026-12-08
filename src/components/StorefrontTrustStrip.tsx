@@ -4,7 +4,7 @@ const items = [
   { icon: Truck, title: "Malawi delivery", description: "Blantyre 1-3 days. Other areas 3-5 days." },
   { icon: CreditCard, title: "Safe PayChangu pay", description: "Airtel Money, TNM Mpamba, Visa, Mastercard." },
   { icon: RefreshCw, title: "Easy exchange", description: "14 day size swap. 30 day quality cover." },
-  { icon: MessageCircle, title: "WhatsApp help", description: "Chat us on +265 982 972 977." },
+  { icon: MessageCircle, title: "WhatsApp help", description: "Chat us on +265 884 565 963." },
 ];
 
 interface StorefrontTrustStripProps {

@@ -26,8 +26,8 @@ import {
   type SbStorefrontSection,
 } from "@/data/sbStorefront";
 
-const WHATSAPP_NUMBER = "+265 982 972 977";
-const WHATSAPP_LINK = "https://wa.me/265982972977";
+const WHATSAPP_NUMBER = "+265 884 565 963";
+const WHATSAPP_LINK = "https://wa.me/265884565963";
 
 const isExternalHref = (href: string) =>
   /^https?:\/\//i.test(href) || href.startsWith("#") || href.startsWith("mailto:");

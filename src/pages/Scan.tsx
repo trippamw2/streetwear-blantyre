@@ -152,7 +152,7 @@ const Scan = () => {
             This item may be counterfeit or unauthorized.
           </p>
           <a
-            href="https://wa.me/265982972977?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
+            href="https://wa.me/265884565963?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
           >
             <AlertTriangle className="h-4 w-4" />
@@ -330,7 +330,7 @@ const Scan = () => {
             <Share2 className="h-4 w-4 text-gray-600" />
           </button>
           <a
-            href="https://wa.me/265982972977?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
+            href="https://wa.me/265884565963?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
             className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-600">Report Suspected Counterfeit</span>

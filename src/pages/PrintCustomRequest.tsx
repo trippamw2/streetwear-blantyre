@@ -155,7 +155,7 @@ const PrintCustomRequest = () => {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="whatsapp" size="lg">
               <a
-                href={`https://wa.me/265982972977?text=${encodeURIComponent(`Hi SB, I sent Print Studio custom request ${requestRef}.`)}`}
+                href={`https://wa.me/265884565963?text=${encodeURIComponent(`Hi SB, I sent Print Studio custom request ${requestRef}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -337,8 +337,8 @@ const PrintCustomRequest = () => {
               <p className="font-semibold text-[#141414]">Need to talk it through?</p>
               <p className="mt-2 text-xs leading-relaxed">Message SB directly on WhatsApp. We will help shape the idea before you send the form.</p>
               <Button asChild variant="whatsapp" className="mt-4 w-full">
-                <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle /> +265 982 972 977
+                <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle /> +265 884 565 963
                 </a>
               </Button>
             </div>

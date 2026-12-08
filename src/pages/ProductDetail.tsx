@@ -566,7 +566,7 @@ const ProductDetail = () => {
                 <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (calculated at checkout)</p>
                 <p><span className="font-semibold text-gray-900">Exchange:</span> 14 days on eligible items</p>
                 <p><span className="font-semibold text-gray-900">Payment:</span> Secure PayChangu checkout</p>
-                <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp +265 982 972 977</a></p>
+                <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-gray-600">{product.model_fit_note || "Need size help? Use the size guide or message us on WhatsApp before ordering."}</p>
               {product.care_instructions && <p className="mt-2 text-xs leading-relaxed"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
@@ -574,7 +574,7 @@ const ProductDetail = () => {
                 <Link to="/faq#size-guide" className="text-primary hover:underline">Size guide</Link>
                 <Link to="/returns" className="text-primary hover:underline">Returns & exchange</Link>
                 <Link to="/warranty" className="text-primary hover:underline">Quality cover</Link>
-                <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp help</a>
+                <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp help</a>
               </div>
             </div>
 
@@ -772,7 +772,7 @@ const ProductDetail = () => {
               <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /><span>Safe PayChangu</span></div>
               <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /><span>Malawi delivery</span></div>
               <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>14 day exchange</span></div>
-              <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
+              <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
             </div>
 
             <div className="flex flex-col gap-3">

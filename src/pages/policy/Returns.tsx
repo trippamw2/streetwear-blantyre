@@ -13,7 +13,7 @@ const Returns = () => (
           "14 days for size exchange on eligible items.",
           "Item must be unworn, unwashed, with tags.",
           "Keep your order number.",
-          "Start on WhatsApp: +265 982 972 977.",
+          "Start on WhatsApp: +265 884 565 963.",
         ]}
       />
     </PolicySection>

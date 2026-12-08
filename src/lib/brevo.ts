@@ -29,7 +29,7 @@ const BRANDS: Record<EmailBrand, BrandConfig> = {
     primaryColor: "${primary}",
     businessName: "SB",
     address: "Blantyre, Malawi",
-    whatsapp: "https://wa.me/265982972977",
+    whatsapp: "https://wa.me/265884565963",
     logoText: "SB",
   },
   "lake-fresh": {

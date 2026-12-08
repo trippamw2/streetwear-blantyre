@@ -401,7 +401,7 @@ const homeDefaults: SbStorefrontSection[] = [
     ctaLabel: "Shop now",
     ctaHref: "/shop",
     secondaryCtaLabel: "WhatsApp us",
-    secondaryCtaHref: "https://wa.me/265982972977",
+    secondaryCtaHref: "https://wa.me/265884565963",
   }),
 ];
 

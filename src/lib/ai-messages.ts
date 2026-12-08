@@ -184,7 +184,7 @@ Questions? We are here.`;
 };
 
 export const buildWhatsAppLink = (message: string, phone?: string) => {
-  const defaultPhone = "265982972977";
+  const defaultPhone = "265884565963";
   const phoneNumber = phone?.replace(/[^0-9]/g, '') || defaultPhone;
   const formatted = phoneNumber.startsWith('0') 
     ? `265${phoneNumber.slice(1)}` 
@@ -192,6 +192,6 @@ export const buildWhatsAppLink = (message: string, phone?: string) => {
   return `https://wa.me/${formatted}?text=${encodeURIComponent(message)}`;
 };
 
-export const STORE_PHONE = "265982972977";
+export const STORE_PHONE = "265884565963";
 export const STORE_URL = "https://www.wearsb.com";
 export const defaultMessage = "Hi SB. I want to order.";
