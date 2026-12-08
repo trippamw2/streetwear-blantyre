@@ -114,6 +114,16 @@ const ProductDetail = () => {
   }, [id]);
 
   useEffect(() => {
+    setSelectedImage(0);
+    setQty(1);
+    setUserRating(0);
+    setUserRatingHover(0);
+    setUserReview("");
+    setSubmitting(false);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [id]);
+
+  useEffect(() => {
     if (!product?.id) {
       setVariants([]);
       setSelectedSize("");

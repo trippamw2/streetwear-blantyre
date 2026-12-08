@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+﻿import { Link, useNavigate } from "react-router-dom";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
@@ -12,6 +12,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
   const { items, subtotal, deliveryFee, total, count, setQuantity, remove, add } = useCart();
   const { settings } = useDeliverySettings();
   const { products } = useProducts();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const upsell = useMemo(() => {
@@ -111,7 +112,15 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">Complete the look</p>
                   <div className="grid grid-cols-2 gap-3">
                     {upsell.map((p) => (
-                      <Link key={p.id} to={`/product/${p.id}`} onClick={() => setOpen(false)} className="group border border-black/[0.06] bg-white">
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => {
+                          setOpen(false);
+                          navigate(`/product/${p.id}`);
+                        }}
+                        className="group border border-black/[0.06] bg-white text-left"
+                      >
                         <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
                           <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                         </div>
@@ -119,7 +128,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                           <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
                           <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
                         </div>
-                      </Link>
+                      </button>
                     ))}
                   </div>
                 </div>
