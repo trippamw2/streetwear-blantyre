@@ -155,6 +155,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                     Free delivery on orders over {formatMWK(settings.freeDeliveryThreshold)}
                   </p>
                 )}
+                <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. SB may confirm details by WhatsApp/phone.</p>
                 <div className="flex items-center justify-between font-bold text-base border-t border-black/[0.08] pt-3">
                   <span className="uppercase tracking-[0.08em] text-[12px]">Total</span>
                   <span>{formatMWK(total)}</span>

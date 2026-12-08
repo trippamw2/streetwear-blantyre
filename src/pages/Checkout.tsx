@@ -675,6 +675,7 @@ const Checkout = () => {
           <p><span className="font-semibold text-gray-900">Before you pay:</span> check size, location, and phone number.</p>
           <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
           <p>Secure payment via PayChangu. Available methods can include Airtel Money, TNM Mpamba, card, or bank depending on PayChangu checkout.</p>
+          <p>After payment, SB may contact you on WhatsApp or phone if delivery details need confirmation.</p>
           <p>Need help before paying? <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 982 972 977</a></p>
         </div>
 
