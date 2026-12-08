@@ -111,25 +111,56 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 <div className="border-t border-black/[0.08] px-5 sm:px-6 py-4 bg-[#fbfbfc]">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">Complete the look</p>
                   <div className="grid grid-cols-2 gap-3">
-                    {upsell.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => {
-                          setOpen(false);
-                          navigate(`/product/${p.id}`);
-                        }}
-                        className="group border border-black/[0.06] bg-white text-left"
-                      >
-                        <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
-                          <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    {upsell.map((p) => {
+                      const defaultType = p.types?.[0];
+                      const displayName = defaultType?.name ? `${p.name} (${defaultType.name})` : p.name;
+                      return (
+                        <div key={p.id} className="group border border-black/[0.06] bg-white text-left flex flex-col">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setOpen(false);
+                              navigate(`/product/${p.id}`);
+                            }}
+                            className="text-left"
+                            aria-label={`View ${p.name}`}
+                          >
+                            <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
+                              <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            </div>
+                          </button>
+                          <div className="p-2.5 flex flex-col gap-2 flex-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOpen(false);
+                                navigate(`/product/${p.id}`);
+                              }}
+                              className="text-left"
+                            >
+                              <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
+                              <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                add({
+                                  productKey: `${p.id}-${defaultType?.id || "default"}`,
+                                  productId: p.id,
+                                  name: displayName,
+                                  price: p.price,
+                                  image: p.image,
+                                }, 1);
+                              }}
+                              className="mt-auto min-h-9 w-full border border-black/10 bg-[#f6f6f4] px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#141414] hover:bg-black hover:text-white transition-colors"
+                              aria-label={`Add ${p.name} to bag`}
+                            >
+                              Add to bag
+                            </button>
+                          </div>
                         </div>
-                        <div className="p-2.5">
-                          <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
-                          <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
-                        </div>
-                      </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
