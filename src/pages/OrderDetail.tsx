@@ -361,6 +361,11 @@ const OrderDetailPage = () => {
                                 {String(item.proof_status).replace(/_/g, " ")}
                               </span>
                             </div>
+                            <div className="grid gap-1 text-[11px] text-muted-foreground sm:grid-cols-3">
+                                <p><span className="font-medium text-foreground">1. Submitted:</span> {item.created_at ? new Date(item.created_at).toLocaleString() : "—"}</p>
+                                <p><span className="font-medium text-foreground">2. Review:</span> {item.proof_reviewed_at ? new Date(item.proof_reviewed_at).toLocaleString() : "Waiting for your review"}</p>
+                                <p><span className="font-medium text-foreground">3. Next:</span> {item.proof_status === "approved" ? "SB can produce this item" : item.proof_status === "changes_requested" ? "SB will update the proof" : "Approve or request changes"}</p>
+                              </div>
                             {item.proof_note && (
                               <p className="text-xs text-muted-foreground"><span className="font-medium text-foreground">Note:</span> {item.proof_note}</p>
                             )}
