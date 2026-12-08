@@ -4,13 +4,24 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useDeliverySettings } from "@/hooks/useDeliverySettings";
 import { formatMWK } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
-  const { items, subtotal, deliveryFee, total, count, setQuantity, remove } = useCart();
+  const { items, subtotal, deliveryFee, total, count, setQuantity, remove, add } = useCart();
   const { settings } = useDeliverySettings();
+  const { products } = useProducts();
   const [open, setOpen] = useState(false);
+
+  const upsell = useMemo(() => {
+    const inCart = new Set(items.map((i) => i.productId).filter(Boolean));
+    const cats = new Set(items.map((i) => (products.find((p) => p.id === i.productId)?.category)).filter(Boolean));
+    return products
+      .filter((p) => p.id && !inCart.has(p.id) && p.inStock !== false && (p.stockQty ?? 1) > 0)
+      .sort((a, b) => Number(cats.has(b.category)) - Number(cats.has(a.category)))
+      .slice(0, 2);
+  }, [items, products]);
 
   useEffect(() => {
     const openCart = () => setOpen(true);
@@ -36,7 +47,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
             </div>
             <div>
               <p className="font-display text-xl font-bold tracking-tight">Your bag is empty</p>
-              <p className="text-sm text-gray-500 mt-1.5">Add a piece to get started.</p>
+              <p className="text-sm text-gray-500 mt-1.5"> · a piece to get started.</p>
             </div>
             <Button asChild variant="hero" size="lg" onClick={() => setOpen(false)}>
               <Link to="/shop">Shop all</Link>
@@ -57,12 +68,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                         <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
                         {i.print && (
                           <p className="mt-1 text-[11px] text-gray-500 leading-snug">
-                            {i.print.tshirtStyle} Â· {i.print.tshirtColour} Â· {i.print.size}
-                            {i.print.clothType ? ` Â· ${i.print.clothType}` : ""}
-                            {i.print.printMethodName ? ` Â· ${i.print.printMethodName}` : ""}
-                            {i.print.printArea ? ` Â· ${i.print.printArea.replace("-", " ")}` : ""}
-                            {i.print.artworkUrl ? " Â· your artwork" : ""}
-                            {i.print.groupPeople && i.print.groupPeople.length > 1 ? ` Â· ${i.print.groupPeople.length} people` : ""}
+                            {[i.print.tshirtStyle, i.print.tshirtColour, i.print.size, i.print.clothType, i.print.printMethodName, i.print.printArea?.replace(/-/g, " "), i.print.artworkUrl ? "your artwork" : null, i.print.groupPeople && i.print.groupPeople.length > 1 ? `${i.print.groupPeople.length} people` : null].filter(Boolean).join(" · ")}
                           </p>
                         )}
                       </div>
@@ -99,6 +105,25 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
               ))}
             </div>
 
+            {upsell.length > 0 && (
+              <div className="border-t border-black/[0.08] px-5 sm:px-6 py-4 bg-[#fbfbfc] shrink-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">Complete the look</p>
+                <div className="grid grid-cols-2 gap-3">
+                  {upsell.map((p) => (
+                    <Link key={p.id} to={`/product/${p.id}`} onClick={() => setOpen(false)} className="group border border-black/[0.06] bg-white">
+                      <div className="aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
+                        <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                      </div>
+                      <div className="p-2.5">
+                        <p className="text-[11px] font-semibold leading-snug line-clamp-2">{p.name}</p>
+                        <p className="mt-1 text-[11px] text-gray-600">{formatMWK(p.price)}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Footer - Pinned at bottom */}
             <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
               {items.length > 0 && subtotal < settings.freeDeliveryThreshold && (
@@ -109,8 +134,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                       style={{ width: `${Math.min(100, (subtotal / settings.freeDeliveryThreshold) * 100)}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-[11px] text-gray-600">
-                    Add <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
+                  <p className="mt-2 text-[11px] text-gray-600"> · <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
                     more for free delivery
                   </p>
                 </div>
@@ -145,15 +169,15 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 onClick={() => setOpen(false)}
               >
                 <Link to="/checkout" className="flex items-center justify-center gap-2">
-                  Complete Checkout <ArrowRight className="h-4 w-4" />
+                  Complete Checkout < ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <div className="grid grid-cols-3 gap-2 text-[10px] text-gray-600">
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">Safe PayChangu</div>
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">14-day exchange</div>
-                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">WhatsApp help</div>
+                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">Whats · help</div>
               </div>
-              <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard Â· <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
+              <p className="text-[11px] text-center text-gray-500"> · el Money, TNM Mpamba, Visa & Mastercard Â· <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
             </div>
           </>
         )}

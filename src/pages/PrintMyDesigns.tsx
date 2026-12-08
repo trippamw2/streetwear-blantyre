@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Bookmark, Loader2, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Copy, Loader2, Pencil, Trash2 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
@@ -205,14 +205,11 @@ const PrintMyDesigns = () => {
                         {design.designName || "SB design"}
                       </h2>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeDesign(design)}
-                      className="p-1 text-gray-400 hover:text-red-600"
-                      aria-label={`Delete ${design.designName || "design"}`}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button type="button" onClick={() => renameDesign(design)} className="p-1 text-gray-400 hover:text-[#141414]" aria-label={`Rename ${design.designName || "design"}`}><Pencil className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => duplicateDesign(design)} className="p-1 text-gray-400 hover:text-[#141414]" aria-label={`Duplicate ${design.designName || "design"}`}><Copy className="h-4 w-4" /></button>
+                      <button type="button" onClick={() => removeDesign(design)} className="p-1 text-gray-400 hover:text-red-600" aria-label={`Delete ${design.designName || "design"}`}><Trash2 className="h-4 w-4" /></button>
+                    </div>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-gray-500">
                     {[payload.garmentTypeName || payload.style, payload.colour, payload.size, payload.clothType, payload.printMethodName]

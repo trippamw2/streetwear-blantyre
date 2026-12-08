@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { SB_BRAND_ID } from "@/data/sbArchitecture";
+import { readSbAnalyticsEvents } from "@/lib/analytics";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface Metrics {
@@ -23,6 +24,19 @@ const SbAnalytics = () => {
     campaigns: 0,
   });
   const [loading, setLoading] = useState(true);
+  const localEvents = useMemo(() => readSbAnalyticsEvents(), []);
+  const funnel = useMemo(() => {
+    const count = (name: string) => localEvents.filter((e: any) => e.event === name).length;
+    return [
+      { label: "Product views", value: count("view_product") },
+      { label: "Add to bag", value: count("add_to_bag") },
+      { label: "Checkout started", value: count("begin_checkout") },
+      { label: "Orders placed", value: count("purchase") },
+      { label: "Print design starts", value: count("print_design_start") },
+      { label: "Print saves", value: count("print_design_save") },
+      { label: "Print shares", value: count("print_design_share") },
+    ];
+  }, [localEvents]);
 
   useEffect(() => {
     let cancelled = false;
@@ -90,6 +104,23 @@ const SbAnalytics = () => {
         </CardHeader>
         <CardContent>
           <p className="text-2xl font-bold text-gray-900">{loading ? "—" : metrics.orders}</p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">Client funnel (this browser only)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="mb-4 text-xs text-gray-500">Real events captured on this device/browser from SB storefront actions. For cross-device reporting, connect GA4 or a backend analytics table using the same event names.</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {funnel.map((item) => (
+              <div key={item.label} className="rounded-lg border border-black/[0.06] bg-[#fbfbfc] p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">{item.label}</p>
+                <p className="mt-1 font-display text-2xl font-bold text-gray-900">{item.value}</p>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
     </div>
