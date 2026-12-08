@@ -473,22 +473,32 @@ const Checkout = () => {
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs">Full Name *</Label>
+              <Label className="text-xs" htmlFor="checkout-name">Full Name *</Label>
               <Input
+                id="checkout-name"
+                name="name"
+                autoComplete="name"
+                autoCapitalize="words"
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
-                placeholder="Your name"
+                placeholder="Your full name"
                 required
               />
             </div>
             <div>
-              <Label className="text-xs">Phone Number *</Label>
+              <Label className="text-xs" htmlFor="checkout-phone">Phone Number *</Label>
               <Input
+                id="checkout-phone"
+                name="tel"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={e => setFormData({...formData, phone: e.target.value})}
-                placeholder="e.g., 888000000"
+                placeholder="e.g., 0991234567"
                 required
               />
+              <p className="mt-1 text-[11px] text-gray-500">Used for payment and delivery updates.</p>
             </div>
           </div>
         </div>
@@ -500,13 +510,17 @@ const Checkout = () => {
           </h2>
           <div className="space-y-3">
             <div>
-              <Label className="text-xs">Location / Area *</Label>
+              <Label className="text-xs" htmlFor="checkout-location">Location / Area *</Label>
               <Input
+                id="checkout-location"
+                name="address-level2"
+                autoComplete="address-level2"
                 value={formData.location}
                 onChange={e => setFormData({...formData, location: e.target.value})}
                 placeholder="e.g., Area 9, Blantyre or Lilongwe"
                 required
               />
+              <p className="mt-1 text-[11px] text-gray-500">Enter your area to see delivery options and total.</p>
             </div>
             {formData.location.trim().length >= 3 && (
               <DeliveryOptions
