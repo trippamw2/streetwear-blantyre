@@ -47,7 +47,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
             </div>
             <div>
               <p className="font-display text-xl font-bold tracking-tight">Your bag is empty</p>
-              <p className="text-sm text-gray-500 mt-1.5"> · a piece to get started.</p>
+              <p className="text-sm text-gray-500 mt-1.5">Add a piece to get started.</p>
             </div>
             <Button asChild variant="hero" size="lg" onClick={() => setOpen(false)}>
               <Link to="/shop">Shop all</Link>
@@ -134,7 +134,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                       style={{ width: `${Math.min(100, (subtotal / settings.freeDeliveryThreshold) * 100)}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-[11px] text-gray-600"> · <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
+                  <p className="mt-2 text-[11px] text-gray-600">Add <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
                     more for free delivery
                   </p>
                 </div>
@@ -176,7 +176,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
               <div className="grid grid-cols-3 gap-2 text-[10px] text-gray-600">
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">Secure PayChangu</div>
                 <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">14-day exchange</div>
-                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">Whats · help</div>
+                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">WhatsApp help</div>
               </div>
               <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard · <a href="https://wa.me/265982972977" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 982 972 977</a></p>
             </div>
