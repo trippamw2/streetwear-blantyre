@@ -1079,7 +1079,15 @@ const ProductDetail = () => {
 
         {related.length > 0 && (
           <div className="mt-16">
-            <h2 className="mb-6 font-display text-2xl font-bold text-gray-900">You may also like</h2>
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow mb-2 text-primary">More to wear</p>
+                <h2 className="font-display text-2xl font-bold text-gray-900">You may also like</h2>
+              </div>
+              <Link to={`/shop?category=${encodeURIComponent(product.category || "all")}`} className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-gray-600 hover:text-primary">
+                More {getCategoryLabel(product.category)} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {related.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
