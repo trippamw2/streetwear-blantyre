@@ -431,34 +431,32 @@ const Checkout = () => {
     <div className="container py-4 sm:py-8 max-w-2xl">
       <SEO {...defaultSEO.checkout} />
       <Link to="/shop" className="inline-flex items-center gap-2 text-sm text-gray-600 mb-4">
-        <ArrowLeft className="h-4 w-4" /> Back to shop
+        <ArrowLeft className="h-4 w-4" /> Back
       </Link>
 
-      <h1 className="font-display font-bold text-2xl sm:text-3xl mb-6 text-gray-900">Checkout</h1>
+      <h1 className="font-display font-bold text-2xl sm:text-3xl mb-5 text-gray-900">Checkout</h1>
 
       {items.length > 0 && (
-        <ol className="mb-8 flex items-center gap-2" aria-label="Checkout progress">
-          {(["Bag", "Delivery & details", "Payment"] as const).map((label, index) => {
+        <ol className="mb-6 flex items-center gap-2" aria-label="Checkout progress">
+          {(["Bag", "Details", "Pay"] as const).map((label, index) => {
             const state = index < currentStep ? "done" : index === currentStep ? "active" : "todo";
             return (
-              <li key={label} className="flex items-center gap-2">
-                <div className="flex flex-1 items-center gap-2">
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
-                      state === "done"
-                        ? "border-gray-900 bg-gray-900 text-white"
-                        : state === "active"
-                          ? "border-gray-900 bg-white text-gray-900"
-                          : "border-gray-200 bg-white text-gray-400"
-                    }`}
-                  >
-                    {state === "done" ? <Check className="h-4 w-4" /> : index + 1}
-                  </span>
-                  <span className={`text-[10px] font-bold uppercase tracking-[0.14em] ${state === "todo" ? "text-gray-400" : "text-gray-900"}`}>
-                    {label}
-                  </span>
-                </div>
-                {index < 2 && <span className={`h-px flex-1 ${index < currentStep ? "bg-gray-900" : "bg-gray-200"}`} aria-hidden="true" />}
+              <li key={label} className="flex min-w-0 items-center gap-2 flex-1 last:flex-none">
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
+                    state === "done"
+                      ? "border-gray-900 bg-gray-900 text-white"
+                      : state === "active"
+                        ? "border-gray-900 bg-white text-gray-900"
+                        : "border-gray-200 bg-white text-gray-400"
+                  }`}
+                >
+                  {state === "done" ? <Check className="h-3.5 w-3.5" /> : index + 1}
+                </span>
+                <span className={`text-[10px] font-bold uppercase tracking-[0.12em] ${state === "todo" ? "text-gray-400" : "text-gray-900"}`}>
+                  {label}
+                </span>
+                {index < 2 && <span className={`ml-1 h-px flex-1 ${index < currentStep ? "bg-gray-900" : "bg-gray-200"}`} aria-hidden="true" />}
               </li>
             );
           })}
@@ -468,12 +466,10 @@ const Checkout = () => {
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Contact Info */}
         <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
-          <h2 className="font-semibold mb-3">
-            Your Details
-          </h2>
+          <h2 className="font-semibold mb-3">Your details</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs" htmlFor="checkout-name">Full Name *</Label>
+              <Label className="text-xs" htmlFor="checkout-name">Full name *</Label>
               <Input
                 id="checkout-name"
                 name="name"
@@ -481,12 +477,12 @@ const Checkout = () => {
                 autoCapitalize="words"
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
-                placeholder="Your full name"
+                placeholder="Full name"
                 required
               />
             </div>
             <div>
-              <Label className="text-xs" htmlFor="checkout-phone">Phone Number *</Label>
+              <Label className="text-xs" htmlFor="checkout-phone">Phone number *</Label>
               <Input
                 id="checkout-phone"
                 name="tel"
@@ -495,74 +491,58 @@ const Checkout = () => {
                 autoComplete="tel"
                 value={formData.phone}
                 onChange={e => setFormData({...formData, phone: e.target.value})}
-                placeholder="e.g., 0991234567"
+                placeholder="0991234567"
                 required
               />
-              <p className="mt-1 text-[11px] text-gray-500">Used for payment and delivery updates.</p>
             </div>
           </div>
         </div>
 
         {/* Delivery */}
         <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
-          <h2 className="font-semibold mb-3">
-            Delivery
-          </h2>
+          <h2 className="font-semibold mb-3">Delivery</h2>
           <div className="space-y-3">
             <div>
-              <Label className="text-xs" htmlFor="checkout-location">Location / Area *</Label>
+              <Label className="text-xs" htmlFor="checkout-location">Location / area *</Label>
               <Input
                 id="checkout-location"
                 name="address-level2"
                 autoComplete="address-level2"
                 value={formData.location}
                 onChange={e => setFormData({...formData, location: e.target.value})}
-                placeholder="e.g., Area 9, Blantyre or Lilongwe"
+                placeholder="Area 9, Blantyre"
                 required
               />
-              <p className="mt-1 text-[11px] text-gray-500">Enter your area to see delivery options and total.</p>
             </div>
-            {formData.location.trim().length >= 3 && (
+            {formData.location.trim().length >= 3 ? (
               <DeliveryOptions
                 selectedOption={selectedDelivery}
                 onSelect={setSelectedDelivery}
                 location={formData.location}
                 subtotal={subtotal}
               />
-            )}
-            {formData.location.trim().length < 3 && (
-              <p className="text-xs text-gray-600 text-center py-3">
-                Enter your location to see delivery options
-              </p>
+            ) : (
+              <p className="text-xs text-gray-500">Enter your area to see delivery options.</p>
             )}
           </div>
         </div>
 
         {/* Payment */}
         <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
-          <h2 className="font-semibold mb-3">
-            Payment
-          </h2>
-          <div className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 text-sm">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl bg-gray-100 flex items-center justify-center shadow-sm">
-                <CreditCard className="h-6 w-6 text-gray-900" />
-              </div>
-              <div>
-                <p className="font-semibold">Secure payment via PayChangu</p>
-                <p className="text-xs text-gray-600">Airtel Money, TNM Mpamba, Visa, Mastercard</p>
+          <h2 className="font-semibold mb-3">Payment</h2>
+          <div className="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3">
+            <div className="h-10 w-10 rounded-lg bg-gray-100 flex items-center justify-center shrink-0">
+              <CreditCard className="h-5 w-5 text-gray-900" />
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold text-sm text-gray-900">Pay securely with PayChangu</p>
+              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You’ll return here after payment.</p>
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                {["Airtel Money", "TNM Mpamba", "Visa", "Mastercard"].map((m) => (
+                  <span key={m} className="rounded-full bg-gray-100 px-2 py-0.5 font-medium text-gray-700">{m}</span>
+                ))}
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 text-[11px]">
-              {["Airtel Money", "TNM Mpamba", "Visa", "Mastercard"].map((m) => <span key={m} className="rounded-full bg-gray-100 px-2.5 py-1 font-medium text-gray-700">{m}</span>)}
-            </div>
-            <ul className="text-xs text-gray-600 space-y-1.5">
-              <li>You pay safely on PayChangu.</li>
-              <li>After pay, you come back to your order page.</li>
-              <li>If pay fails, your order is saved. You can try again.</li>
-              <li>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a>.</li>
-            </ul>
-            <p className="text-[11px] text-gray-500">No cash on delivery. Secure pay helps us send your order faster.</p>
           </div>
         </div>
 
@@ -598,9 +578,12 @@ const Checkout = () => {
         )}
 
         {/* Promo */}
-        <div className="bg-gray-50 rounded-xl p-4">
-          <Label className="text-xs">Promo Code</Label>
-          <div className="flex gap-2 mt-1">
+        <details className="bg-gray-50 rounded-xl p-4 group">
+          <summary className="cursor-pointer list-none text-sm font-medium text-gray-800 flex items-center justify-between">
+            <span>Promo code</span>
+            <span className="text-xs text-gray-500 group-open:hidden">Add</span>
+          </summary>
+          <div className="flex gap-2 mt-3">
             <Input
               value={promoCode}
               onChange={e => setPromoCode(e.target.value)}
@@ -609,7 +592,8 @@ const Checkout = () => {
             />
             <Button type="button" variant="outline" onClick={() => applyPromo()}>Apply</Button>
           </div>
-        </div>
+          {promoApplied && <p className="mt-2 text-xs text-green-700">Applied: {promoApplied.code}</p>}
+        </details>
 
         {/* Order Summary */}
         <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 space-y-3">
@@ -671,25 +655,30 @@ const Checkout = () => {
 
         <StorefrontTrustStrip compact />
 
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs sm:text-sm text-gray-600 space-y-2">
-          <p><span className="font-semibold text-gray-900">Before you pay:</span> check size, location, and phone number.</p>
-          <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality Cover</Link></p>
-          <p>Secure payment via PayChangu. Available methods can include Airtel Money, TNM Mpamba, card, or bank depending on PayChangu checkout.</p>
-          <p>After payment, SB may contact you on WhatsApp or phone if delivery details need confirmation.</p>
-          <p>Need help before paying? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
-        </div>
+        <details className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 group">
+          <summary className="cursor-pointer list-none font-medium text-gray-800 flex items-center justify-between">
+            <span>Before you pay</span>
+            <span className="text-xs text-gray-500 group-open:hidden">View</span>
+          </summary>
+          <div className="mt-3 space-y-1.5 text-xs text-gray-600">
+            <p>Check size, location, and phone number.</p>
+            <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> ? <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality cover</Link></p>
+            <p>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
+          </div>
+        </details>
 
-        <div className="sticky bottom-0 z-10 mt-6 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:p-4">
+        <div className="sticky bottom-0 z-10 mt-4 border-t border-gray-200 bg-white/95 p-3 backdrop-blur sm:p-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
           <Button
             type="submit"
             disabled={submitting}
             variant="hero"
-            className="w-full py-3 text-base"
+            className="w-full min-h-12 text-base"
           >
             {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : (
-              <> Pay Now <Zap className="h-5 w-5 ml-2" /></>
+              <>Pay {formatMWK(total)} <Zap className="h-5 w-5 ml-2" /></>
             )}
           </Button>
+          <p className="mt-2 text-center text-[11px] text-gray-500">Secure payment via PayChangu</p>
         </div>
       </form>
     </div>
