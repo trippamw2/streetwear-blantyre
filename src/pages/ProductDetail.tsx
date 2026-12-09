@@ -571,21 +571,27 @@ const ProductDetail = () => {
             <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-700">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gray-900">What to know</p>
               <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
-                <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide / ask on WhatsApp"}</p>
-                <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See product details"}</p>
-                <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (calculated at checkout)</p>
-                <p><span className="font-semibold text-gray-900">Exchange:</span> 14 days on eligible items</p>
-                <p><span className="font-semibold text-gray-900">Payment:</span> Secure PayChangu checkout</p>
-                <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
+                <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide"}</p>
+                <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See details"}</p>
+                <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (at checkout)</p>
+                <p><span className="font-semibold text-gray-900">Payment:</span> Secure PayChangu</p>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-gray-600">{product.model_fit_note || "Need size help? Use the size guide or message us on WhatsApp before ordering."}</p>
-              {product.care_instructions && <p className="mt-2 text-xs leading-relaxed"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-gray-200 pt-3 text-xs font-semibold">
-                <Link to="/faq#size-guide" className="text-primary hover:underline">Size guide</Link>
-                <Link to="/returns" className="text-primary hover:underline">Returns & exchange</Link>
-                <Link to="/warranty" className="text-primary hover:underline">Quality cover</Link>
-                <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp help</a>
-              </div>
+              {product.care_instructions && <p className="mt-3 text-xs text-gray-600"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
+              <details className="mt-3 group border-t border-gray-200 pt-3">
+                <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-gray-800">
+                  <span>Size, returns & help</span>
+                  <span className="text-gray-500 font-normal group-open:hidden">View</span>
+                </summary>
+                <div className="mt-2 space-y-2 text-xs text-gray-600">
+                  <p>{product.model_fit_note || "Need size help? Use the size guide or WhatsApp us before ordering."}</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 font-semibold">
+                    <Link to="/faq#size-guide" className="text-primary hover:underline">Size guide</Link>
+                    <Link to="/returns" className="text-primary hover:underline">Returns</Link>
+                    <Link to="/warranty" className="text-primary hover:underline">Quality cover</Link>
+                    <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp</a>
+                  </div>
+                </div>
+              </details>
             </div>
 
             {(product.reward_points ?? 0) > 0 && (

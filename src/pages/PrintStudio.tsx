@@ -157,10 +157,18 @@ const PrintStudio = () => {
       </section>
 
       <section className="border-y border-black/[0.06] bg-white">
-        <div className="container grid gap-4 py-6 text-sm text-gray-700 sm:grid-cols-3 sm:gap-6">
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">Support</p><p className="mt-1">Need help? WhatsApp <a href="https://wa.me/265884565963" className="font-semibold text-primary hover:underline" target="_blank" rel="noopener noreferrer">+265 884 565 963</a></p></div>
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">Before print</p><p className="mt-1">We confirm details before production. Custom/print items are made for you.</p></div>
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">After delivery</p><p className="mt-1">14-day eligible size exchange and 30-day quality cover for faults (eligible items).</p></div>
+        <div className="container py-4">
+          <details className="group">
+            <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-gray-800">
+              <span>Help & policies</span>
+              <span className="text-xs text-gray-500 group-open:hidden">View</span>
+            </summary>
+            <div className="mt-3 grid gap-3 text-xs text-gray-600 sm:grid-cols-3">
+              <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265884565963" className="font-semibold text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp +265 884 565 963</a></p>
+              <p><span className="font-semibold text-gray-900">Before print:</span> we confirm details before production.</p>
+              <p><span className="font-semibold text-gray-900">After delivery:</span> 14-day eligible exchange / 30-day quality cover for faults.</p>
+            </div>
+          </details>
         </div>
       </section>
 

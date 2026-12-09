@@ -846,13 +846,11 @@ const PrintDesignDetail = () => {
                     })}
                     {compatibleMethods.length === 0 && (
                       <div className="border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
-                        SB will confirm the best print method for this cloth on WhatsApp before production.
+                        We’ll confirm the best print method on WhatsApp before production.
                       </div>
                     )}
                   </div>
-                  <p className="mt-3 text-[11px] leading-relaxed text-gray-500">
-                    Final blank and method are confirmed by SB before printing. Prices update with your selection.
-                  </p>
+                  <p className="mt-3 text-[11px] leading-relaxed text-gray-500">Final blank/method confirmed before printing.</p>
                 </div>
 
                 <div className="border border-black/[0.08] bg-white p-4 sm:p-5">
@@ -976,7 +974,7 @@ const PrintDesignDetail = () => {
                     {artworkFee > 0
                       ? `Artwork handling adds ${formatMWK(artworkFee)} per tee. ` 
                       : ""}
-                    SB confirms the final print file on WhatsApp before production. Delivery is calculated at checkout.
+Final print file is confirmed on WhatsApp before production. Delivery is calculated at checkout.
                   </p>
                 </div>
 
@@ -1122,16 +1120,16 @@ const PrintDesignDetail = () => {
                     <span>Total</span>
                     <span>{formatMWK(lineTotal)}</span>
                   </div>
-                  <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. Production begins after payment is confirmed.</p>
+                  <p className="text-[11px] text-gray-500">Delivery at checkout. Production starts after payment.</p>
                 </div>
 
                 <Button type="button" variant="hero" size="lg" className="mt-5 w-full" onClick={() => handleAdd()}>
                   <ShoppingBag /> Add to Bag
                 </Button>
                 <Button type="button" variant="outline" size="sm" className="mt-2 w-full" onClick={() => handleAdd({ keepOpenForAnotherPlacement: true })}>
-                  Add this placement and set up another
+                  Add another placement
                 </Button>
-                <p className="mt-2 text-[11px] text-gray-500">Need front and back? Add one placement to bag, then set up the next placement as another item.</p>
+                <p className="mt-2 text-[11px] text-gray-500">Front + back? Add this placement, then add another.</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <Button type="button" variant="outline" onClick={handleSaveDesign} disabled={savingDesign}>
                     {savingDesign ? <Loader2 className="animate-spin" /> : <BookmarkPlus />} Save
@@ -1156,14 +1154,17 @@ const PrintDesignDetail = () => {
                 <div className="flex gap-2"><Clock className="h-4 w-4 shrink-0 text-primary" /> Standard production {pricing.productionDaysMin} to {pricing.productionDaysMax} working days.</div>
               </div>
 
-              <div className="border border-black/[0.06] bg-white p-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">What happens next</p>
+              <details className="border border-black/[0.06] bg-white p-4 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-gray-800">
+                  <span>What happens next</span>
+                  <span className="text-xs text-gray-500 group-open:hidden">View</span>
+                </summary>
                 <ol className="mt-3 space-y-2 text-sm text-gray-600">
-                  <li><span className="font-semibold text-[#141414]">1.</span> Personalise your tee and add it to bag.</li>
-                  <li><span className="font-semibold text-[#141414]">2.</span> Checkout securely with PayChangu (or confirm your order).</li>
-                  <li><span className="font-semibold text-[#141414]">3.</span> We review/produce your print after confirmation. You can track updates in your order.</li>
+                  <li><span className="font-semibold text-[#141414]">1.</span> Personalise and add to bag.</li>
+                  <li><span className="font-semibold text-[#141414]">2.</span> Pay securely with PayChangu.</li>
+                  <li><span className="font-semibold text-[#141414]">3.</span> We confirm, print, and update your order.</li>
                 </ol>
-              </div>
+              </details>
             </div>
           </div>
         </div>
