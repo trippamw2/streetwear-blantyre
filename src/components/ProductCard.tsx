@@ -97,7 +97,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
     >
       <Link
         to={`/product/${product.id}`}
-        className="group flex h-full flex-col overflow-hidden border border-black/[0.06] bg-white transition-all duration-500 hover:border-black/15 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.18)]"
+        className="group flex h-full flex-col bg-white transition-colors duration-200 hover:bg-[#f7f7f5]"
       >
         <div className="relative aspect-[3/4] overflow-hidden bg-[#f0f0ee]">
           {product.image ? (
@@ -157,7 +157,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               type="button"
               onClick={handleWishlist}
               aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
-              className="flex h-9 w-9 items-center justify-center bg-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white"
+              className="flex h-8 w-8 items-center justify-center bg-white/90 transition-colors hover:bg-white"
             >
               <Heart
                 className={`h-4 w-4 transition-colors ${
@@ -169,7 +169,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               type="button"
               onClick={handleCompare}
               aria-label="Add to compare"
-              className="flex h-9 w-9 items-center justify-center bg-white/90 backdrop-blur-sm transition-all duration-200 hover:bg-white"
+              className="flex h-8 w-8 items-center justify-center bg-white/90 transition-colors hover:bg-white"
             >
               <GitCompare
                 className={`h-4 w-4 transition-colors ${
@@ -200,7 +200,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 p-3.5 sm:p-4">
+        <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">
               {getBrandName(product.brand)}
@@ -215,7 +215,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             </span>
           </div>
 
-          <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug text-[#141414] sm:text-[15px]">
+          <h3 className="line-clamp-2 text-[12px] font-bold uppercase leading-tight text-[#0a0a0a]">
             {product.name}
           </h3>
 
@@ -248,9 +248,9 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           )}
 
           <div className="mt-auto flex items-end gap-2 pt-1">
-            <span className="text-[15px] font-bold tracking-tight text-[#141414] sm:text-base">{formatMWK(displayPrice)}</span>
+            <span className="text-[12px] font-bold text-[#0a0a0a]">{formatMWK(displayPrice)}</span>
             {isOnSale && discountPercent > 0 && (
-              <span className="pb-0.5 text-[11px] text-gray-400 line-through">{formatMWK(product.price)}</span>
+              <span className="pb-0.5 text-[10px] text-gray-400 line-through">{formatMWK(product.price)}</span>
             )}
           </div>
 
@@ -258,7 +258,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             onClick={handleAdd}
             variant="hero"
             size="sm"
-            className="h-10 w-full text-[10px] tracking-[0.14em]"
+            className="h-9 w-full text-[10px] font-bold uppercase tracking-[0.14em]"
             disabled={!isInStock}
           >
             {justAdded ? "Added to bag" : isInStock ? "Add to bag" : "Sold Out"}

@@ -26,18 +26,18 @@ export const PrintStudioPromo = () => (
 
       <div className="flex items-center px-5 py-14 sm:px-10 sm:py-20 lg:px-14">
         <div className="max-w-lg">
-          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/55">SB Print Studio</p>
-          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.03em] sm:text-5xl text-balance">
+          <p className="sb-ui-label text-white/55">SB Print Studio</p>
+          <h2 className="mt-3 sb-editorial-title text-white text-balance">
             Your moment.<br />Your design.<br /><span className="text-white/55">Your tee.</span>
           </h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="mt-4 max-w-md text-[12px] leading-relaxed text-white/70 sm:text-[13px]">
             Birthdays, weddings, crews, graduations, teams. Turn the moments that matter into a tee you can actually wear.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="hero" size="lg" className="bg-white text-[#141414] hover:bg-white/90">
+            <Button asChild variant="hero" size="lg" className="h-10 bg-white px-5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0a0a0a] hover:bg-white/90">
               <Link to="/print-studio">Create Your Tee <ArrowRight /></Link>
             </Button>
-            <Button asChild variant="outlineGlow" size="lg" className="border-white/20 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#141414]">
+            <Button asChild variant="outlineGlow" size="lg" className="h-10 border-white/30 bg-transparent px-5 text-[10px] font-bold uppercase tracking-[0.14em] text-white hover:border-white hover:bg-white hover:text-[#0a0a0a]">
               <Link to="/print-studio/custom">Request Custom Design</Link>
             </Button>
           </div>

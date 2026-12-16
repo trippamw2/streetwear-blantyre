@@ -672,7 +672,7 @@ const PrintDesignDetail = () => {
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
               {moment?.label || design.momentKey} · SB Print Studio
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-5xl">
+            <h1 className="mt-3 sb-editorial-title">
               {design.name}
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
@@ -693,7 +693,7 @@ const PrintDesignDetail = () => {
               {fields.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="font-display text-xl font-bold">Personalise it</h2>
+                    <h2 className="sb-section-title">Personalise it</h2>
                   </div>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {fields.map((field) => (
@@ -739,7 +739,7 @@ const PrintDesignDetail = () => {
               )}
 
               <div>
-                <h2 className="font-display text-xl font-bold">Choose your tee</h2>
+                <h2 className="sb-section-title">Choose your tee</h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div>
                     <Label className="text-xs font-semibold">Garment</Label>
@@ -792,7 +792,7 @@ const PrintDesignDetail = () => {
                 <div>
                   <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <h2 className="font-display text-xl font-bold">Cloth & printing</h2>
+                      <h2 className="sb-section-title">Cloth & printing</h2>
                       <p className="mt-1 text-xs leading-relaxed text-gray-500">
                         Choose the fabric first. We only show print methods that suit it.
                       </p>
@@ -856,7 +856,7 @@ const PrintDesignDetail = () => {
                 <div className="border border-black/[0.08] bg-white p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-display text-xl font-bold">Add your artwork</h2>
+                      <h2 className="sb-section-title">Add your artwork</h2>
                       <p className="mt-1 text-xs leading-relaxed text-gray-500">
                         Upload your own logo, photo or illustration. PNG, JPG, WEBP or GIF up to 5MB. We only print files that pass SB quality check.
                       </p>

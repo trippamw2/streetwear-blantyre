@@ -88,22 +88,23 @@ const ProductGrid = ({ section }: { section: SbStorefrontSection }) => {
   const visible = selected.slice(0, limit);
 
   return (
-    <section className="container py-16 sm:py-24">
-      <div className="mb-10 flex flex-col gap-4 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+    <section className="bg-[#efefef] py-10 sm:py-14">
+      <div className="container">
+      <div className="mb-7 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           {section.eyebrow && (
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+            <p className="sb-ui-label text-primary">
               {section.eyebrow}
             </p>
           )}
-          <h2 className="mt-3 font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#0a0a0a] sm:text-6xl">
+          <h2 className="mt-3 sb-section-title text-[#0a0a0a]">
             {section.heading}
           </h2>
         </div>
         {section.ctaLabel && section.ctaHref && (
           <SectionLink
             href={section.ctaHref}
-            className="group inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0a0a0a]"
+            className="group inline-flex items-center gap-2 sb-ui-label text-[#0a0a0a]"
           >
             {section.ctaLabel}{" "}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -112,33 +113,34 @@ const ProductGrid = ({ section }: { section: SbStorefrontSection }) => {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 lg:grid-cols-4">
           {Array.from({ length: Math.min(limit, 8) }).map((_, index) => (
             <div key={index} className="aspect-[3/4] animate-pulse bg-gray-100" />
           ))}
         </div>
       ) : visible.length > 0 ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 lg:grid-cols-4">
           {visible.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       ) : (
-        <div className="border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-          <p className="font-display text-2xl font-bold text-gray-900">
+        <div className="bg-white px-6 py-14 text-center">
+          <p className="sb-section-title text-[#0a0a0a]">
             New pieces are landing soon.
           </p>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-[12px] text-gray-600">
             Explore the full collection in the meantime.
           </p>
           <Link
             to="/shop"
-            className="mt-6 inline-flex h-12 items-center justify-center bg-primary px-8 text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#0b1f3d]"
+            className="mt-6 sb-action bg-[#0a0a0a] text-white transition-colors hover:bg-primary"
           >
             Browse shop
           </Link>
         </div>
       )}
+      </div>
     </section>
   );
 };
@@ -155,19 +157,19 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
 
   return (
     <section className="border-b border-black/[0.06] bg-[#f6f6f4]">
-      <div className="container py-16 sm:py-24">
+      <div className="container py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
           <div>
             {section.eyebrow && (
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+              <p className="sb-ui-label text-primary">
                 {section.eyebrow}
               </p>
             )}
-            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#0a0a0a] sm:text-5xl text-balance">
+            <h2 className="mt-4 sb-section-title max-w-xl text-[#0a0a0a] text-balance">
               {section.heading}
             </h2>
             {section.body && (
-              <p className="mt-5 max-w-md text-base leading-relaxed text-gray-600">
+              <p className="mt-5 max-w-md text-[12px] leading-relaxed text-gray-600">
                 {section.body}
               </p>
             )}
@@ -182,7 +184,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">
                       {itemText(row, "label")}
                     </p>
-                    <p className="text-sm font-medium text-[#0a0a0a]">
+                    <p className="text-[12px] font-medium text-[#0a0a0a]">
                       {itemText(row, "value")}
                     </p>
                   </div>
@@ -207,7 +209,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              className="mt-5 inline-flex items-center gap-2 sb-ui-label text-primary hover:underline"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp {WHATSAPP_NUMBER}
             </a>
@@ -219,12 +221,12 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                 <img
                   src={section.imageUrl}
                   alt={section.imageAlt || ""}
-                  className="h-full min-h-[260px] w-full object-cover object-top sm:min-h-[360px]"
+                  className="h-full min-h-[220px] w-full object-cover object-top sm:min-h-[300px]"
                   loading="lazy"
                   decoding="async"
                 />
               ) : (
-                <div className="min-h-[260px] w-full bg-[#e7e7e4] sm:min-h-[360px]" />
+                <div className="min-h-[220px] w-full bg-[#e7e7e4] sm:min-h-[300px]" />
               )}
             </div>
             <div className="overflow-hidden bg-[#f0f0ee]">
@@ -232,12 +234,12 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                 <img
                   src={section.secondaryImageUrl}
                   alt={section.secondaryImageAlt || ""}
-                  className="h-full min-h-[260px] w-full object-cover object-top sm:min-h-[360px]"
+                  className="h-full min-h-[220px] w-full object-cover object-top sm:min-h-[300px]"
                   loading="lazy"
                   decoding="async"
                 />
               ) : (
-                <div className="min-h-[260px] w-full bg-[#e7e7e4] sm:min-h-[360px]" />
+                <div className="min-h-[220px] w-full bg-[#e7e7e4] sm:min-h-[300px]" />
               )}
             </div>
           </div>
@@ -245,10 +247,10 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
 
         {showTestimonials && testimonials.length > 0 && (
           <div className="mt-16 border-t border-black/10 pt-14">
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+            <p className="sb-ui-label text-primary">
               {settingString(section.settings, "testimonialsEyebrow", "Real reviews")}
             </p>
-            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0a0a0a] sm:text-4xl">
+            <h3 className="mt-3 sb-section-title text-[#0a0a0a]">
               {settingString(
                 section.settings,
                 "testimonialsHeading",
@@ -265,7 +267,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                       <Star key={index} className="h-3.5 w-3.5 fill-current" />
                     ))}
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-4 text-[12px] leading-relaxed text-gray-700">
                     "{testimonial.message}"
                   </p>
                   <div className="mt-5 flex items-center gap-3 border-t border-black/[0.06] pt-4">
@@ -283,7 +285,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                       </div>
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-gray-900">{testimonial.name}</p>
+                      <p className="text-[12px] font-semibold text-gray-900">{testimonial.name}</p>
                       <p className="text-xs text-gray-500">{testimonial.role || "SB customer"}</p>
                     </div>
                   </div>
@@ -306,26 +308,26 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
 
   if (variant === "split") {
     return (
-      <section className="container py-16 sm:py-24">
+      <section className="container py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             {section.eyebrow && (
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+              <p className="sb-ui-label text-primary">
                 {section.eyebrow}
               </p>
             )}
-            <h2 className="mt-3 font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#0a0a0a] sm:text-5xl text-balance">
+            <h2 className="mt-3 sb-section-title max-w-xl text-[#0a0a0a] text-balance">
               {section.heading}
             </h2>
             {section.body && (
-              <p className="mt-5 max-w-md text-base leading-relaxed text-gray-600">
+              <p className="mt-5 max-w-md text-[12px] leading-relaxed text-gray-600">
                 {section.body}
               </p>
             )}
             {section.ctaLabel && section.ctaHref && (
               <SectionLink
                 href={section.ctaHref}
-                className="mt-8 inline-flex h-12 items-center justify-center gap-2 bg-[#141414] px-8 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-primary"
+                className="mt-8 sb-action bg-[#0a0a0a] text-white transition-colors hover:bg-primary"
               >
                 {section.ctaLabel} <ArrowRight className="h-4 w-4" />
               </SectionLink>
@@ -337,10 +339,10 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
               return (
                 <div key={`${item.title}-${index}`} className="bg-[#fbfbfc] p-6 sm:p-8">
                   <Icon className="h-5 w-5 text-primary" />
-                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[#0a0a0a]">
+                  <h3 className="mt-4 sb-section-title text-[#0a0a0a]">
                     {itemText(item, "title")}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                  <p className="mt-2 text-[12px] leading-relaxed text-gray-600">
                     {itemText(item, "copy")}
                   </p>
                 </div>
@@ -353,24 +355,24 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
   }
 
   return (
-    <section className="border-t border-gray-200 bg-gray-50 py-14 sm:py-20">
+    <section className="border-t border-gray-200 bg-gray-50 py-10 sm:py-14">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           {section.eyebrow && (
             <p className="eyebrow mb-3 text-primary">{section.eyebrow}</p>
           )}
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
+          <h2 className="sb-section-title text-[#0a0a0a]">
             {section.heading}
           </h2>
           {section.body && (
-            <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="mt-3 text-[12px] leading-relaxed text-gray-600 sm:text-[12px]">
               {section.body}
             </p>
           )}
           {section.ctaLabel && section.ctaHref && (
             <SectionLink
               href={section.ctaHref}
-              className="mt-7 inline-flex h-12 items-center justify-center gap-2 bg-primary px-8 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#0b1f3d]"
+              className="mt-7 sb-action bg-[#0a0a0a] text-white transition-colors hover:bg-primary"
             >
               {section.ctaLabel} <ArrowRight className="h-4 w-4" />
             </SectionLink>
@@ -383,15 +385,15 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
             return (
               <div
                 key={`${item.title}-${index}`}
-                className="rounded-2xl border border-gray-200 bg-white p-5"
+                className="border border-black/10 bg-white p-4"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 font-display text-base font-bold tracking-tight text-gray-950">
+                <h3 className="mt-3 sb-section-title text-[#0a0a0a]">
                   {itemText(item, "title")}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                <p className="mt-2 text-[12px] leading-relaxed text-gray-600">
                   {itemText(item, "copy")}
                 </p>
               </div>
@@ -407,7 +409,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
   switch (section.sectionType) {
     case "hero":
       return (
-        <section className="relative isolate min-h-[78svh] overflow-hidden bg-[#0a0a0a] sm:min-h-[88svh]">
+        <section className="relative isolate min-h-[64svh] overflow-hidden bg-[#0a0a0a] sm:min-h-[76svh]">
           <div className="absolute inset-0 bg-[#0a0a0a]">
             {section.imageUrl && (
               <img
@@ -415,23 +417,20 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 alt={section.imageAlt || ""}
                 className="h-full w-full object-cover object-[center_20%]"
                 loading="eager"
-                fetchPriority="high"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
                 decoding="async"
               />
             )}
           </div>
           <div className="sb-hero-overlay absolute inset-0" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(16,44,84,0.35),transparent_55%)]" />
 
-          <div className="container relative flex min-h-[78svh] flex-col justify-end pb-10 pt-28 sm:min-h-[88svh] sm:pb-16 sm:pt-32 lg:pb-20">
+          <div className="container relative flex min-h-[64svh] flex-col justify-end pb-8 pt-24 sm:min-h-[76svh] sm:pb-10 sm:pt-28">
             {section.eyebrow && (
-              <p className="sb-rise mb-5 inline-flex w-fit items-center gap-2 border border-white/25 bg-black/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-white/90 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" /> {section.eyebrow}
-              </p>
+              <p className="sb-rise sb-ui-label mb-4 text-white/80">{section.eyebrow}</p>
             )}
 
             <h1
-              className="sb-rise max-w-4xl font-display text-[clamp(3rem,11vw,8.5rem)] font-extrabold leading-[0.86] tracking-[-0.04em] text-white"
+              className="sb-rise sb-section-title max-w-3xl text-white"
               style={{ animationDelay: "80ms" }}
             >
               {section.heading}
@@ -442,7 +441,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
             {section.subheading && (
               <p
-                className="sb-rise mt-5 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-lg"
+                className="sb-rise mt-4 max-w-md text-[12px] leading-relaxed text-white/80"
                 style={{ animationDelay: "160ms" }}
               >
                 {section.subheading}
@@ -451,21 +450,21 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
             {(section.ctaLabel || section.secondaryCtaLabel) && (
               <div
-                className="sb-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+                className="sb-rise mt-6 flex flex-col gap-2 sm:flex-row sm:items-center"
                 style={{ animationDelay: "240ms" }}
               >
                 {section.ctaLabel && section.ctaHref && (
                   <SectionLink
                     href={section.ctaHref}
-                    className="inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white"
+                    className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
                   >
-                    {section.ctaLabel} <ArrowRight className="h-4 w-4" />
+                    {section.ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
                   </SectionLink>
                 )}
                 {section.secondaryCtaLabel && section.secondaryCtaHref && (
                   <SectionLink
                     href={section.secondaryCtaHref}
-                    className="inline-flex h-13 items-center justify-center gap-2 border border-white/35 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/10"
+                    className="sb-action border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10"
                   >
                     {section.secondaryCtaLabel}
                   </SectionLink>
@@ -475,12 +474,12 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
             {section.items.length > 0 && (
               <div
-                className="sb-rise mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65"
+                className="sb-rise mt-8 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-white/15 pt-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65"
                 style={{ animationDelay: "320ms" }}
               >
                 {section.items.map((item, index) => (
-                  <span key={`${item.label}-${index}`} className="inline-flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-white/80" /> {itemText(item, "label")}
+                  <span key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
+                    <Check className="h-3 w-3 text-white/80" /> {itemText(item, "label")}
                   </span>
                 ))}
               </div>
@@ -504,26 +503,26 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 className="h-full w-full object-cover object-top"
                 style={{ opacity: opacity / 100 }}
                 loading="eager"
-                fetchPriority="high"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
                 decoding="async"
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/35" />
           </div>
-          <div className="container relative py-20 sm:py-28 lg:py-32">
+          <div className="container relative py-14 sm:py-20">
             {section.eyebrow && (
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">
+              <p className="sb-ui-label text-white/60">
                 {section.eyebrow}
               </p>
             )}
-            <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 max-w-3xl sb-section-title text-balance">
               {section.heading}
               {section.headingAccent && (
                 <span className="text-white/45"> {section.headingAccent}</span>
               )}
             </h1>
             {section.subheading && (
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="mt-6 max-w-xl text-[12px] leading-relaxed text-white/75 sm:text-[13px]">
                 {section.subheading}
               </p>
             )}
@@ -532,7 +531,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 {section.ctaLabel && section.ctaHref && (
                   <SectionLink
                     href={section.ctaHref}
-                    className="inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white"
+                    className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
                   >
                     {section.ctaLabel}
                   </SectionLink>
@@ -540,7 +539,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 {section.secondaryCtaLabel && section.secondaryCtaHref && (
                   <SectionLink
                     href={section.secondaryCtaHref}
-                    className="inline-flex h-13 items-center justify-center gap-2 border border-white/25 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                    className="sb-action border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
                   >
                     {section.secondaryCtaLabel} <ArrowRight className="h-4 w-4" />
                   </SectionLink>
@@ -558,18 +557,18 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
           <div className="container py-16 text-center sm:py-24">
             <div className="mx-auto max-w-2xl space-y-5">
               {section.eyebrow && (
-                <span className="eyebrow inline-block rounded-full border border-gray-300 bg-white px-4 py-1.5 text-primary">
+                <span className="sb-ui-label inline-block text-primary">
                   {section.eyebrow}
                 </span>
               )}
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
+              <h1 className="sb-section-title text-[#0a0a0a]">
                 {section.heading}
                 {section.headingAccent && (
                   <span className="text-gray-400"> {section.headingAccent}</span>
                 )}
               </h1>
               {section.subheading && (
-                <p className="mx-auto max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base">
+                <p className="mx-auto max-w-lg text-[12px] leading-relaxed text-gray-600 sm:text-[12px]">
                   {section.subheading}
                 </p>
               )}
@@ -578,7 +577,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                   {section.ctaLabel && section.ctaHref && (
                     <SectionLink
                       href={section.ctaHref}
-                      className="inline-flex h-12 items-center justify-center gap-2 bg-primary px-7 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#0b1f3d]"
+                      className="sb-action bg-[#0a0a0a] text-white transition-colors hover:bg-primary"
                     >
                       {section.ctaLabel}
                     </SectionLink>
@@ -586,7 +585,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                   {section.secondaryCtaLabel && section.secondaryCtaHref && (
                     <SectionLink
                       href={section.secondaryCtaHref}
-                      className="inline-flex h-12 items-center justify-center gap-2 border border-gray-300 bg-white px-7 text-[12px] font-bold uppercase tracking-[0.14em] text-gray-900 transition-colors hover:border-primary hover:text-primary"
+                      className="sb-action border border-black/20 bg-white text-[#0a0a0a] transition-colors hover:border-[#0a0a0a]"
                     >
                       {section.secondaryCtaLabel}
                     </SectionLink>
@@ -622,22 +621,22 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
     case "category_grid":
       return (
-        <section className="container py-16 sm:py-24">
+        <section className="container py-10 sm:py-14">
           <div className="mb-10 flex flex-col gap-4 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
             <div>
               {section.eyebrow && (
-                <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+                <p className="sb-ui-label text-primary">
                   {section.eyebrow}
                 </p>
               )}
-              <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#0a0a0a] text-balance sm:text-6xl">
+              <h2 className="mt-3 max-w-2xl sb-section-title text-[#0a0a0a] text-balance">
                 {section.heading}
               </h2>
             </div>
             {section.ctaLabel && section.ctaHref && (
               <SectionLink
                 href={section.ctaHref}
-                className="group inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0a0a0a]"
+                className="group inline-flex items-center gap-2 sb-ui-label text-[#0a0a0a]"
               >
                 {section.ctaLabel}{" "}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -674,7 +673,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                     <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/60">
                       {item.caption || "SB Clothing"}
                     </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
+                    <h3 className="mt-2 text-[14px] font-bold uppercase tracking-[0.04em] text-white sm:text-[16px]">
                       {item.label}
                     </h3>
                     <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/85 transition-all group-hover:gap-3 group-hover:text-white">
@@ -692,7 +691,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
       return (
         <section className="border-y border-black/[0.06] bg-white">
           <div className="grid lg:grid-cols-2">
-            <div className="relative min-h-[340px] overflow-hidden bg-[#111] sm:min-h-[480px] lg:min-h-[720px]">
+            <div className="relative min-h-[320px] overflow-hidden bg-[#111] sm:min-h-[420px] lg:min-h-[520px]">
               {section.imageUrl ? (
                 <img
                   src={section.imageUrl}
@@ -706,21 +705,21 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-transparent" />
             </div>
-            <div className="flex items-center px-6 py-14 sm:px-10 sm:py-20 lg:px-16 xl:px-24">
+            <div className="flex items-center px-5 py-10 sm:px-8 lg:px-12">
               <div className="max-w-xl">
                 {section.eyebrow && (
-                  <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+                  <p className="sb-ui-label text-primary">
                     {section.eyebrow}
                   </p>
                 )}
-                <h2 className="mt-4 font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] text-[#0a0a0a] text-balance sm:text-5xl lg:text-6xl">
+                <h2 className="mt-4 max-w-xl sb-section-title text-[#0a0a0a] text-balance">
                   {section.heading}
                   {section.headingAccent && (
                     <span className="text-gray-400"> {section.headingAccent}</span>
                   )}
                 </h2>
                 {section.body && (
-                  <p className="mt-6 max-w-md text-base leading-relaxed text-gray-600 sm:text-lg">
+                  <p className="mt-6 max-w-md text-[12px] leading-relaxed text-gray-600 sm:text-[13px]">
                     {section.body}
                   </p>
                 )}
@@ -730,10 +729,10 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                       <div key={`${item.title}-${index}`} className="flex gap-4">
                         <span className="mt-1.5 h-px w-6 shrink-0 bg-primary" />
                         <div>
-                          <p className="text-sm font-bold text-[#0a0a0a]">
+                          <p className="text-[12px] font-bold text-[#0a0a0a]">
                             {itemText(item, "title")}
                           </p>
-                          <p className="mt-0.5 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-0.5 text-[12px] leading-relaxed text-gray-600">
                             {itemText(item, "copy")}
                           </p>
                         </div>
@@ -744,7 +743,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 {section.ctaLabel && section.ctaHref && (
                   <SectionLink
                     href={section.ctaHref}
-                    className="mt-10 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0a0a0a] underline decoration-black/20 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary/40"
+                    className="mt-10 inline-flex items-center gap-2 sb-ui-label text-[#0a0a0a] underline decoration-black/20 underline-offset-8 transition-colors hover:text-primary hover:decoration-primary/40"
                   >
                     {section.ctaLabel} <ArrowRight className="h-4 w-4" />
                   </SectionLink>
@@ -773,27 +772,27 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30 sm:from-black/80 sm:via-black/45 sm:to-black/20" />
           </div>
-          <div className="container relative py-20 sm:py-28 lg:py-32">
+          <div className="container relative py-14 sm:py-20">
             {section.eyebrow && (
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">
+              <p className="sb-ui-label text-white/60">
                 {section.eyebrow}
               </p>
             )}
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] text-white text-balance sm:text-6xl lg:text-7xl">
+            <h2 className="mt-4 max-w-3xl sb-editorial-title text-white text-balance">
               {section.heading}
               {section.headingAccent && (
                 <span className="text-white/45"> {section.headingAccent}</span>
               )}
             </h2>
             {section.body && (
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="mt-5 max-w-lg text-[12px] leading-relaxed text-white/75 sm:text-[13px]">
                 {section.body}
               </p>
             )}
             {section.ctaLabel && section.ctaHref && (
               <SectionLink
                 href={section.ctaHref}
-                className="mt-8 inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white"
+                className="mt-8 sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
               >
                 {section.ctaLabel} <ArrowRight className="h-4 w-4" />
               </SectionLink>
@@ -811,21 +810,21 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
     case "final_cta":
       return (
         <section className="bg-[#0a0a0a] text-white">
-          <div className="container grid gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:py-24">
+          <div className="container grid gap-8 py-12 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               {section.eyebrow && (
-                <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">
+                <p className="sb-ui-label text-white/50">
                   {section.eyebrow}
                 </p>
               )}
-              <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              <h2 className="mt-4 max-w-3xl sb-editorial-title">
                 {section.heading}
                 {section.headingAccent && (
                   <span className="text-white/45"> {section.headingAccent}</span>
                 )}
               </h2>
               {section.subheading && (
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+                <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-white/70 sm:text-[12px]">
                   {section.subheading}
                 </p>
               )}
@@ -834,7 +833,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
               {section.ctaLabel && section.ctaHref && (
                 <SectionLink
                   href={section.ctaHref}
-                  className="inline-flex h-13 items-center justify-center gap-2 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0a0a0a] transition-all duration-300 hover:bg-primary hover:text-white"
+                  className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
                 >
                   {section.ctaLabel} <ArrowRight className="h-4 w-4" />
                 </SectionLink>
@@ -842,7 +841,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
               {section.secondaryCtaLabel && section.secondaryCtaHref && (
                 <SectionLink
                   href={section.secondaryCtaHref}
-                  className="inline-flex h-13 items-center justify-center gap-2 border border-white/25 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                  className="sb-action border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
                 >
                   {section.secondaryCtaLabel}
                 </SectionLink>

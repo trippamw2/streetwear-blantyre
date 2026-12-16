@@ -379,7 +379,7 @@ const ProductDetail = () => {
                   alt={product.name}
                   className="h-full w-full object-cover object-top bg-gray-100"
                   loading="eager"
-                  fetchPriority="high"
+                  {...({ fetchpriority: "high" } as Record<string, string>)}
                   decoding="async"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
@@ -521,7 +521,7 @@ const ProductDetail = () => {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
                 {getProductTypeLabel(product)}
               </p>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
+              <h1 className="sb-section-title text-[#0a0a0a]">
                 {product.name}
               </h1>
               <p className="text-base leading-relaxed text-gray-600">{product.benefit}</p>
@@ -558,7 +558,7 @@ const ProductDetail = () => {
             </div>
 
             <div className="flex items-end gap-3">
-              <p className="font-display text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              <p className="sb-editorial-title text-[#0a0a0a]">
                 {formatMWK(displayPrice)}
               </p>
               {isOnSale && (
@@ -841,7 +841,7 @@ const ProductDetail = () => {
                 Style context
               </span>
             </div>
-            <h2 className="mb-3 font-display text-xl font-bold text-gray-900 sm:text-2xl">
+            <h2 className="mb-3 sb-section-title text-[#0a0a0a]">
               Made for everyday expression
             </h2>
             <p className="max-w-3xl leading-relaxed text-gray-600">{pillarCopy}</p>
@@ -853,7 +853,7 @@ const ProductDetail = () => {
             <span className="text-xs font-semibold uppercase tracking-widest text-gray-600">
               The story
             </span>
-            <h2 className="mb-3 mt-2 font-display text-xl font-bold text-gray-900 sm:text-2xl">
+            <h2 className="mb-3 mt-2 sb-section-title text-[#0a0a0a]">
               Behind this piece
             </h2>
             <p className="whitespace-pre-line leading-relaxed text-gray-600">
@@ -869,7 +869,7 @@ const ProductDetail = () => {
 
         {/* Specifications */}
         <div className="mt-16">
-          <h2 className="mb-6 font-display text-2xl font-bold text-gray-900">Specifications</h2>
+          <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Specifications</h2>
           <div className="overflow-hidden rounded-2xl border border-gray-200">
             <div className="divide-y divide-gray-200 md:hidden">
               {specs.map((spec) => (
@@ -894,7 +894,7 @@ const ProductDetail = () => {
 
         {/* FAQ */}
         <div className="mt-16">
-          <h2 className="mb-6 font-display text-2xl font-bold text-gray-900">
+          <h2 className="mb-6 sb-section-title text-[#0a0a0a]">
             Frequently Asked Questions
           </h2>
           <div className="space-y-3">
@@ -906,7 +906,7 @@ const ProductDetail = () => {
 
         {/* Reviews */}
         <div className="mt-16">
-          <h2 className="mb-6 font-display text-2xl font-bold text-gray-900">Customer Reviews</h2>
+          <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Customer Reviews</h2>
 
           {reviewsLoading ? (
             <div className="py-8 text-center">
@@ -1005,7 +1005,7 @@ const ProductDetail = () => {
 
         {/* Write a Review */}
         <div className="mt-16">
-          <h2 className="mb-6 font-display text-2xl font-bold text-gray-900">Write a Review</h2>
+          <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Write a Review</h2>
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
             <div className="space-y-4">
               <div>
@@ -1077,7 +1077,7 @@ const ProductDetail = () => {
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
                 <p className="eyebrow mb-2 text-primary">Style it with</p>
-                <h2 className="font-display text-2xl font-bold text-gray-900">
+                <h2 className="sb-section-title text-[#0a0a0a]">
                   Complete the Look
                 </h2>
               </div>
@@ -1098,7 +1098,7 @@ const ProductDetail = () => {
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
                 <p className="eyebrow mb-2 text-primary">More to wear</p>
-                <h2 className="font-display text-2xl font-bold text-gray-900">You may also like</h2>
+                <h2 className="sb-section-title text-[#0a0a0a]">You may also like</h2>
               </div>
               <Link to={`/shop?category=${encodeURIComponent(product.category || "all")}`} className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-gray-600 hover:text-primary">
                 More {getCategoryLabel(product.category)} <ArrowRight className="h-3.5 w-3.5" />

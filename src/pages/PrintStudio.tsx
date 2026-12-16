@@ -40,37 +40,37 @@ const PrintStudio = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
         </div>
-        <div className="container relative py-20 sm:py-28 lg:py-36">
-          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">SB Print Studio</p>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-6xl lg:text-7xl text-balance">
+        <div className="container relative py-14 sm:py-20">
+          <p className="sb-ui-label text-white/60">SB Print Studio</p>
+          <h1 className="mt-3 max-w-3xl sb-editorial-title text-balance">
             Make the moment <span className="text-white/55">wearable.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-white/75 sm:text-[13px]">
             Your story deserves more than a plain tee. Personalise an SB design for the moments people remember.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild variant="hero" size="lg">
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Button asChild variant="hero" size="lg" className="h-10 px-5 text-[10px] font-bold uppercase tracking-[0.14em]">
               <a href="#moments">Create Your Tee <ArrowRight /></a>
             </Button>
-            <Button asChild variant="outlineGlow" size="lg">
+            <Button asChild variant="outlineGlow" size="lg" className="h-10 px-5 text-[10px] font-bold uppercase tracking-[0.14em]">
               <Link to="/print-studio/designs">Explore Designs</Link>
             </Button>
-            <Button asChild variant="outlineGlow" size="lg">
+            <Button asChild variant="outlineGlow" size="lg" className="h-10 px-5 text-[10px] font-bold uppercase tracking-[0.14em]">
               <Link to="/print-studio/my-designs">My Designs</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      <section id="moments" className="container scroll-mt-24 py-16 sm:py-24">
+      <section id="moments" className="container scroll-mt-20 py-10 sm:py-14">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">Choose the moment</p>
-            <h2 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl text-balance">
+            <p className="sb-ui-label text-primary">Choose the moment</p>
+            <h2 className="mt-2 sb-section-title text-balance">
               Every occasion has its own energy.
             </h2>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-gray-600 sm:text-base lg:justify-self-end">
+          <p className="max-w-xl text-[12px] leading-relaxed text-gray-600 sm:text-[13px] lg:justify-self-end">
             Start with the moment you are celebrating. Pick a design, make it personal, and we will handle the craft.
           </p>
         </div>
@@ -83,7 +83,7 @@ const PrintStudio = () => {
               <Link
                 key={moment.key}
                 to={isCustom ? "/print-studio/custom" : `/print-studio/${moment.key}`}
-                className={`group relative flex min-h-[280px] flex-col justify-end overflow-hidden border border-black/[0.06] p-6 transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.28)] sm:min-h-[320px] ${
+                className={`group relative flex min-h-[240px] flex-col justify-end overflow-hidden p-5 transition-opacity duration-200 hover:opacity-95 sm:min-h-[300px] ${
                   isCustom ? "bg-[#141414] text-white" : "bg-[#0f0f10] text-white"
                 }`}
               >
@@ -111,9 +111,9 @@ const PrintStudio = () => {
 
                 <div className="relative">
                   <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">SB Print Studio</p>
-                  <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{moment.label}</h3>
-                  <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-white/75">{moment.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors group-hover:text-white/80">
+                  <h3 className="mt-2 text-[18px] font-bold uppercase leading-tight">{moment.label}</h3>
+                  <p className="mt-2 max-w-[28ch] text-[12px] leading-relaxed text-white/75">{moment.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 sb-ui-label text-white transition-colors group-hover:text-white/80">
                     {isCustom ? "Start a custom request" : "Explore designs"} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -123,13 +123,13 @@ const PrintStudio = () => {
         </div>
       </section>
 
-      <section className="border-y border-black/[0.06] bg-[#f6f6f4] py-16 sm:py-24">
+      <section className="border-y border-black/10 bg-[#f6f6f4] py-10 sm:py-14">
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">How it works</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl text-balance">A simple plan for a meaningful tee.</h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base">
+              <p className="sb-ui-label text-primary">How it works</p>
+              <h2 className="mt-2 sb-section-title text-balance">A simple plan for a meaningful tee.</h2>
+              <p className="mt-3 max-w-lg text-[12px] leading-relaxed text-gray-600 sm:text-[13px]">
                 You bring the moment. We give you a clear path from idea to finished piece.
               </p>
               <div className="mt-8 space-y-5">
@@ -140,10 +140,10 @@ const PrintStudio = () => {
                   ["04", "We print it right", "SB confirms the details, produces your tee, and gets it ready for collection or delivery."],
                 ].map(([n, t, d]) => (
                   <div key={n} className="flex gap-4 border-b border-black/[0.06] pb-5 last:border-b-0 last:pb-0">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#141414] text-[11px] font-bold text-white">{n}</span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#0a0a0a] text-[11px] font-bold text-white">{n}</span>
                     <div>
-                      <p className="font-display text-lg font-bold">{t}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-gray-600">{d}</p>
+                      <p className="text-[13px] font-bold uppercase tracking-[0.04em] text-[#0a0a0a]">{t}</p>
+                      <p className="mt-1 text-[12px] leading-relaxed text-gray-600">{d}</p>
                     </div>
                   </div>
                 ))}
@@ -173,17 +173,17 @@ const PrintStudio = () => {
       </section>
 
       {featured.length > 0 && (
-        <section className="container py-16 sm:py-24">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <section className="container py-10 sm:py-14">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">Featured designs</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Start with something worth wearing.</h2>
+              <p className="sb-ui-label text-primary">Featured designs</p>
+              <h2 className="mt-2 sb-section-title">Start with something worth wearing.</h2>
             </div>
-            <Link to="/print-studio/designs" className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#141414] transition-colors hover:text-primary">
+            <Link to="/print-studio/designs" className="sb-ui-label text-[#0a0a0a] transition-colors hover:text-primary">
               Browse all designs
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 lg:grid-cols-4">
             {featured.map((d) => (
               <PrintDesignCard key={d.id} design={d} basePrice={pricing.singleBasePriceMwk} />
             ))}
@@ -191,16 +191,16 @@ const PrintStudio = () => {
         </section>
       )}
 
-      <section className="bg-[#141414] py-16 text-white sm:py-24">
-        <div className="container grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <section className="bg-[#0a0a0a] py-10 text-white sm:py-14">
+        <div className="container grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/55">Custom request</p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-5xl text-balance">Have a different idea in mind?</h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70 sm:text-base">
+            <p className="sb-ui-label text-white/55">Custom request</p>
+            <h2 className="mt-2 sb-editorial-title text-balance">Have a different idea in mind?</h2>
+            <p className="mt-3 max-w-lg text-[12px] leading-relaxed text-white/70 sm:text-[13px]">
               Tell us the occasion, the wording, and the feeling you want the tee to carry. SB will review your request before production.
             </p>
           </div>
-          <Button asChild variant="hero" size="lg" className="w-full sm:w-auto">
+          <Button asChild variant="hero" size="lg" className="h-10 w-full px-5 text-[10px] font-bold uppercase tracking-[0.14em] sm:w-auto">
             <Link to="/print-studio/custom">Request Custom Design <ArrowRight /></Link>
           </Button>
         </div>

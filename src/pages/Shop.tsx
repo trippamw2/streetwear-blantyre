@@ -255,27 +255,26 @@ const Shop = () => {
       <SEO {...defaultSEO.shop} />
 
       {/* PAGE HEADER */}
-      <section className="relative overflow-hidden border-b border-black/[0.06] bg-[#f6f6f4]">
-        <div className="sb-grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="container relative py-12 sm:py-16 lg:py-20">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <section className="border-b border-black/10 bg-white">
+        <div className="container py-8 sm:py-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">{categoryName || "The collection"}</p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0a0a0a] sm:text-6xl lg:text-7xl">
+              <p className="sb-ui-label text-primary">{categoryName || "The collection"}</p>
+              <h1 className="mt-2 sb-section-title text-[#0a0a0a]">
                 {categoryName || "Shop all"}
               </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-600 sm:text-base">
+              <p className="mt-2 max-w-xl text-[12px] leading-relaxed text-gray-600">
                 {selectedCategory === "all"
                   ? "Tees, vests, shirts, and shorts. Simple pieces for every day."
                   : selectedType?.description || "Find your next favorite piece."}
               </p>
             </div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-500">
+            <p className="sb-ui-label text-gray-500">
               {sorted.length} {sorted.length === 1 ? "piece" : "pieces"}
             </p>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-6">
             <PromotionSlider page="shop" />
           </div>
         </div>
@@ -293,7 +292,7 @@ const Shop = () => {
                 setSearchQuery(e.target.value);
                 updateParam("q", e.target.value);
               }}
-              className="h-11 rounded-none border-black/10 bg-white pl-11 pr-10 text-sm text-gray-900 placeholder:text-gray-500 focus-visible:ring-primary"
+              className="h-10 rounded-none border-black/10 bg-white pl-10 pr-9 text-[12px] text-gray-900 placeholder:text-gray-500 focus-visible:ring-primary"
             />
             {searchQuery && (
               <button
@@ -314,7 +313,7 @@ const Shop = () => {
             <Button
               variant={showFilters ? "default" : "outline"}
               onClick={() => setShowFilters((v) => !v)}
-              className="h-11 gap-2 px-5"
+              className="h-10 gap-2 px-4 text-[12px]"
               aria-expanded={showFilters}
               aria-controls="shop-filters"
             >
@@ -337,7 +336,7 @@ const Shop = () => {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                 aria-label="Sort products"
-                className="h-11 w-full appearance-none rounded-full border border-gray-200 bg-gray-50 pl-10 pr-9 text-sm font-medium text-gray-900 focus:border-primary focus:outline-none sm:w-auto"
+                className="h-10 w-full appearance-none rounded-none border border-black/15 bg-white pl-10 pr-9 text-[12px] font-medium text-gray-900 focus:border-primary focus:outline-none sm:w-auto"
               >
                 <option value="newest">Newest</option>
                 <option value="price-low">Price: low to high</option>
@@ -418,8 +417,8 @@ const Shop = () => {
                       onClick={() => toggleBrand(brand)}
                       className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         selectedBrands.includes(brand)
-                          ? "border-primary bg-primary text-white"
-                          : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                          ? "border-[#0a0a0a] text-[#0a0a0a]"
+                          : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
                       }`}
                     >
                       {brand}
@@ -439,8 +438,8 @@ const Shop = () => {
                   onClick={() => setSelectedSize("all")}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     selectedSize === "all"
-                      ? "border-primary bg-primary text-white"
-                      : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                      ? "border-[#0a0a0a] text-[#0a0a0a]"
+                      : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
                   }`}
                 >
                   All sizes
@@ -452,8 +451,8 @@ const Shop = () => {
                     onClick={() => setSelectedSize(size)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       selectedSize === size
-                        ? "border-primary bg-primary text-white"
-                        : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                        ? "border-[#0a0a0a] text-[#0a0a0a]"
+                        : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
                     }`}
                   >
                     {size}
@@ -499,10 +498,10 @@ const Shop = () => {
                       setPriceMin(range.min);
                       setPriceMax(range.max);
                     }}
-                    className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                    className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
                       priceMin === range.min && priceMax === range.max
-                        ? "border-primary bg-primary text-white"
-                        : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                        ? "border-[#0a0a0a] text-[#0a0a0a]"
+                        : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
                     }`}
                   >
                     {range.label}
@@ -537,10 +536,10 @@ const Shop = () => {
               setSelectedCategory("all");
               updateParam("category", "all");
             }}
-            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`border-b-2 border-transparent px-1 py-2 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
               selectedCategory === "all"
-                ? "border-primary bg-primary text-white"
-                : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                ? "border-[#0a0a0a] text-[#0a0a0a]"
+                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
             }`}
           >
             All
@@ -553,10 +552,10 @@ const Shop = () => {
                 setSelectedCategory(c.slug);
                 updateParam("category", c.slug);
               }}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`border-b-2 border-transparent px-1 py-2 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 selectedCategory === c.slug
-                  ? "border-primary bg-primary text-white"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                  ? "border-[#0a0a0a] text-[#0a0a0a]"
+                  : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
               }`}
             >
               {c.name}
@@ -573,10 +572,10 @@ const Shop = () => {
               setSelectedStyle("");
               updateParam("style", "");
             }}
-            className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+            className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
               selectedStyle === ""
-                ? "border-primary bg-primary text-white"
-                : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                ? "border-[#0a0a0a] text-[#0a0a0a]"
+                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
             }`}
           >
             All styles
@@ -589,10 +588,10 @@ const Shop = () => {
                 setSelectedStyle(sub.slug);
                 updateParam("style", sub.slug);
               }}
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+              className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 selectedStyle === sub.slug
-                  ? "border-primary bg-primary text-white"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                  ? "border-[#0a0a0a] text-[#0a0a0a]"
+                  : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
               }`}
             >
               {sub.name}
@@ -609,10 +608,10 @@ const Shop = () => {
               setSelectedCulture("");
               updateParam("culture", "");
             }}
-            className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+            className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
               selectedCulture === ""
-                ? "border-primary bg-primary text-white"
-                : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                ? "border-[#0a0a0a] text-[#0a0a0a]"
+                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
             }`}
           >
             All vibes
@@ -626,10 +625,10 @@ const Shop = () => {
                 setSelectedCulture(next);
                 updateParam("culture", next);
               }}
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+              className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 selectedCulture === cp.id
-                  ? "border-primary bg-primary text-white"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+                  ? "border-[#0a0a0a] text-[#0a0a0a]"
+                  : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
               }`}
             >
               {cp.label}
@@ -638,35 +637,37 @@ const Shop = () => {
         </div>
 
         {/* PRODUCT GRID */}
-        {sorted.length > 0 ? (
-          <>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-              {visibleProducts.map((p, i) => (
-                <ProductCard key={p.id} product={p} index={i} />
-              ))}
-            </div>
-
-            {hasMore && (
-              <div className="mt-8 flex justify-center sm:mt-12">
-                <Button onClick={() => setVisibleCount((v) => v + PRODUCTS_PER_PAGE)} variant="outline" size="lg">
-                  Load more ({sorted.length - visibleCount} left)
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
+        <section className="-mx-4 mt-6 bg-[#efefef] px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 lg:-mx-8 lg:px-8">
+          {sorted.length > 0 ? (
+            <>
+              <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 lg:grid-cols-4">
+                {visibleProducts.map((p, i) => (
+                  <ProductCard key={p.id} product={p} index={i} />
+                ))}
               </div>
-            )}
-          </>
-        ) : (
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 px-6 py-16 text-center">
-            <Search className="mx-auto mb-4 h-9 w-9 text-primary" />
-            <h2 className="font-display text-xl font-bold text-gray-900">No pieces match those filters</h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
-              Try a different size, brand or price range. Your next favourite piece is close.
-            </p>
-            <Button onClick={clearFilters} className="mt-6" variant="hero">
-              Clear filters
-            </Button>
-          </div>
-        )}
+
+              {hasMore && (
+                <div className="mt-8 flex justify-center">
+                  <Button onClick={() => setVisibleCount((v) => v + PRODUCTS_PER_PAGE)} variant="outline" className="h-10 rounded-none px-5 text-[11px] font-bold uppercase tracking-[0.14em]">
+                    Load more ({sorted.length - visibleCount} left)
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="bg-white px-6 py-14 text-center">
+              <Search className="mx-auto mb-3 h-7 w-7 text-primary" />
+              <h2 className="sb-section-title text-[#0a0a0a]">No pieces match those filters</h2>
+              <p className="mx-auto mt-2 max-w-sm text-[12px] text-gray-600">
+                Try a different size, brand or price range. Your next favourite piece is close.
+              </p>
+              <Button onClick={clearFilters} className="mt-5 h-10 px-5 text-[11px] font-bold uppercase tracking-[0.14em]" variant="hero">
+                Clear filters
+              </Button>
+            </div>
+          )}
+        </section>
       </div>
       <StorefrontExtras sections={sections} />
     </div>

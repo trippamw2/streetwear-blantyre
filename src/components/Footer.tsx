@@ -75,7 +75,7 @@ export const Footer = () => {
             <ul className="mt-5 space-y-3">
               {SHOP_LINKS.map((link) => (
                 <li key={link.to + link.label}>
-                  <Link to={link.to} className="text-sm text-gray-400 transition-colors hover:text-white">{link.label}</Link>
+                  <Link to={link.to} className="text-[11px] uppercase tracking-[0.06em] text-gray-400 transition-colors hover:text-white">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -86,7 +86,7 @@ export const Footer = () => {
             <ul className="mt-5 space-y-3">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-gray-400 transition-colors hover:text-white">{link.label}</Link>
+                  <Link to={link.to} className="text-[11px] uppercase tracking-[0.06em] text-gray-400 transition-colors hover:text-white">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -97,7 +97,7 @@ export const Footer = () => {
             <ul className="mt-5 space-y-3">
               {SUPPORT_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-gray-400 transition-colors hover:text-white">{link.label}</Link>
+                  <Link to={link.to} className="text-[11px] uppercase tracking-[0.06em] text-gray-400 transition-colors hover:text-white">{link.label}</Link>
                 </li>
               ))}
             </ul>

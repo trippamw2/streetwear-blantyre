@@ -1,5 +1,5 @@
 ﻿/* SB | Urban Streetwear & Lifestyle */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -27,9 +27,11 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  background-color: #fbfbfc;
-  color: #141414;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -49,8 +51,8 @@ img, video, canvas, svg {
 
 h1, h2, h3, h4, h5, h6,
 .font-display {
-  font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'Archivo', 'Archivo Black', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0;
 }
 
 button, input, select, textarea {
@@ -97,10 +99,50 @@ button, input, select, textarea {
   }
 
   .eyebrow {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .sb-ui-label {
+    font-family: 'Archivo', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .sb-section-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .sb-editorial-title {
+    font-family: 'Archivo Black', 'Archivo', sans-serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+
+  .sb-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 20px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
@@ -190,18 +232,20 @@ html {
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Archivo', sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
   }
 
   .font-display {
-    font-family: 'Montserrat', 'Inter', sans-serif;
+    font-family: 'Archivo', 'Archivo Black', sans-serif;
   }
 
   ::selection {
