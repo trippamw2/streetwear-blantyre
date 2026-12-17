@@ -149,12 +149,12 @@ const GiftPacks = () => {
 
       {/* ─── HERO ─── */}
       <section className="bg-white text-gray-900 overflow-hidden">
-        <div className="container relative py-20 sm:py-28 lg:py-36">
+        <div className="container relative py-12 sm:py-28 lg:py-36">
           <div className="relative max-w-2xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 border border-white/20 text-gray-900/70 text-xs font-semibold tracking-[0.15em] uppercase mb-6">
               <Gift className="h-3.5 w-3.5" /> Gift a Kit
             </span>
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight">
+            <h1 className=" font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight">
               SEND SOMEONE
               <br />
               <span className="text-primary">A FRESH FIT.</span>
@@ -196,10 +196,10 @@ const GiftPacks = () => {
       </section>
 
       {/* ─── GIFT PACKS GRID ─── */}
-      <section className="bg-white container py-16 sm:py-20 lg:py-24">
+      <section className="bg-white container py-10 sm:py-12 lg:py-14">
         <div className="text-center mb-10 sm:mb-12">
           <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-3">Curated for Them</p>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-gray-900">Kits</h2>
+          <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Kits</h2>
           <p className="text-gray-600 text-sm mt-2 max-w-md mx-auto">
             Each pack is a complete look, styled, coordinated, and ready to gift.
           </p>
@@ -223,7 +223,7 @@ const GiftPacks = () => {
                 transition={{ delay: i * 0.08 }}
               >
                 <div
-                  className={`relative block rounded-xl sm:rounded-2xl bg-gray-100 border overflow-hidden transition-all duration-200 h-full ${
+                  className={`relative block  sm:rounded-none bg-gray-100 border overflow-hidden transition-all duration-200 h-full ${
                     isSelected ? "border-white ring-2 ring-white/20" : "border-gray-200 hover:border-white/20 hover:shadow-lg"
                   }`}
                 >
@@ -240,7 +240,7 @@ const GiftPacks = () => {
                   </div>
 
                   <div className="p-4 sm:p-5">
-                    <h3 className="font-display font-bold text-lg sm:text-xl text-gray-900 leading-tight">{kit.name}</h3>
+                    <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg sm:text-xl text-gray-900 leading-tight">{kit.name}</h3>
                     <p className="text-sm font-medium text-gray-600 mt-0.5">{kit.hook}</p>
 
                     <div className="mt-3 space-y-1.5">
@@ -302,12 +302,12 @@ const GiftPacks = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-gray-100 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+              className="bg-gray-100 rounded-none max-w-md w-full max-h-[90vh] overflow-y-auto"
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-gray-900">Gift Details</h3>
+                    <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-xl text-gray-900">Gift Details</h3>
                     <p className="text-sm text-gray-600 mt-0.5">For: {selectedKit?.name}, {selectedKit && formatMWK(getKitPrice(selectedKit, products))}</p>
                   </div>
                   <button onClick={resetForm} className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-white/20 transition-colors">
@@ -415,10 +415,10 @@ const GiftPacks = () => {
       </AnimatePresence>
 
       {/* ─── CTA ─── */}
-      <section className="bg-gray-100 py-16 sm:py-20">
+      <section className="bg-gray-100 py-10 sm:py-12">
         <div className="container text-center">
           <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-2">Want Something Custom?</p>
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">Schedule a Single Gift</h2>
+          <h2 className=" font-extrabold text-2xl sm:text-3xl text-gray-900">Schedule a Single Gift</h2>
           <p className="text-gray-600 text-sm mt-2 max-w-md mx-auto">
             Gift a specific Streetwear Piece with a scheduled delivery date.
           </p>

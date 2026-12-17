@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoyalty } from "@/hooks/useLoyalty";
@@ -29,7 +29,7 @@ const Loyalty = () => {
         <div className="container py-6 sm:py-12">
           <div className="max-w-2xl mx-auto text-center space-y-4">
             <Gift className="h-12 w-12 mx-auto text-gray-600" />
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">Join SB Rewards</h1>
+            <h1 className="text-[14px] font-bold uppercase tracking-[0.04em] text-2xl sm:text-3xl text-gray-900">Join SB Rewards</h1>
             <p className="text-gray-600">Your loyalty deserves more than empty points. Sign in and start earning toward culture that represents you.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild variant="hero" size="lg">
@@ -68,7 +68,7 @@ const Loyalty = () => {
         </div>
 
         <div className="max-w-2xl space-y-2 sm:space-y-3 mb-6 sm:mb-8">
-          <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900">SB Rewards</h1>
+          <h1 className="text-[14px] font-bold uppercase tracking-[0.04em] text-2xl sm:text-3xl lg:text-4xl text-gray-900">SB Rewards</h1>
           <p className="text-gray-600 text-sm sm:text-base">
             Most rewards programs forget why you shop. Points without purpose go nowhere.
             Every purchase here earns points toward what actually matters, culture that represents you.
@@ -79,7 +79,7 @@ const Loyalty = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`rounded-xl sm:rounded-2xl p-4 sm:p-6 ${tierInfo.bg} border border-gray-200 mb-6`}
+        className={` sm:rounded-none p-4 sm:p-6 ${tierInfo.bg} border border-gray-200 mb-6`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-4">
@@ -88,12 +88,12 @@ const Loyalty = () => {
             </div>
             <div>
               <p className="text-xs sm:text-sm text-gray-600 uppercase">Current Tier</p>
-              <p className={`font-display font-bold text-xl sm:text-2xl ${tierInfo.text} capitalize`}>{currentTier}</p>
+              <p className={`text-[14px] font-bold uppercase tracking-[0.04em] text-xl sm:text-2xl ${tierInfo.text} capitalize`}>{currentTier}</p>
             </div>
           </div>
           <div className="text-center sm:text-right">
             <p className="text-xs sm:text-sm text-gray-600">Available Points</p>
-            <p className="font-display font-bold text-3xl sm:text-4xl text-gray-900">{redeemablePoints.toLocaleString()}</p>
+            <p className="text-[14px] font-bold uppercase tracking-[0.04em] text-3xl sm:text-4xl text-gray-900">{redeemablePoints.toLocaleString()}</p>
             <p className="text-xs sm:text-sm text-gray-600">Worth {formatMWK(rewardValue)}</p>
           </div>
         </div>
@@ -117,7 +117,7 @@ const Loyalty = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-green-500/20 bg-green-500/10 p-4 sm:p-6 mb-6"
+          className=" border border-green-500/20 bg-green-500/10 p-4 sm:p-6 mb-6"
         >
           <div className="flex items-center gap-2 mb-3">
             <Gift className="h-5 w-5 text-green-400" />
@@ -143,7 +143,7 @@ const Loyalty = () => {
       )}
 
       {/* How It Works */}
-      <h2 className="font-display font-bold text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">How It Works</h2>
+      <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">How It Works</h2>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6">
         {[
           { icon: ShoppingBag, title: "Shop", desc: "Earn points" },
@@ -151,7 +151,7 @@ const Loyalty = () => {
           { icon: Zap, title: "Save", desc: "On every order" },
           { icon: Crown, title: "Upgrade", desc: "Unlock perks" },
         ].map((step) => (
-          <div key={step.title} className="text-center p-3 sm:p-4 bg-gray-100 rounded-xl">
+          <div key={step.title} className="text-center p-3 sm:p-4 bg-gray-100 ">
             <step.icon className="h-5 sm:h-6 w-5 sm:w-6 mx-auto mb-1 text-gray-900" />
             <p className="font-semibold text-xs sm:text-sm text-gray-900">{step.title}</p>
             <p className="text-xs text-gray-600">{step.desc}</p>
@@ -160,12 +160,12 @@ const Loyalty = () => {
       </div>
 
       {/* Tiers */}
-      <h2 className="font-display font-bold text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">Tier Benefits</h2>
+      <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">Tier Benefits</h2>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6">
         {tiers.map((tier) => {
           const config = tierConfig[tier.name as keyof typeof tierConfig] || tierConfig.bronze;
           return (
-            <div key={tier.name} className={`p-3 sm:p-4 rounded-xl border ${
+            <div key={tier.name} className={`p-3 sm:p-4  border ${
               tier.name === currentTier ? `${config.bg} border-2` : "border-gray-200 bg-gray-100"
             }`}>
               <div className={`h-8 w-8 rounded-full ${config.color} flex items-center justify-center mb-2`}>
@@ -185,17 +185,17 @@ const Loyalty = () => {
       </div>
 
       {/* Referral Program */}
-      <h2 className="font-display font-bold text-lg sm:text-xl mb-3 sm:mb-4 flex items-center gap-2 text-gray-900">
+      <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg sm:text-xl mb-3 sm:mb-4 flex items-center gap-2 text-gray-900">
         <Users className="h-5 w-5 text-gray-900" /> Refer & Earn
       </h2>
-      <div className="rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-white/5 to-transparent p-4 sm:p-6 mb-6">
+      <div className="rounded-none border-2 border-gray-200 bg-gradient-to-br from-white/5 to-transparent p-4 sm:p-6 mb-6">
         <div className="flex flex-col sm:flex-row gap-4 sm:items-start">
           <div className="flex-1">
             <p className="text-sm text-gray-600 mb-3">Share your code. Earn 500 points per friend who signs up.</p>
             {referralCode ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 bg-gray-100 border-2 border-gray-200 rounded-xl px-4 py-4 font-mono text-xl font-bold text-gray-900 text-center">
+                  <code className="flex-1 bg-gray-100 border-2 border-gray-200  px-4 py-4 font-mono text-xl font-bold text-gray-900 text-center">
                     {referralCode.code}
                   </code>
                   <Button size="icon" variant="outline" onClick={copyCode} className="h-14 w-14 border-gray-200 hover:bg-gray-200">
@@ -208,19 +208,19 @@ const Loyalty = () => {
                   </Button>
                 </div>
                 <p className="text-xs text-center text-gray-600">
-                  Your friend gets K200 off • You earn 500 pts
+                  Your friend gets K200 off � You earn 500 pts
                 </p>
               </div>
             ) : (
-              <div className="animate-pulse bg-gray-200 rounded-xl h-20" />
+              <div className="animate-pulse bg-gray-200  h-20" />
             )}
           </div>
           <div className="flex sm:flex-col gap-3">
-            <div className="bg-gray-100 rounded-xl p-4 text-center min-w-[80px]">
+            <div className="bg-gray-100  p-4 text-center min-w-[80px]">
               <p className="text-3xl font-bold text-gray-900">{stats.totalReferrals}</p>
               <p className="text-xs font-medium text-gray-600">Friends</p>
             </div>
-            <div className="bg-gray-100 rounded-xl p-4 text-center min-w-[80px]">
+            <div className="bg-gray-100  p-4 text-center min-w-[80px]">
               <p className="text-3xl font-bold text-green-400">{stats.totalEarned}</p>
               <p className="text-xs font-medium text-gray-600">Points</p>
             </div>
@@ -229,8 +229,8 @@ const Loyalty = () => {
       </div>
 
       {/* Recent Activity */}
-      <h2 className="font-display font-bold text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">Recent Activity</h2>
-      <div className="rounded-xl border border-gray-200 overflow-hidden mb-6">
+      <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg sm:text-xl mb-3 sm:mb-4 text-gray-900">Recent Activity</h2>
+      <div className=" border border-gray-200 overflow-hidden mb-6">
         {transactions.length > 0 ? (
           transactions.map((tx, i) => (
             <div key={tx.id} className={`flex items-center justify-between p-3 sm:p-4 ${i % 2 === 0 ? "bg-gray-100" : "bg-transparent"}`}>

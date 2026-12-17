@@ -106,13 +106,13 @@ const Culture = () => {
 
       <div className="min-h-screen bg-white">
         {/* Hero */}
-        <div className={`${info.bg} py-16 sm:py-24`}>
+        <div className={`${info.bg} py-10 sm:py-14`}>
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <Link to="/editorial" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm font-medium mb-8">
               <ArrowLeft className="h-4 w-4" />
               The Culture Journal
             </Link>
-            <h1 className={`font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight ${info.color}`}>{info.name}</h1>
+            <h1 className={` font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight ${info.color}`}>{info.name}</h1>
             <p className="text-white/75 text-lg mt-4 max-w-xl">
               Style is more than what you wear. It is how you move, how you create, and how you show up. Discover pieces that fit your everyday.
             </p>
@@ -123,29 +123,29 @@ const Culture = () => {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
           {/* Stories Section */}
           {stories.length > 0 && (
             <section className="mb-16">
-              <h2 className="font-display font-bold text-2xl mb-8 text-gray-900">Stories</h2>
+              <h2 className=" font-bold text-2xl mb-8 text-gray-900">Stories</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {stories.map((story) => (
                   <Link
                     key={story.id}
                     to={`/editorial/${story.slug}`}
-                    className="group rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 bg-gray-100"
+                    className="group rounded-none border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 bg-gray-100"
                   >
                     <div className="relative h-44 bg-gray-100 overflow-hidden">
                       {story.hero_image ? (
                         <img src={story.hero_image} alt={story.title} className="w-full h-full object-cover object-center bg-gray-100 group-hover:scale-105 transition-transform duration-500" />
                       ) : (
                         <div className="w-full h-full bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center">
-                          <span className="text-gray-900/20 font-display text-3xl font-bold">{story.title[0]}</span>
+                          <span className="text-gray-900/20 sb-section-title">{story.title[0]}</span>
                         </div>
                       )}
                     </div>
                     <div className="p-5">
-                      <h3 className="font-display font-bold text-lg mb-2 text-gray-900 group-hover:text-gray-200 transition-colors">{story.title}</h3>
+                      <h3 className=" font-bold text-lg mb-2 text-gray-900 group-hover:text-gray-200 transition-colors">{story.title}</h3>
                       {story.excerpt && <p className="text-gray-600 text-sm line-clamp-2 mb-3">{story.excerpt}</p>}
                       <div className="flex items-center gap-3 text-gray-600 text-xs">
                         <span>{story.author_name}</span>
@@ -162,7 +162,7 @@ const Culture = () => {
           {/* Products Section */}
           {products.length > 0 && (
             <section>
-              <h2 className="font-display font-bold text-2xl mb-8 text-gray-900">Shop All</h2>
+              <h2 className=" font-bold text-2xl mb-8 text-gray-900">Shop All</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
@@ -173,7 +173,7 @@ const Culture = () => {
 
           {/* Empty State */}
           {!loading && stories.length === 0 && products.length === 0 && (
-            <div className="text-center py-20">
+            <div className="text-center py-12">
               <p className="text-gray-600 text-lg">Nothing here yet.</p>
               <p className="text-sm mt-2 italic text-gray-600">New stories are on the way. Check back soon.</p>
             </div>
@@ -181,7 +181,7 @@ const Culture = () => {
 
           {/* Loading */}
           {loading && (
-            <div className="flex justify-center py-20">
+            <div className="flex justify-center py-12">
               <div className="animate-spin h-8 w-8 border-3 border-white border-t-transparent rounded-full" />
             </div>
           )}

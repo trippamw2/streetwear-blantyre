@@ -23,12 +23,12 @@ const Combos = () => {
 
       {/* HERO */}
       <section className="border-b border-gray-200 bg-gray-50">
-        <div className="container py-16 text-center sm:py-24">
+        <div className="container py-10 text-center sm:py-14">
           <div className="mx-auto max-w-2xl space-y-5">
             <span className="inline-block rounded-full border border-gray-300 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
               Save up to 25% vs buying separately
             </span>
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
+            <h1 className="sb-editorial-title tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
               Your outfit.
               <br />
               One order.
@@ -60,7 +60,7 @@ const Combos = () => {
       <section className="border-b border-gray-200 bg-white">
         <div className="container grid gap-4 py-8 sm:grid-cols-3">
           {benefits.map((item) => (
-            <div key={item.title} className="rounded-xl border border-gray-200 p-4">
+            <div key={item.title} className=" border border-gray-200 p-4">
               <p className="text-sm font-semibold text-gray-900">{item.title}</p>
               <p className="mt-1 text-xs leading-relaxed text-gray-600">{item.desc}</p>
             </div>
@@ -69,10 +69,10 @@ const Combos = () => {
       </section>
 
       {/* KITS */}
-      <section className="container py-16 sm:py-20">
+      <section className="container py-10 sm:py-12">
         <div className="mb-10 text-center sm:mb-12">
           <p className="eyebrow mb-3 text-primary">Pick Your Kit</p>
-          <h2 className="font-display text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="sb-section-title text-gray-900 sm:text-4xl">
             Kits & Bundles
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
@@ -87,8 +87,8 @@ const Combos = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 px-6 py-14 text-center">
-            <p className="font-display text-xl font-bold text-gray-900">New kits are on the way</p>
+          <div className="rounded-none border border-gray-200 bg-gray-50 px-6 py-14 text-center">
+            <p className="text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900">New kits are on the way</p>
             <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
               In the meantime, shop individual pieces or ask us on WhatsApp what is available.
             </p>
@@ -100,10 +100,10 @@ const Combos = () => {
       </section>
 
       {/* SHOP BY CATEGORY */}
-      <section className="bg-gray-50 py-16 sm:py-20">
+      <section className="bg-gray-50 py-10 sm:py-12">
         <div className="container text-center">
           <p className="eyebrow mb-2 text-primary">Need Just One Thing?</p>
-          <h2 className="font-display text-2xl font-extrabold text-gray-900 sm:text-3xl">
+          <h2 className="sb-section-title text-gray-900 sm:text-3xl">
             Shop by Category
           </h2>
           <p className="mt-2 text-sm text-gray-600">

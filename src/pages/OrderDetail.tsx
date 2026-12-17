@@ -200,7 +200,7 @@ const OrderDetailPage = () => {
     window.location.href = `/auth?redirect=/orders/${id}`;
     return null;
   }
-  if (!order) return <div className="container py-20 text-center text-muted-foreground">Order not found.</div>;
+  if (!order) return <div className="container py-14 text-center text-[12px] text-gray-500">Order not found.</div>;
 
   const idx = order.status === "cancelled" ? -1 : stepIndex(order.status);
   const printStepIndex = printOrder
@@ -214,19 +214,19 @@ const OrderDetailPage = () => {
         <ArrowLeft className="h-4 w-4" /> All orders
       </Link>
 
-      <div className="rounded-3xl bg-card border border-border/60 p-6 sm:p-8 space-y-6">
+      <div className="rounded-none bg-card border border-border/60 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">Order ref</p>
-            <h1 className="font-display font-bold text-2xl">#{order.id.slice(0, 8).toUpperCase()}</h1>
+            <h1 className="text-[20px] sm:text-[24px] font-black uppercase tracking-[-0.02em] leading-none">#{order.id.slice(0, 8).toUpperCase()}</h1>
             <p className="text-xs text-muted-foreground mt-1">{format(new Date(order.created_at), "PPPp")}</p>
           </div>
-          <span className="px-3 py-1.5 rounded-full bg-gradient-brand text-gray-900 text-xs font-bold uppercase">{order.status}</span>
+          <span className="px-3 py-1.5 rounded-none bg-gradient-brand text-gray-900 text-xs font-bold uppercase">{order.status}</span>
         </div>
 
         {paymentNotice && (
           <div
-            className={`rounded-2xl border px-4 py-3 text-sm ${
+            className={`rounded-none border px-4 py-3 text-sm ${
               paymentNotice.tone === "success"
                 ? "bg-emerald-50 border-emerald-200 text-emerald-800"
                 : paymentNotice.tone === "error"
@@ -239,12 +239,12 @@ const OrderDetailPage = () => {
         )}
 
         {paymentNotice?.tone === "success" && (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 space-y-3">
+          <div className="rounded-none border border-emerald-200 bg-emerald-50 p-5 space-y-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-emerald-600 text-white">
                 <Check className="h-5 w-5" />
               </span>
-              <p className="font-display font-bold text-lg text-emerald-900">
+              <p className="text-[16px] font-black uppercase tracking-[-0.01em] text-emerald-900">
                 Payment received. Order confirmed.
               </p>
             </div>
@@ -273,7 +273,7 @@ const OrderDetailPage = () => {
                 const reached = i <= idx;
                 return (
                   <div key={s.key} className="flex flex-col items-center text-center gap-2">
-                    <div className={`h-10 w-10 rounded-full flex items-center justify-center border-2 ${reached ? "bg-gradient-brand border-transparent text-gray-900" : "border-border text-muted-foreground"}`}>
+                    <div className={`h-10 w-10 rounded-none flex items-center justify-center border-2 ${reached ? "bg-gradient-brand border-transparent text-gray-900" : "border-border text-muted-foreground"}`}>
                       <s.icon className="h-4 w-4" />
                     </div>
                     <p className={`text-xs ${reached ? "font-semibold" : "text-muted-foreground"}`}>{s.label}</p>
@@ -281,7 +281,7 @@ const OrderDetailPage = () => {
                 );
               })}
             </div>
-            <div className="mt-3 h-1 bg-border rounded-full overflow-hidden">
+            <div className="mt-3 h-1 bg-border rounded-none overflow-hidden">
               <div className="h-full bg-gradient-brand transition-all" style={{ width: `${((idx + 1) / steps.length) * 100}%` }} />
             </div>
           </div>
@@ -289,11 +289,11 @@ const OrderDetailPage = () => {
 
         {/* Print Studio production */}
         {printOrder && (
-          <div className="rounded-2xl border border-primary/20 bg-primary/[0.03] p-5 space-y-4">
+          <div className="rounded-none border border-primary/20 bg-primary/[0.03] p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">SB Print Studio</p>
-                <h2 className="font-display text-xl font-bold">Production · {printOrder.print_ref}</h2>
+                <h2 className="text-[16px] font-black uppercase tracking-[-0.01em]">Production · {printOrder.print_ref}</h2>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {printOrder.estimated_completion_date
                     ? `Estimated completion: ${format(new Date(printOrder.estimated_completion_date), "PPP")}`
@@ -311,7 +311,7 @@ const OrderDetailPage = () => {
                 const reached = printStepIndex >= index;
                 return (
                   <div key={step.key} className="text-center">
-                    <div className={`mx-auto flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-bold ${reached ? "border-primary bg-primary text-white" : "border-border bg-white text-muted-foreground"}`}>
+                    <div className={`mx-auto flex h-7 w-7 items-center justify-center rounded-none border text-[10px] font-bold ${reached ? "border-primary bg-primary text-white" : "border-border bg-white text-muted-foreground"}`}>
                       {reached ? <Check className="h-3.5 w-3.5" /> : index + 1}
                     </div>
                     <p className={`mt-1.5 text-[9px] leading-tight ${reached ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{step.label}</p>
@@ -351,7 +351,7 @@ const OrderDetailPage = () => {
                           <div className="mt-3 rounded-lg border border-border/60 bg-background/60 p-3 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
                               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Artwork proof</p>
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${
+                              <span className={`rounded-none px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${
                                 item.proof_status === "approved"
                                   ? "bg-emerald-100 text-emerald-800"
                                   : item.proof_status === "changes_requested"
@@ -428,7 +428,7 @@ const OrderDetailPage = () => {
 
         {/* Items */}
         <div className="space-y-3">
-          <h2 className="font-display font-semibold">Items</h2>
+          <h2 className="text-[14px] font-bold uppercase tracking-[0.04em]">Items</h2>
           {items.map((i) => (
             <div key={i.id} className="flex items-center justify-between gap-3 py-2 border-b border-border/60 last:border-0">
               <p className="text-sm">{i.quantity} × {i.product_name}</p>
@@ -437,7 +437,7 @@ const OrderDetailPage = () => {
           ))}
           <div className="flex justify-between pt-3">
             <span className="text-muted-foreground">Total</span>
-            <span className="font-display font-bold text-xl">{formatMWK(order.total_mwk)}</span>
+            <span className="text-[18px] font-black uppercase tracking-[-0.01em]">{formatMWK(order.total_mwk)}</span>
           </div>
           <div className="space-y-1 border-t border-border/60 pt-3 text-sm">
             <div className="flex justify-between text-muted-foreground">
@@ -460,7 +460,7 @@ const OrderDetailPage = () => {
         </div>
 
         {/* Delivery */}
-        <div className="rounded-2xl bg-background/50 border border-border/40 p-4 space-y-1 text-sm">
+        <div className="rounded-none bg-background/50 border border-border/40 p-4 space-y-1 text-sm">
           <p><span className="text-muted-foreground">To:</span> {order.customer_name}</p>
           <p><span className="text-muted-foreground">Phone:</span> {order.customer_phone}</p>
           <p><span className="text-muted-foreground">Location:</span> {order.customer_location}</p>
@@ -469,8 +469,8 @@ const OrderDetailPage = () => {
 
         {/* Payment */}
         {isOrderPayable(order.payment_status) && order.status !== "cancelled" && (
-          <div className="rounded-2xl bg-gray-50 border border-gray-200 p-5 space-y-3">
-            <p className="font-display font-bold text-lg">{paymentNotice?.tone === "error" ? "Payment not finished" : "Pay for your order"}</p>
+          <div className="rounded-none bg-gray-50 border border-gray-200 p-5 space-y-3">
+            <p className="text-[16px] font-black uppercase tracking-[-0.01em]">{paymentNotice?.tone === "error" ? "Payment not finished" : "Pay for your order"}</p>
             <p className="text-sm text-gray-600">
               {paymentNotice?.tone === "error"
                 ? "Your order is saved. Tap below to try again."
@@ -490,7 +490,7 @@ const OrderDetailPage = () => {
                   description: "SB order payment",
                 })
               }
-              className="w-full rounded-full py-3 font-semibold"
+              className="w-full rounded-none py-3 font-semibold"
             >
               <CreditCard className="h-4 w-4 mr-2" />
               {paymentNotice?.tone === "error" ? "Try payment again" : `Pay ${formatMWK(order.total_mwk)} now`}
@@ -501,8 +501,8 @@ const OrderDetailPage = () => {
         )}
 
         {order.status === "delivered" && (
-          <div className="rounded-2xl bg-primary/5 border border-primary/20 p-5 space-y-3">
-            <p className="font-display font-bold text-lg">Thanks for shopping SB</p>
+          <div className="rounded-none bg-primary/5 border border-primary/20 p-5 space-y-3">
+            <p className="text-[16px] font-black uppercase tracking-[-0.01em]">Thanks for shopping SB</p>
             <p className="text-sm text-gray-600">Love your order? Send us a photo or feedback on WhatsApp. Need help with size or quality? We are here.</p>
             <Button asChild variant="whatsapp" size="sm">
               <a href={buildWhatsAppLink(`Hi SB, I just received order #${order.id.slice(0,8).toUpperCase()}. Here's my feedback:`)} target="_blank" rel="noopener noreferrer">
@@ -512,7 +512,7 @@ const OrderDetailPage = () => {
           </div>
         )}
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 space-y-3">
+        <div className="rounded-none border border-gray-200 bg-white p-5 space-y-3">
           <p className="font-semibold text-sm">Need anything else?</p>
           <p className="text-xs text-gray-600">
             Shop more tees, vests, shirts, or shorts. 14 day size exchange on eligible items. 30 day quality cover for faults.

@@ -143,11 +143,11 @@ const PrintCustomRequest = () => {
           description="SB Print Studio has received your custom T-shirt request."
           path="/print-studio/custom"
         />
-        <div className="container flex min-h-[60vh] max-w-2xl flex-col items-center justify-center py-16 text-center">
+        <div className="container flex min-h-[60vh] max-w-2xl flex-col items-center justify-center py-12 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white">
             <Check className="h-8 w-8" />
           </span>
-          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight">Request received.</h1>
+          <h1 className="mt-5 sb-section-title text-[#141414]">Request received.</h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base">
             Your reference is <span className="font-bold text-[#141414]">{requestRef}</span>. SB will review the idea,
             confirm the design direction, and send you a quote on WhatsApp.
@@ -186,12 +186,12 @@ const PrintCustomRequest = () => {
           <img src="/images/sb/street-campaign.jpg" alt="" className="h-full w-full object-cover object-center opacity-35" loading="eager" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/30" />
         </div>
-        <div className="container relative py-16 sm:py-24">
+        <div className="container relative py-12 sm:py-16">
           <Link to="/print-studio" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" /> Print Studio
           </Link>
           <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">Custom design request</p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+          <h1 className="mt-3 sb-editorial-title text-white">
             Your idea. Our craft.
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -200,11 +200,11 @@ const PrintCustomRequest = () => {
         </div>
       </section>
 
-      <div className="container max-w-4xl py-12 sm:py-16">
+      <div className="container max-w-4xl py-10 sm:py-14">
         <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
           <div className="space-y-6">
             <section className="border border-black/[0.06] bg-white p-5 sm:p-6">
-              <h2 className="font-display text-xl font-bold">Your details</h2>
+              <h2 className="text-[16px] font-black uppercase tracking-[-0.01em]">Your details</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="custom-name" className="text-xs font-semibold">Full name *</Label>
@@ -222,7 +222,7 @@ const PrintCustomRequest = () => {
             </section>
 
             <section className="border border-black/[0.06] bg-white p-5 sm:p-6">
-              <h2 className="font-display text-xl font-bold">The moment</h2>
+              <h2 className="text-[16px] font-black uppercase tracking-[-0.01em]">The moment</h2>
               <div className="mt-4 space-y-4">
                 <div>
                   <Label htmlFor="custom-occasion" className="text-xs font-semibold">Occasion *</Label>
@@ -315,7 +315,7 @@ const PrintCustomRequest = () => {
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <div className="border border-black/[0.06] bg-[#141414] p-5 text-white">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">The plan</p>
-              <h2 className="mt-4 font-display text-xl font-bold">How custom works</h2>
+              <h2 className="mt-4 text-[16px] font-black uppercase tracking-[-0.01em]">How custom works</h2>
               <ol className="mt-4 space-y-3 text-sm text-white/70">
                 {[
                   "Send your idea and deadline.",

@@ -36,7 +36,7 @@ const CollectionDetail = () => {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#fbfbfc]">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#141414] border-t-transparent" />
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#141414] border-t-transparent" />
       </div>
     );
   }
@@ -48,9 +48,9 @@ const CollectionDetail = () => {
           title="Collection Not Found | SB"
           description="We couldn't find that collection. Explore current SB collections and drops instead."
         />
-        <div className="container flex min-h-[65vh] flex-col items-center justify-center py-20 text-center">
+        <div className="container flex min-h-[65vh] flex-col items-center justify-center py-14 text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">404 · Collection</p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-[#141414] sm:text-5xl">
+          <h1 className="mt-3 sb-section-title text-[#141414]">
             We couldn&apos;t find that collection
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-600">
@@ -86,7 +86,7 @@ const CollectionDetail = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
         </div>
 
-        <div className="container relative py-20 sm:py-28 lg:py-32">
+        <div className="container relative py-12 sm:py-10 lg:py-12">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">
             <Link to="/" className="hover:text-white">Home</Link>
             <span>/</span>
@@ -99,7 +99,7 @@ const CollectionDetail = () => {
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">
               {isDrop ? "Limited Drop" : "Collection"}
             </p>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[0.9] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl text-balance">
+            <h1 className="mt-3 sb-editorial-title text-white text-balance">
               {collection.name}
             </h1>
             {collection.description && (
@@ -122,11 +122,11 @@ const CollectionDetail = () => {
         </div>
       </section>
 
-      <section className="container py-16 sm:py-24">
+      <section className="container py-10 sm:py-14">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">The lineup</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#141414] sm:text-5xl">
+            <h2 className="mt-2 sb-section-title text-[#141414]">
               Pieces in this {isDrop ? "drop" : "collection"}
             </h2>
           </div>
@@ -142,8 +142,8 @@ const CollectionDetail = () => {
             ))}
           </div>
         ) : (
-          <div className="border border-dashed border-black/15 bg-white px-6 py-16 text-center">
-            <p className="font-display text-2xl font-extrabold tracking-tight text-[#141414]">
+          <div className="mt-8 border border-dashed border-black/15 bg-[#f6f6f4] px-6 py-10 text-center">
+            <p className="text-[16px] font-black uppercase tracking-[-0.01em] text-[#141414]">
               This {isDrop ? "drop" : "collection"} is being curated
             </p>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-gray-600">

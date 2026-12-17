@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -95,14 +95,14 @@ const KitDetail = () => {
               </span>
             </div>
 
-            <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+            <h1 className=" font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
               {kit.name}
             </h1>
             <p className="text-lg sm:text-xl text-gray-600 font-medium">{kit.hook}</p>
             <p className="text-sm text-gray-600 leading-relaxed">{kit.description}</p>
 
             {/* === Price Block === */}
-            <div className="bg-gray-50 rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="bg-gray-50  p-5 sm:p-6 space-y-4">
               <div>
                 <div className="flex items-baseline gap-3">
                   <span className="font-bold text-3xl sm:text-4xl text-gray-900">
@@ -168,8 +168,8 @@ const KitDetail = () => {
             </div>
 
             {/* === Why This Kit === */}
-            <div className="rounded-xl border border-gray-100 p-4 sm:p-5 space-y-3">
-              <h3 className="font-display font-semibold text-sm">Why this kit?</h3>
+            <div className=" border border-gray-100 p-4 sm:p-5 space-y-3">
+              <h3 className=" font-semibold text-sm">Why this kit?</h3>
               <ul className="space-y-2 text-sm text-gray-600">
                 <li className="flex items-start gap-2">
                   <BadgePercent className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
@@ -194,21 +194,21 @@ const KitDetail = () => {
             transition={{ delay: 0.1 }}
             className="lg:col-span-3"
           >
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
-              <h2 className="font-display font-bold text-xl sm:text-2xl mb-6">
+            <div className="bg-white rounded-none border border-gray-100 p-6 sm:p-8">
+              <h2 className=" font-bold text-xl sm:text-2xl mb-6">
                 What's Inside
               </h2>
               <div className="space-y-4">
                 {kitProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="flex flex-row-reverse sm:flex-row-reverse items-stretch gap-4 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-gray-50 border border-gray-100"
+                    className="flex flex-row-reverse sm:flex-row-reverse items-stretch gap-4 sm:gap-6 p-4 sm:p-5 rounded-none bg-gray-50 border border-gray-100"
                   >
                     <div className="shrink-0">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="h-32 w-32 sm:h-40 sm:w-40 lg:h-48 lg:w-48 rounded-2xl object-cover object-center bg-gray-100 border border-gray-200"
+                        className="h-32 w-32 sm:h-40 sm:w-40 lg:h-48 lg:w-48 rounded-none object-cover object-center bg-gray-100 border border-gray-200"
                       />
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
@@ -243,7 +243,7 @@ const KitDetail = () => {
               </div>
 
               {/* Saving callout */}
-              <div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-center">
+              <div className="mt-4 p-4  bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-center">
                 <p className="text-sm font-semibold text-green-700">
                   You save {formatMWK(realSaving)} ({discountPercent}% off) with this kit
                 </p>
@@ -260,7 +260,7 @@ const KitDetail = () => {
       {otherKits.length > 0 && (
         <section className="bg-gray-50/50 py-10 sm:py-14">
           <div className="container">
-            <h2 className="font-display font-bold text-xl sm:text-2xl mb-6">
+            <h2 className=" font-bold text-xl sm:text-2xl mb-6">
               Other Kits You Might Like
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

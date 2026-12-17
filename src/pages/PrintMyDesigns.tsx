@@ -140,7 +140,7 @@ const PrintMyDesigns = () => {
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">Your studio</p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-5xl">
+            <h1 className="mt-2 sb-section-title text-[#141414]">
               My Designs
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-600">
@@ -154,7 +154,7 @@ const PrintMyDesigns = () => {
         </div>
 
         {loading ? (
-          <div className="py-20 text-center">
+          <div className="py-14 text-center">
             <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
             <p className="mt-3 text-sm text-gray-500">Loading your saved designs...</p>
           </div>
@@ -166,7 +166,7 @@ const PrintMyDesigns = () => {
                   <Bookmark className="h-5 w-5 text-[#141414]" />
                 </div>
                 <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Saved designs</p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Your next tee starts here.</h2>
+                <h2 className="mt-3 sb-section-title text-[#141414]">Your next tee starts here.</h2>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-600">
                   When you find a design you like, personalise it and tap Save. Your artwork, names, colours and print choices will be waiting for you here.
                 </p>
@@ -201,7 +201,7 @@ const PrintMyDesigns = () => {
                       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
                         {design.source === "account" ? "Saved to account" : "Saved on this device"}
                       </p>
-                      <h2 className="mt-2 font-display text-lg font-extrabold">
+                      <h2 className="mt-2 text-[14px] font-bold uppercase tracking-[0.03em] text-[#141414]">
                         {design.designName || "SB design"}
                       </h2>
                     </div>

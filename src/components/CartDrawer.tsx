@@ -36,21 +36,21 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
       <SheetContent side="right" className="w-full sm:max-w-md flex flex-col p-0 gap-0 border-l border-black/10">
         {/* Header */}
         <div className="px-5 sm:px-6 py-5 border-b border-black/[0.08] flex items-center justify-between shrink-0">
-          <SheetTitle className="font-display text-xl font-extrabold tracking-tight flex items-center gap-2.5">
-            Bag <span className="text-sm font-semibold text-gray-500">({count})</span>
+          <SheetTitle className="sb-section-title flex items-center gap-2 text-[#0a0a0a]">
+            Bag <span className="sb-ui-label text-gray-500">({count})</span>
           </SheetTitle>
         </div>
 
         {items.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center space-y-5 px-6 py-16">
-            <div className="h-16 w-16 bg-[#f6f6f4] flex items-center justify-center">
-              <ShoppingBag className="h-7 w-7 text-gray-400" />
+          <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 px-6 py-10">
+            <div className="h-14 w-14 bg-[#f6f6f4] flex items-center justify-center">
+              <ShoppingBag className="h-6 w-6 text-gray-400" />
             </div>
             <div>
-              <p className="font-display text-xl font-bold tracking-tight">Your bag is empty</p>
-              <p className="text-sm text-gray-500 mt-1.5">Add a piece to get started.</p>
+              <p className="sb-section-title text-[#0a0a0a]">Your bag is empty</p>
+              <p className="mt-1 text-[12px] text-gray-500">Add a piece to get started.</p>
             </div>
-            <Button asChild variant="hero" size="lg" onClick={() => setOpen(false)}>
+            <Button asChild variant="hero" size="lg" className="h-10 px-5 text-[10px] font-bold uppercase tracking-[0.14em]" onClick={() => setOpen(false)}>
               <Link to="/shop">Shop all</Link>
             </Button>
           </div>
@@ -67,7 +67,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium leading-tight line-clamp-2">{i.name}</p>
+                          <p className="text-[12px] font-bold uppercase leading-tight line-clamp-2 text-[#0a0a0a]">{i.name}</p>
                           {i.print && (
                             <p className="mt-1 text-[11px] text-gray-500 leading-snug">
                               {[i.print.tshirtStyle, i.print.tshirtColour, i.print.size, i.print.clothType, i.print.printMethodName, i.print.printArea?.replace(/-/g, " "), i.print.artworkUrl ? "your artwork" : null, i.print.groupPeople && i.print.groupPeople.length > 1 ? `${i.print.groupPeople.length} people` : null].filter(Boolean).join(" · ")}
@@ -91,7 +91,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="w-9 text-center text-sm font-bold">{i.quantity}</span>
+                          <span className="w-9 text-center text-[12px] font-bold">{i.quantity}</span>
                           <button
                             onClick={() => setQuantity(i.productKey, i.quantity + 1)}
                             className="h-9 w-9 border border-black/10 bg-white hover:bg-black hover:text-white flex items-center justify-center transition-colors"
@@ -100,7 +100,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="text-sm font-bold">{formatMWK(i.lineTotalMwk ?? i.price * i.quantity)}</p>
+                        <p className="text-[12px] font-bold">{formatMWK(i.lineTotalMwk ?? i.price * i.quantity)}</p>
                       </div>
                     </div>
                   </div>

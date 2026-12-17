@@ -32,7 +32,7 @@ const LookCard = ({
     return (
       <Link
         to={`/looks/${look.slug}`}
-        className="group mb-10 block overflow-hidden rounded-3xl border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl"
+        className="group mb-8 block overflow-hidden border border-black/10 bg-white"
       >
         <div className="relative h-72 bg-gray-100 sm:h-96">
           {cover ? (
@@ -43,7 +43,7 @@ const LookCard = ({
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-900 via-primary/80 to-gray-700">
-              <span className="font-display text-5xl font-bold tracking-[0.12em] text-white/70">
+              <span className="text-[28px] font-black uppercase tracking-[0.12em] text-white/60">
                 Look
               </span>
             </div>
@@ -51,7 +51,7 @@ const LookCard = ({
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-10">
             <p className="eyebrow mb-3 text-white/75">Featured look</p>
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="sb-section-title text-white">
               {look.title}
             </h2>
             {look.subtitle && <p className="mt-2 text-sm text-white/80 sm:text-base">{look.subtitle}</p>}
@@ -67,7 +67,7 @@ const LookCard = ({
   return (
     <Link
       to={`/looks/${look.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl hover:shadow-gray-900/5"
+      className="group flex h-full flex-col overflow-hidden border border-black/10 bg-white transition-colors hover:border-black/20"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
         {cover ? (
@@ -80,19 +80,19 @@ const LookCard = ({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-900 via-primary/80 to-gray-700">
-            <span className="font-display text-4xl font-extrabold uppercase tracking-[0.2em] text-white/70">
+            <span className="text-[24px] font-black uppercase tracking-[0.12em] text-white/60">
               LOOK
             </span>
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-900 shadow-sm">
+        <span className="absolute left-2 top-2 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-900">
           {look.items.filter((item) => item.isPurchasable).length} shoppable{" "}
           {look.items.filter((item) => item.isPurchasable).length === 1 ? "piece" : "pieces"}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="eyebrow mb-2 text-primary">Styled Look</p>
-        <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-gray-900">
+        <h3 className="mt-1 text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900">
           {look.title}
         </h3>
         {look.subtitle && <p className="mt-2 text-sm text-gray-600">{look.subtitle}</p>}
@@ -124,15 +124,15 @@ const Looks = () => {
 
       <StorefrontHeader sections={sections} />
 
-      <section className="container py-14 sm:py-20">
+      <section className="container py-10 sm:py-14">
         {loading ? (
-          <div className="flex justify-center py-20">
+          <div className="flex justify-center py-14">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-900 border-t-transparent" />
           </div>
         ) : publishedLooks.length === 0 ? (
-          <div className="rounded-3xl border border-gray-200 bg-gray-50 px-6 py-16 text-center">
+          <div className="border border-black/10 bg-[#f6f6f4] px-6 py-10 text-center">
             <p className="eyebrow mb-3 text-primary">In the Studio</p>
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+            <h2 className="mt-2 sb-section-title text-gray-950">
               New looks are on the way
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600">
@@ -159,7 +159,7 @@ const Looks = () => {
               <>
                 <div className="mb-8 mt-14">
                   <p className="eyebrow mb-2 text-primary">The edit</p>
-                  <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+                  <h2 className="mt-2 sb-section-title text-gray-950">
                     More looks
                   </h2>
                 </div>
@@ -170,8 +170,8 @@ const Looks = () => {
                 </div>
               </>
             ) : (
-              <div className="rounded-2xl border border-dashed border-gray-200 px-6 py-10 text-center">
-                <p className="font-display text-base font-extrabold uppercase text-gray-900">
+              <div className="border border-dashed border-black/15 px-6 py-10 text-center">
+                <p className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900">
                   More looks are being styled
                 </p>
                 <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">

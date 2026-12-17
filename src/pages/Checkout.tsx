@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/contexts/CartContext";
@@ -417,7 +417,7 @@ const Checkout = () => {
     return (
       <div className="container py-12 text-center">
         <CreditCard className="h-12 w-12 mx-auto text-gray-500 mb-4" />
-        <h2 className="font-display text-xl font-bold mb-2 text-gray-900">Your bag is empty</h2>
+        <h2 className="sb-section-title text-[#0a0a0a] mb-2">Your bag is empty</h2>
         <p className="text-gray-600 mb-6">Add a piece to your bag before checking out.</p>
         <div className="flex gap-3 justify-center">
           <Button asChild><Link to="/shop">Shop all</Link></Button>
@@ -434,7 +434,7 @@ const Checkout = () => {
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
 
-      <h1 className="font-display font-bold text-2xl sm:text-3xl mb-5 text-gray-900">Checkout</h1>
+      <h1 className="sb-section-title text-[#0a0a0a] mb-5">Checkout</h1>
 
       {items.length > 0 && (
         <ol className="mb-6 flex items-center gap-2" aria-label="Checkout progress">
@@ -443,7 +443,7 @@ const Checkout = () => {
             return (
               <li key={label} className="flex min-w-0 items-center gap-2 flex-1 last:flex-none">
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center  border text-[11px] font-bold ${
                     state === "done"
                       ? "border-gray-900 bg-gray-900 text-white"
                       : state === "active"
@@ -465,7 +465,7 @@ const Checkout = () => {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Contact Info */}
-        <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
+        <div className="bg-gray-50  p-4 sm:p-5">
           <h2 className="font-semibold mb-3">Your details</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
@@ -499,7 +499,7 @@ const Checkout = () => {
         </div>
 
         {/* Delivery */}
-        <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
+        <div className="bg-gray-50  p-4 sm:p-5">
           <h2 className="font-semibold mb-3">Delivery</h2>
           <div className="space-y-3">
             <div>
@@ -528,18 +528,18 @@ const Checkout = () => {
         </div>
 
         {/* Payment */}
-        <div className="bg-gray-50 rounded-xl p-4 sm:p-5">
+        <div className="bg-gray-50  p-4 sm:p-5">
           <h2 className="font-semibold mb-3">Payment</h2>
-          <div className="bg-white border border-gray-200 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-white border border-gray-200  p-4 flex items-start gap-3">
             <div className="h-10 w-10 rounded-lg bg-gray-100 flex items-center justify-center shrink-0">
               <CreditCard className="h-5 w-5 text-gray-900" />
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-sm text-gray-900">Pay securely with PayChangu</p>
-              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You’ll return here after payment.</p>
+              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You�ll return here after payment.</p>
               <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                 {["Airtel Money", "TNM Mpamba", "Visa", "Mastercard"].map((m) => (
-                  <span key={m} className="rounded-full bg-gray-100 px-2 py-0.5 font-medium text-gray-700">{m}</span>
+                  <span key={m} className=" bg-gray-100 px-2 py-0.5 font-medium text-gray-700">{m}</span>
                 ))}
               </div>
             </div>
@@ -548,7 +548,7 @@ const Checkout = () => {
 
         {/* Loyalty Points - only show if logged in and has points */}
         {user && loyalty && loyalty.available_points >= (program?.points_to_redeem || 100) && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div className="bg-amber-50 border border-amber-200  p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Gift className="h-5 w-5 text-amber-600" />
@@ -578,7 +578,7 @@ const Checkout = () => {
         )}
 
         {/* Promo */}
-        <details className="bg-gray-50 rounded-xl p-4 group">
+        <details className="bg-gray-50  p-4 group">
           <summary className="cursor-pointer list-none text-sm font-medium text-gray-800 flex items-center justify-between">
             <span>Promo code</span>
             <span className="text-xs text-gray-500 group-open:hidden">Add</span>
@@ -596,7 +596,7 @@ const Checkout = () => {
         </details>
 
         {/* Order Summary */}
-        <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 space-y-3">
+        <div className="bg-white border border-gray-200  p-4 sm:p-5 space-y-3">
           <h2 className="font-semibold">Order Summary</h2>
           <div className="space-y-1.5 text-xs divide-y divide-gray-200">
             {items.map((item, idx) => {
@@ -655,7 +655,7 @@ const Checkout = () => {
 
         <StorefrontTrustStrip compact />
 
-        <details className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 group">
+        <details className=" border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 group">
           <summary className="cursor-pointer list-none font-medium text-gray-800 flex items-center justify-between">
             <span>Before you pay</span>
             <span className="text-xs text-gray-500 group-open:hidden">View</span>

@@ -71,7 +71,7 @@ const DeliveryTracking = () => {
     window.location.href = `/auth?redirect=/orders/${id}`;
     return null;
   }
-  if (!order) return <div className="container py-20 text-center">Order not found.</div>;
+  if (!order) return <div className="container py-12 text-center">Order not found.</div>;
 
   const idx = getStepIndex(order.status);
   const statusColor: Record<string, string> = {
@@ -90,11 +90,11 @@ const DeliveryTracking = () => {
         <ArrowLeft className="h-4 w-4" /> All orders
       </Link>
 
-      <div className="rounded-3xl bg-card border border-border/60 p-6 sm:p-8 space-y-6">
+      <div className="rounded-none bg-card border border-border/60 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">Order</p>
-            <h1 className="font-display font-bold text-3xl">#{order.id.slice(0, 8).toUpperCase()}</h1>
+            <h1 className="text-[14px] font-bold uppercase tracking-[0.04em] text-3xl">#{order.id.slice(0, 8).toUpperCase()}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               Placed on {format(new Date(order.created_at), "PPPp")}
             </p>
@@ -106,8 +106,8 @@ const DeliveryTracking = () => {
 
         {/* Delivery Tracking */}
         {order.status !== "cancelled" && order.status !== "delivered" && (
-          <div className="rounded-2xl bg-secondary/30 p-6 space-y-4">
-            <h2 className="font-display font-semibold text-lg flex items-center gap-2">
+          <div className="rounded-none bg-secondary/30 p-6 space-y-4">
+            <h2 className=" font-semibold text-lg flex items-center gap-2">
               <Truck className="h-5 w-5" /> Track Delivery
             </h2>
             
@@ -140,7 +140,7 @@ const DeliveryTracking = () => {
             </div>
 
             {order.status === "dispatched" && (
-              <div className="flex items-center gap-2 p-3 bg-green-50 rounded-xl text-sm">
+              <div className="flex items-center gap-2 p-3 bg-green-50  text-sm">
                 <MapPin className="h-4 w-4 text-green-600" />
                 <span>Your order is on the way! Track with the courier using your order number.</span>
               </div>
@@ -150,7 +150,7 @@ const DeliveryTracking = () => {
 
         {/* Items */}
         <div className="space-y-3">
-          <h2 className="font-display font-semibold text-lg">Items Ordered</h2>
+          <h2 className=" font-semibold text-lg">Items Ordered</h2>
           <div className="space-y-2">
             {items.map((item) => (
               <div key={item.id} className="flex justify-between py-2 border-b border-border/30">
@@ -160,13 +160,13 @@ const DeliveryTracking = () => {
             ))}
             <div className="flex justify-between pt-2">
               <span className="font-semibold">Total</span>
-              <span className="font-display font-bold text-xl text-gradient">{formatMWK(order.total_mwk)}</span>
+              <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-xl text-gradient">{formatMWK(order.total_mwk)}</span>
             </div>
           </div>
         </div>
 
         {/* Delivery Info */}
-        <div className="rounded-2xl bg-secondary/30 p-4 space-y-2">
+        <div className="rounded-none bg-secondary/30 p-4 space-y-2">
           <h3 className="font-semibold flex items-center gap-2">
             <MapPin className="h-4 w-4" /> Delivery Address
           </h3>

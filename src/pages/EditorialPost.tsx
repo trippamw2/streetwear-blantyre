@@ -128,7 +128,7 @@ const EditorialPost = () => {
 
         {/* Content */}
         <div className="max-w-3xl mx-auto px-4 sm:px-6 -mt-16 relative z-10">
-          <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12">
+          <div className="bg-white rounded-none shadow-xl p-8 sm:p-12">
             {/* Meta */}
             <div className="flex items-center gap-3 mb-6">
               {story.culture_pillar && (
@@ -143,7 +143,7 @@ const EditorialPost = () => {
             </div>
 
             {/* Title */}
-            <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-6 leading-tight">{story.title}</h1>
+            <h1 className=" font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-6 leading-tight">{story.title}</h1>
 
             {/* Author & Date */}
             <div className="flex items-center gap-4 pb-8 border-b border-gray-100 mb-8">
@@ -187,8 +187,8 @@ const EditorialPost = () => {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-            <h2 className="font-display font-bold text-2xl mb-8">Shop All</h2>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <h2 className=" font-bold text-2xl mb-8">Shop All</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {relatedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />

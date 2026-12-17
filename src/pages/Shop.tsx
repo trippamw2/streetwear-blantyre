@@ -393,9 +393,9 @@ const Shop = () => {
               onClick={() => setShowFilters(false)}
               aria-hidden="true"
             />
-            <div id="shop-filters" role="region" aria-label="Product filters" className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-gray-200 bg-white p-4 shadow-2xl sm:p-6 lg:static lg:z-20 lg:mb-6 lg:max-h-none lg:overflow-visible lg:rounded-2xl lg:bg-gray-50 lg:p-6 lg:shadow-sm lg:sticky lg:top-24">
+            <div id="shop-filters" role="region" aria-label="Product filters" className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-gray-200 bg-white p-4 shadow-2xl sm:p-6 lg:static lg:z-20 lg:mb-6 lg:max-h-none lg:overflow-visible lg:rounded-none lg:bg-gray-50 lg:p-6 lg:shadow-sm lg:sticky lg:top-24">
               <div className="mb-4 flex items-center justify-between lg:hidden">
-                <h2 className="font-display text-lg font-bold text-gray-900">Filters</h2>
+                <h2 className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900">Filters</h2>
                 <button
                   type="button"
                   onClick={() => setShowFilters(false)}

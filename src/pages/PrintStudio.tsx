@@ -40,7 +40,7 @@ const PrintStudio = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
         </div>
-        <div className="container relative py-14 sm:py-20">
+        <div className="container relative py-14 sm:py-12">
           <p className="sb-ui-label text-white/60">SB Print Studio</p>
           <h1 className="mt-3 max-w-3xl sb-editorial-title text-balance">
             Make the moment <span className="text-white/55">wearable.</span>

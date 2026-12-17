@@ -509,7 +509,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/35" />
           </div>
-          <div className="container relative py-14 sm:py-20">
+          <div className="container relative py-10 sm:py-14">
             {section.eyebrow && (
               <p className="sb-ui-label text-white/60">
                 {section.eyebrow}
@@ -554,8 +554,8 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
     case "page_intro":
       return (
         <section className="border-b border-gray-200 bg-gray-50">
-          <div className="container py-16 text-center sm:py-24">
-            <div className="mx-auto max-w-2xl space-y-5">
+          <div className="container py-10 text-center sm:py-14">
+            <div className="mx-auto max-w-2xl space-y-3">
               {section.eyebrow && (
                 <span className="sb-ui-label inline-block text-primary">
                   {section.eyebrow}
@@ -772,7 +772,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30 sm:from-black/80 sm:via-black/45 sm:to-black/20" />
           </div>
-          <div className="container relative py-14 sm:py-20">
+          <div className="container relative py-10 sm:py-14">
             {section.eyebrow && (
               <p className="sb-ui-label text-white/60">
                 {section.eyebrow}
@@ -792,7 +792,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
             {section.ctaLabel && section.ctaHref && (
               <SectionLink
                 href={section.ctaHref}
-                className="mt-8 sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
+                className="mt-6 sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
               >
                 {section.ctaLabel} <ArrowRight className="h-4 w-4" />
               </SectionLink>
@@ -810,7 +810,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
     case "final_cta":
       return (
         <section className="bg-[#0a0a0a] text-white">
-          <div className="container grid gap-8 py-12 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="container grid gap-6 py-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               {section.eyebrow && (
                 <p className="sb-ui-label text-white/50">

@@ -137,12 +137,12 @@ const Scan = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-md w-full bg-white rounded-3xl shadow-lg p-8 text-center"
+          className="max-w-md w-full bg-white rounded-none shadow-lg p-8 text-center"
         >
           <div className="h-20 w-20 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-6">
             <ShieldX className="h-10 w-10 text-red-600" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 mb-3">
+          <h1 className="sb-section-title text-gray-900 mb-3">
             Product Not Found
           </h1>
           <p className="text-gray-600 mb-6 leading-relaxed">
@@ -177,7 +177,7 @@ const Scan = () => {
       {/* Minimal header */}
       <div className="bg-gray-100 text-gray-900 py-4">
         <div className="max-w-lg mx-auto px-4 flex items-center justify-between">
-          <span className="font-display font-bold text-lg tracking-wide">STREETWEAR BLANTYRE</span>
+          <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg tracking-wide">STREETWEAR BLANTYRE</span>
           <span className="text-xs text-gray-900/50 uppercase tracking-widest">Product Scan</span>
         </div>
       </div>
@@ -200,7 +200,7 @@ const Scan = () => {
               transition={{ duration: 2, repeat: Infinity }}
             />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 mt-4 mb-2">
+          <h1 className="sb-section-title text-gray-900 mt-4 mb-2">
             Authentic SB Product
           </h1>
           <p className="text-sm text-gray-600">Verified and authenticated</p>
@@ -211,7 +211,7 @@ const Scan = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-3xl shadow-sm overflow-hidden mb-6"
+          className="bg-white rounded-none shadow-sm overflow-hidden mb-6"
         >
           {/* Product Image */}
           <div className="aspect-square bg-gray-100">
@@ -229,7 +229,7 @@ const Scan = () => {
           </div>
 
           <div className="p-6">
-            <h2 className="font-display text-xl font-bold text-gray-900 mb-1">
+            <h2 className="text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900 mb-1">
               {product.name}
             </h2>
             {product.brand && (
@@ -301,9 +301,9 @@ const Scan = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-3xl shadow-sm p-6 mb-6"
+            className="bg-white rounded-none shadow-sm p-6 mb-6"
           >
-            <h3 className="font-display text-lg font-bold text-gray-900 mb-3">About This Product</h3>
+            <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900 mb-3">About This Product</h3>
             <p className="text-sm text-gray-600 leading-relaxed">{product.benefit}</p>
           </motion.div>
         )}
@@ -317,21 +317,21 @@ const Scan = () => {
         >
           <Link
             to={`/product/${product.id}`}
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-900">View Full Product Details</span>
             <ExternalLink className="h-4 w-4 text-gray-600" />
           </Link>
           <button
             onClick={handleShare}
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-900">Share This Scan</span>
             <Share2 className="h-4 w-4 text-gray-600" />
           </button>
           <a
             href="https://wa.me/265884565963?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-600">Report Suspected Counterfeit</span>
             <AlertTriangle className="h-4 w-4 text-gray-600" />

@@ -58,7 +58,7 @@ const PrintSharedDesign = () => {
 
   if (loading) {
     return (
-      <div className="container flex min-h-[50vh] items-center justify-center py-20">
+      <div className="container flex min-h-[50vh] items-center justify-center py-14">
         <Loader2 className="h-7 w-7 animate-spin text-primary" />
       </div>
     );
@@ -66,9 +66,9 @@ const PrintSharedDesign = () => {
 
   if (missing || !payload) {
     return (
-      <div className="container max-w-xl py-20 text-center">
+      <div className="container max-w-xl py-14 text-center">
         <Share2 className="mx-auto h-8 w-8 text-gray-400" />
-        <h1 className="mt-4 font-display text-3xl font-extrabold">This design link is not available.</h1>
+        <h1 className="mt-3 sb-section-title text-[#141414]">This design link is not available.</h1>
         <p className="mt-3 text-sm text-gray-600">Ask the sender for a new link, or create your own SB Print Studio design.</p>
         <Button asChild variant="hero" className="mt-6">
           <Link to="/print-studio">Open Print Studio</Link>
@@ -87,9 +87,9 @@ const PrintSharedDesign = () => {
         description="A personalised SB Print Studio T-shirt design shared with you."
         path={`/print-studio/shared/${token}`}
       />
-      <div className="container max-w-4xl py-12 sm:py-16">
+      <div className="container max-w-4xl py-10 sm:py-14">
         <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">Shared with you</p>
-        <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h1 className="mt-2 sb-section-title text-[#141414]">
           {payload.designName || design?.name || "Your SB design"}
         </h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-600">
@@ -116,7 +116,7 @@ const PrintSharedDesign = () => {
           <div className="space-y-5">
             <div className="border border-black/[0.06] bg-white p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">Tee</p>
-              <p className="mt-2 font-display text-xl font-bold">{payload.style || "Standard"} · {payload.colour || "Black"} · {payload.size || "M"}</p>
+              <p className="mt-2 text-[16px] font-black uppercase tracking-[-0.01em] text-[#141414]">{payload.style || "Standard"} · {payload.colour || "Black"} · {payload.size || "M"}</p>
               <p className="mt-1 text-sm text-gray-600">Quantity: {payload.quantity || 1}</p>
               {payload.clothType && <p className="mt-1 text-sm text-gray-600">Cloth: {payload.clothType}</p>}
               {payload.printMethodName && <p className="mt-1 text-sm text-gray-600">Print method: {payload.printMethodName}</p>}

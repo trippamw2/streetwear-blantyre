@@ -126,14 +126,14 @@ const LookbookDetail = () => {
                   </Link>
                 )}
               </div>
-              <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-900 tracking-tight">{lookbook.title}</h1>
+              <h1 className=" font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-900 tracking-tight">{lookbook.title}</h1>
               {lookbook.description && <p className="text-gray-900/60 text-lg mt-3 max-w-xl">{lookbook.description}</p>}
             </div>
           </div>
         </div>
 
         {/* Items */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-10">
           {items.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-gray-600 text-lg">This collection is being curated.</p>
@@ -142,14 +142,14 @@ const LookbookDetail = () => {
           ) : (
             <div className="space-y-8">
               {items.map((item, index) => (
-                <div key={item.id} className="flex flex-col sm:flex-row gap-6 p-6 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                <div key={item.id} className="flex flex-col sm:flex-row gap-6 p-6 rounded-none border border-gray-100 hover:shadow-md transition-shadow">
                   {/* Product Image */}
-                  <div className="w-full sm:w-48 h-48 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+                  <div className="w-full sm:w-48 h-48  overflow-hidden bg-gray-100 shrink-0">
                     {item.products?.image ? (
                       <img src={item.products.image} alt={item.products.name} className="w-full h-full object-cover object-center bg-gray-100" loading="lazy" decoding="async" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-gray-600 font-display text-2xl font-bold">{index + 1}</span>
+                        <span className="text-gray-600 sb-section-title">{index + 1}</span>
                       </div>
                     )}
                   </div>
@@ -163,7 +163,7 @@ const LookbookDetail = () => {
                           <span className="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">{item.products.category}</span>
                         )}
                       </div>
-                      <h3 className="font-display font-bold text-xl mb-1">{item.products?.name || "Untitled"}</h3>
+                      <h3 className=" font-bold text-xl mb-1">{item.products?.name || "Untitled"}</h3>
                       {item.products?.price && (
                         <p className="text-gray-900 font-semibold text-lg">{formatMWK(item.products.price)}</p>
                       )}

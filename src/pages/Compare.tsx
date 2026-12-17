@@ -31,13 +31,13 @@ const Compare = () => {
   if (compareList.length === 0) {
     return (
       <div className="container py-12 text-center space-y-6">
-        <h1 className="font-display font-bold text-2xl mb-4">Compare Products</h1>
+        <h1 className=" font-bold text-2xl mb-4">Compare Products</h1>
         <p className="text-gray-600 mb-6">Nothing to compare yet.</p>
         
         {/* Kit upsell */}
-        <div className="max-w-md mx-auto bg-gradient-to-r from-gray-50 to-amber-50 rounded-2xl border border-gray-200 p-6">
+        <div className="max-w-md mx-auto bg-gradient-to-r from-gray-50 to-amber-50 rounded-none border border-gray-200 p-6">
           <Package className="h-10 w-10 text-gray-900 mx-auto mb-3" />
-          <h3 className="font-display font-bold text-lg mb-2">Compare Kits Instead</h3>
+          <h3 className=" font-bold text-lg mb-2">Compare Kits Instead</h3>
           <p className="text-sm text-gray-600 mb-4">Curated kits. Better value. One delivery.</p>
           <Link to="/combos">
             <Button className=" rounded-full">
@@ -61,7 +61,7 @@ const Compare = () => {
           <Link to="/shop" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
             <ArrowLeft className="h-4 w-4" /> Back
           </Link>
-          <h1 className="font-display font-bold text-2xl">Compare Components</h1>
+          <h1 className=" font-bold text-2xl">Compare Components</h1>
         </div>
         <Button variant="outline" onClick={clearCompare} className="text-red-500">
           Clear All
@@ -69,7 +69,7 @@ const Compare = () => {
       </div>
 
       {/* Kit upsell banner */}
-      <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-4 sm:p-5 mb-6 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-none p-4 sm:p-5 mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3 text-gray-900">
           <Package className="h-6 w-6" />
           <div>
@@ -87,7 +87,7 @@ const Compare = () => {
       {/* Mobile: Card Layout */}
       <div className="md:hidden space-y-4">
         {compareList.map((p) => (
-          <div key={p.id} className="bg-white rounded-xl border border-gray-200 p-4 relative">
+          <div key={p.id} className="bg-white  border border-gray-200 p-4 relative">
             <button
               onClick={() => removeFromCompare(p.id)}
               className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"

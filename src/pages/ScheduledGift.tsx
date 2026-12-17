@@ -124,12 +124,12 @@ const ScheduledGift = () => {
       />
 
       <section className="bg-white text-gray-900 overflow-hidden">
-        <div className="container relative py-20 sm:py-28 lg:py-36">
+        <div className="container relative py-12 sm:py-28 lg:py-36">
           <div className="relative max-w-2xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 border border-white/20 text-gray-900/70 text-xs font-semibold tracking-[0.15em] uppercase mb-6">
               <Calendar className="h-3.5 w-3.5" /> Scheduled Gift
             </span>
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight">
+            <h1 className=" font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight">
               SEND A PIECE.
               <br />
               <span className="text-primary">ON THEIR DAY.</span>
@@ -168,11 +168,11 @@ const ScheduledGift = () => {
       </section>
 
       {step === 1 && (
-        <section className="container py-16 sm:py-20">
+        <section className="container py-10 sm:py-12">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-10">
               <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-3">Step 1</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-gray-900">Pick a Streetwear Piece</h2>
+              <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Pick a Streetwear Piece</h2>
               <p className="text-gray-600 text-sm mt-2">Search by name or category to find the perfect gift.</p>
             </div>
 
@@ -195,7 +195,7 @@ const ScheduledGift = () => {
                     setSelectedProduct(product);
                     setStep(2);
                   }}
-                  className={`group relative p-3 rounded-xl border text-left transition-all duration-200 ${
+                  className={`group relative p-3  border text-left transition-all duration-200 ${
                     selectedProduct?.id === product.id
                       ? "border-gray-900 bg-gray-50 ring-2 ring-gray-900/10"
                       : "border-gray-100 hover:border-gray-200 hover:shadow-md"
@@ -218,14 +218,14 @@ const ScheduledGift = () => {
       )}
 
       {step === 2 && selectedProduct && (
-        <section className="container py-16 sm:py-20">
+        <section className="container py-10 sm:py-12">
           <div className="max-w-lg mx-auto">
             <div className="text-center mb-10">
               <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-3">Step 2</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-gray-900">Gift Details</h2>
+              <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Gift Details</h2>
             </div>
 
-            <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl mb-8">
+            <div className="flex items-center gap-4 p-4 bg-gray-50  mb-8">
               <img src={selectedProduct.image} alt={selectedProduct.name} className="h-16 w-16 rounded-lg object-cover object-center bg-gray-100 border border-gray-100" />
               <div className="flex-1 min-w-0">
                 <p className="text-[10px] text-gray-600 uppercase tracking-wider">{selectedProduct.category}</p>
@@ -303,14 +303,14 @@ const ScheduledGift = () => {
       )}
 
       {step === 3 && selectedProduct && (
-        <section className="container py-16 sm:py-20">
+        <section className="container py-10 sm:py-12">
           <div className="max-w-lg mx-auto">
             <div className="text-center mb-10">
               <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-3">Step 3</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-gray-900">Pay now</h2>
+              <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Pay now</h2>
             </div>
 
-            <div className="p-5 bg-gray-50 rounded-xl mb-6 space-y-3">
+            <div className="p-5 bg-gray-50  mb-6 space-y-3">
               <div className="flex items-center gap-3">
                 <img src={selectedProduct.image} alt={selectedProduct.name} className="h-12 w-12 rounded-lg object-cover object-center bg-gray-100 border border-gray-100" />
                 <div className="flex-1">
@@ -350,7 +350,7 @@ const ScheduledGift = () => {
               </div>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-xl p-4 mb-6">
+            <div className="bg-white border border-gray-200  p-4 mb-6">
               <div className="flex items-center gap-3 mb-2">
                 <CreditCard className="h-5 w-5 text-gray-900" />
                 <p className="font-semibold text-sm">Secure Online Payment</p>
@@ -382,7 +382,7 @@ const ScheduledGift = () => {
         </section>
       )}
 
-      <section className="bg-gray-50 py-12 sm:py-16">
+      <section className="bg-gray-50 py-12 sm:py-10">
         <div className="container">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-center">
             {[

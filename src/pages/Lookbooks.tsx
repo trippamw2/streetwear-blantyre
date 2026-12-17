@@ -57,17 +57,17 @@ const Lookbooks = () => {
 
       <div className="min-h-screen bg-white">
         <StorefrontHeader sections={sections} />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-12">
           {/* Loading */}
           {loading && (
-            <div className="flex justify-center py-20">
+            <div className="flex justify-center py-12">
               <div className="animate-spin h-8 w-8 border-3 border-gray-900 border-t-transparent rounded-full" />
             </div>
           )}
 
           {/* Empty State */}
           {!loading && lookbooks.length === 0 && (
-            <div className="text-center py-20">
+            <div className="text-center py-12">
               <p className="text-gray-600 text-lg">No lookbooks yet.</p>
               <p className="text-gray-600 text-sm mt-2">Collections are in the works. Stay tuned.</p>
             </div>
@@ -78,7 +78,7 @@ const Lookbooks = () => {
             <Link
               key={lb.id}
               to={`/lookbook/${lb.slug}`}
-              className="block mb-10 rounded-3xl overflow-hidden group"
+              className="block mb-10 rounded-none overflow-hidden group"
             >
               <div className="relative h-72 sm:h-96 bg-gray-100">
                 {lb.hero_image ? (
@@ -97,7 +97,7 @@ const Lookbooks = () => {
                     )}
                     <span className="text-gray-900/40 text-xs font-semibold uppercase tracking-wider">Featured</span>
                   </div>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-2 group-hover:text-gray-200 transition-colors">{lb.title}</h2>
+                  <h2 className=" font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-2 group-hover:text-gray-200 transition-colors">{lb.title}</h2>
                   {lb.description && <p className="text-gray-900/60 text-base max-w-xl">{lb.description}</p>}
                 </div>
               </div>
@@ -111,14 +111,14 @@ const Lookbooks = () => {
                 <Link
                   key={lb.id}
                   to={`/lookbook/${lb.slug}`}
-                  className="group rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300"
+                  className="group rounded-none border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300"
                 >
                   <div className="relative h-56 sm:h-64 bg-gray-100 overflow-hidden">
                     {lb.hero_image ? (
                       <img src={lb.hero_image} alt={lb.title} className="w-full h-full object-cover object-center bg-gray-100 group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                        <span className="text-gray-600 font-display text-4xl font-bold">{lb.title[0]}</span>
+                        <span className="text-gray-600  text-4xl font-bold">{lb.title[0]}</span>
                       </div>
                     )}
                     <div className="absolute top-3 right-3 flex gap-2">
@@ -135,7 +135,7 @@ const Lookbooks = () => {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display font-bold text-xl mb-2 group-hover:text-gray-700 transition-colors">{lb.title}</h3>
+                    <h3 className=" font-bold text-xl mb-2 group-hover:text-gray-700 transition-colors">{lb.title}</h3>
                     {lb.description && <p className="text-gray-600 text-sm line-clamp-2">{lb.description}</p>}
                   </div>
                 </Link>

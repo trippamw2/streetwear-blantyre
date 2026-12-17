@@ -94,12 +94,12 @@ const Verify = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-md w-full bg-white rounded-3xl shadow-lg p-8 text-center"
+          className="max-w-md w-full bg-white rounded-none shadow-lg p-8 text-center"
         >
           <div className="h-20 w-20 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-6">
             <ShieldX className="h-10 w-10 text-red-600" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 mb-3">
+          <h1 className="sb-section-title text-gray-900 mb-3">
             Authentication Failed
           </h1>
           <p className="text-gray-600 mb-6 leading-relaxed">
@@ -136,18 +136,18 @@ const Verify = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-md w-full bg-white rounded-3xl shadow-lg p-8 text-center"
+          className="max-w-md w-full bg-white rounded-none shadow-lg p-8 text-center"
         >
           <div className="h-20 w-20 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-6">
             <ShieldAlert className="h-10 w-10 text-yellow-600" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 mb-3">
+          <h1 className="sb-section-title text-gray-900 mb-3">
             Product Retired
           </h1>
           <p className="text-gray-600 mb-6 leading-relaxed">
             This SB product has been retired from our active collection.
           </p>
-          <div className="bg-gray-50 rounded-2xl p-4 mb-6">
+          <div className="bg-gray-50 rounded-none p-4 mb-6">
             <p className="text-sm text-gray-600 font-medium">{product.product_name}</p>
             <p className="text-xs text-gray-600 mt-1">Serial: {product.serial_number}</p>
           </div>
@@ -169,7 +169,7 @@ const Verify = () => {
       {/* Minimal header */}
       <div className="bg-gray-100 text-gray-900 py-4">
         <div className="max-w-lg mx-auto px-4 flex items-center justify-between">
-          <span className="font-display font-bold text-lg tracking-wide">STREETWEAR BLANTYRE</span>
+          <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-lg tracking-wide">STREETWEAR BLANTYRE</span>
           <span className="text-xs text-gray-900/50 uppercase tracking-widest">Verification</span>
         </div>
       </div>
@@ -192,7 +192,7 @@ const Verify = () => {
               transition={{ duration: 2, repeat: Infinity }}
             />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 mt-4 mb-2">
+          <h1 className="sb-section-title text-gray-900 mt-4 mb-2">
             Authentic SB Product
           </h1>
           <p className="text-sm text-gray-600">Verified and authenticated</p>
@@ -203,7 +203,7 @@ const Verify = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-3xl shadow-sm overflow-hidden mb-6"
+          className="bg-white rounded-none shadow-sm overflow-hidden mb-6"
         >
           {/* Product Image */}
           <div className="aspect-square bg-gray-100">
@@ -221,7 +221,7 @@ const Verify = () => {
           </div>
 
           <div className="p-6">
-            <h2 className="font-display text-xl font-bold text-gray-900 mb-1">
+            <h2 className="text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900 mb-1">
               {product.product_name}
             </h2>
             {product.collection && (
@@ -310,9 +310,9 @@ const Verify = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-3xl shadow-sm p-6 mb-6"
+            className="bg-white rounded-none shadow-sm p-6 mb-6"
           >
-            <h3 className="font-display text-lg font-bold text-gray-900 mb-3">Product Story</h3>
+            <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900 mb-3">Product Story</h3>
             <p className="text-sm text-gray-600 leading-relaxed">{product.product_story}</p>
           </motion.div>
         )}
@@ -323,9 +323,9 @@ const Verify = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white rounded-3xl shadow-sm p-6 mb-6"
+            className="bg-white rounded-none shadow-sm p-6 mb-6"
           >
-            <h3 className="font-display text-lg font-bold text-gray-900 mb-3">Care Guide</h3>
+            <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900 mb-3">Care Guide</h3>
             <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
               {product.care_instructions}
             </p>
@@ -338,9 +338,9 @@ const Verify = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white rounded-3xl shadow-sm p-6 mb-6"
+            className="bg-white rounded-none shadow-sm p-6 mb-6"
           >
-            <h3 className="font-display text-lg font-bold text-gray-900 mb-1">Register Your Product</h3>
+            <h3 className="text-[14px] font-bold uppercase tracking-[0.04em] text-gray-900 mb-1">Register Your Product</h3>
             <p className="text-sm text-gray-600 mb-4">Claim ownership of this authentic piece.</p>
             <div className="space-y-3">
               <input
@@ -348,19 +348,19 @@ const Verify = () => {
                 placeholder="Your name"
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900 transition-colors"
+                className="w-full px-4 py-3  border border-gray-200 text-sm focus:outline-none focus:border-gray-900 transition-colors"
               />
               <input
                 type="tel"
                 placeholder="Phone number (optional)"
                 value={ownerPhone}
                 onChange={(e) => setOwnerPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900 transition-colors"
+                className="w-full px-4 py-3  border border-gray-200 text-sm focus:outline-none focus:border-gray-900 transition-colors"
               />
               <button
                 onClick={handleRegister}
                 disabled={!ownerName.trim() || registering}
-                className="w-full py-3 bg-primary text-white rounded-xl font-medium text-sm hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 bg-primary text-white  font-medium text-sm hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 {registering ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -375,7 +375,7 @@ const Verify = () => {
 
         {/* Already Registered */}
         {(registered || product.registered_owner_name) && (
-          <div className="bg-green-50 rounded-3xl p-6 mb-6 text-center">
+          <div className="bg-green-50 rounded-none p-6 mb-6 text-center">
             <Heart className="h-6 w-6 text-green-600 mx-auto mb-2" />
             <p className="text-sm font-medium text-green-800">
               Registered to {product.registered_owner_name || ownerName}
@@ -392,21 +392,21 @@ const Verify = () => {
         >
           <Link
             to="/shop"
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-900">Explore More from This Collection</span>
             <ChevronRight className="h-4 w-4 text-gray-600" />
           </Link>
           <button
             onClick={handleShare}
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-900">Share This Verification</span>
             <Share2 className="h-4 w-4 text-gray-600" />
           </button>
           <a
             href="https://wa.me/265884565963?text=Hi%20SB%2C%20I%20want%20to%20report%20a%20suspected%20counterfeit%20item." target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-between w-full p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+            className="flex items-center justify-between w-full p-4 bg-white rounded-none shadow-sm hover:shadow-md transition-shadow"
           >
             <span className="text-sm font-medium text-gray-600">Report Suspected Counterfeit</span>
             <AlertTriangle className="h-4 w-4 text-gray-600" />

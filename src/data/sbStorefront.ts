@@ -296,7 +296,7 @@ const homeDefaults: SbStorefrontSection[] = [
       "Made For Malawi",
     ].map((label) => ({ label })),
   }),
-  section("home", "editorial-split", "editorial_split", 30, {
+  section("home", "editorial-split", "editorial_split", 50, {
     eyebrow: "The SB standard",
     heading: "Look sharp.",
     headingAccent: "Feel easy.",
@@ -321,7 +321,7 @@ const homeDefaults: SbStorefrontSection[] = [
       },
     ],
   }),
-  section("home", "category-grid", "category_grid", 40, {
+  section("home", "category-grid", "category_grid", 30, {
     eyebrow: "The wardrobe",
     heading: "Built for how you live.",
     ctaLabel: "Shop all",
@@ -357,7 +357,7 @@ const homeDefaults: SbStorefrontSection[] = [
       },
     ],
   }),
-  section("home", "product-grid", "product_grid", 50, {
+  section("home", "product-grid", "product_grid", 40, {
     eyebrow: "Selected for you",
     heading: "Popular now.",
     ctaLabel: "New arrivals",

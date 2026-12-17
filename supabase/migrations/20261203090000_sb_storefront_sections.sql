@@ -104,7 +104,7 @@ insert into public.sb_storefront_sections (
     'Our story', '/about', null, null,
     '/images/sb/blue-streetwear-squad.jpg', 'People wearing SB streetwear in Malawi', null, null,
     $json$[{"title":"Quality you can feel","copy":"Clean fits, comfortable fabrics, made to wear often."},{"title":"Simple to style","copy":"Tees, vests, shirts, and shorts that work together."},{"title":"Easy to get","copy":"Order on your phone and get delivery across Malawi."}]$json$::jsonb,
-    '{"imageSide":"left"}'::jsonb, 40, true
+    '{"imageSide":"left"}'::jsonb, 50, true
   ),
   (
     'home', 'product-grid', 'product_grid',
@@ -112,7 +112,7 @@ insert into public.sb_storefront_sections (
     'New arrivals', '/shop?sort=new', null, null,
     null, null, null, null,
     '[]'::jsonb,
-    '{"source":"featured","limit":8}'::jsonb, 50, true
+    '{"source":"featured","limit":8}'::jsonb, 40, true
   ),
   (
     'home', 'campaign-banner', 'campaign_banner',
@@ -137,7 +137,7 @@ insert into public.sb_storefront_sections (
   (
     'home', 'final-cta', 'final_cta',
     'SB Streetwear', 'Your next look', 'starts here.', null, null,
-    'Shop now', '/shop', 'WhatsApp us', 'https://wa.me/265982972977',
+    'Shop now', '/shop', 'WhatsApp us', 'https://wa.me/265884565963',
     null, null, null, null,
     '[]'::jsonb,
     '{}'::jsonb, 80, true

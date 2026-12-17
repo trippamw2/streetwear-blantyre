@@ -95,12 +95,12 @@ const Auth = () => {
   };
 
   return (
-    <div className="container max-w-md py-16">
+    <div className="container max-w-md py-10">
       <SEO {...defaultSEO.auth} />
-      <div className="rounded-3xl bg-card border border-gray-100 p-8 shadow-card">
+      <div className="rounded-none bg-card border border-gray-100 p-8 shadow-card">
         <div className="space-y-2 mb-6 text-center">
           <p className="text-sm font-semibold text-gradient uppercase tracking-widest">{mode === "signin" ? "Welcome back" : "Join SB"}</p>
-          <h1 className="font-display font-bold text-3xl">{mode === "signin" ? "Sign in" : "Create account"}</h1>
+          <h1 className=" font-bold text-3xl">{mode === "signin" ? "Sign in" : "Create account"}</h1>
           <p className="text-sm text-gray-600">{mode === "signin" ? "Sign in to checkout and track orders." : "Sign up to earn rewards on every purchase."}</p>
         </div>
 

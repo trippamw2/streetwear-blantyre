@@ -68,7 +68,7 @@ const Editorial = () => {
 
       <div className="min-h-screen bg-white">
         <StorefrontHeader sections={sections} />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-12">
           {/* Pillar Filters */}
           <div className="flex justify-center gap-2 mb-12 flex-wrap">
             {PILLARS.map((p) => (
@@ -88,14 +88,14 @@ const Editorial = () => {
 
           {/* Loading */}
           {loading && (
-            <div className="flex justify-center py-20">
+            <div className="flex justify-center py-12">
               <div className="animate-spin h-8 w-8 border-3 border-white border-t-transparent rounded-full" />
             </div>
           )}
 
           {/* Empty State */}
           {!loading && filtered.length === 0 && (
-            <div className="text-center py-20">
+            <div className="text-center py-12">
               <p className="text-gray-600 text-lg">No stories yet{filter !== "all" ? ` in ${filter} culture` : ""}.</p>
               <p className="mt-2 text-sm italic text-gray-600">New stories are on the way. Check back soon.</p>
             </div>
@@ -106,7 +106,7 @@ const Editorial = () => {
             <Link
               key={story.id}
               to={`/editorial/${story.slug}`}
-              className="block mb-12 rounded-3xl overflow-hidden group"
+              className="block mb-12 rounded-none overflow-hidden group"
             >
               <div className="relative h-72 sm:h-96 bg-gray-100">
                 {story.hero_image ? (
@@ -124,7 +124,7 @@ const Editorial = () => {
                     )}
                     <span className="text-gray-900/60 text-xs font-semibold uppercase tracking-wider">Featured</span>
                   </div>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-3 group-hover:text-gray-200 transition-colors">{story.title}</h2>
+                  <h2 className=" font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-3 group-hover:text-gray-200 transition-colors">{story.title}</h2>
                   {story.excerpt && <p className="text-gray-900/70 text-base sm:text-lg max-w-2xl">{story.excerpt}</p>}
                   <div className="flex items-center gap-4 mt-4 text-gray-900/50 text-sm">
                     <span>{story.author_name}</span>
@@ -143,14 +143,14 @@ const Editorial = () => {
                 <Link
                   key={story.id}
                   to={`/editorial/${story.slug}`}
-                  className="group rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 bg-gray-100"
+                  className="group rounded-none border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 bg-gray-100"
                 >
                   <div className="relative h-48 bg-gray-100 overflow-hidden">
                     {story.hero_image ? (
                       <img src={story.hero_image} alt={story.title} className="w-full h-full object-cover object-center bg-gray-100 group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center">
-                        <span className="text-gray-900/20 font-display text-3xl font-bold">{story.title[0]}</span>
+                        <span className="text-gray-900/20 sb-section-title">{story.title[0]}</span>
                       </div>
                     )}
                     {story.culture_pillar && (
@@ -160,7 +160,7 @@ const Editorial = () => {
                     )}
                   </div>
                   <div className="p-5">
-                    <h3 className="font-display font-bold text-lg mb-2 text-gray-900 group-hover:text-gray-200 transition-colors">{story.title}</h3>
+                    <h3 className=" font-bold text-lg mb-2 text-gray-900 group-hover:text-gray-200 transition-colors">{story.title}</h3>
                     {story.excerpt && <p className="text-gray-600 text-sm line-clamp-2 mb-3">{story.excerpt}</p>}
                     <div className="flex items-center gap-3 text-gray-600 text-xs">
                       <span>{story.author_name}</span>

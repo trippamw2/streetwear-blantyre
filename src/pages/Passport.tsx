@@ -44,7 +44,7 @@ const Passport = () => {
       <div className="min-h-screen bg-white flex items-center justify-center p-4">
         <div className="text-center">
           <Shield className="h-12 w-12 text-gray-900/20 mx-auto mb-4" />
-          <h1 className="font-display text-xl font-bold text-gray-900 mb-2">Passport Not Found</h1>
+          <h1 className="text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900 mb-2">Passport Not Found</h1>
           <p className="text-gray-900/40 text-sm">This product does not have a valid digital passport.</p>
           <Link to="/" className="mt-6 inline-block text-sm text-gray-900/60 hover:text-gray-900 transition-colors">
             Return to SB
@@ -84,7 +84,7 @@ const Passport = () => {
             <Shield className="h-3.5 w-3.5" />
             <span>Digital Product Passport</span>
           </div>
-          <h1 className="font-display text-3xl font-bold mb-2">{product.product_name}</h1>
+          <h1 className="sb-section-title mb-2">{product.product_name}</h1>
           {product.collection && (
             <span className="inline-block px-3 py-1 bg-gray-200 backdrop-blur-sm text-gray-900/80 text-xs font-medium rounded-full">
               {product.collection}
@@ -99,7 +99,7 @@ const Passport = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
         >
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs text-gray-900/40 uppercase tracking-widest">Passport Details</span>
@@ -131,7 +131,7 @@ const Passport = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
         >
           <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-4">Product Details</h3>
           <div className="grid grid-cols-2 gap-4">
@@ -149,7 +149,7 @@ const Passport = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
         >
           <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-4">Manufacturing</h3>
           <div className="space-y-3">
@@ -168,7 +168,7 @@ const Passport = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
           >
             <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-3">Product Story</h3>
             <p className="text-sm text-gray-900/70 leading-relaxed">{product.product_story}</p>
@@ -181,7 +181,7 @@ const Passport = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
           >
             <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-3">Care Guide</h3>
             <p className="text-sm text-gray-900/70 leading-relaxed whitespace-pre-line">{product.care_instructions}</p>
@@ -194,7 +194,7 @@ const Passport = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55 }}
-            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+            className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
           >
             <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-3">Registered Owner</h3>
             <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ const Passport = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-3xl p-6"
+          className="bg-gray-100 backdrop-blur-sm border border-gray-200 rounded-none p-6"
         >
           <h3 className="text-xs text-gray-900/40 uppercase tracking-widest mb-3">Authentication</h3>
           <div className="grid grid-cols-3 gap-4 text-center">
@@ -250,14 +250,14 @@ const Passport = () => {
         >
           <button
             onClick={handleShare}
-            className="flex items-center justify-between w-full p-4 bg-gray-100 border border-gray-200 rounded-2xl hover:bg-gray-200 transition-colors"
+            className="flex items-center justify-between w-full p-4 bg-gray-100 border border-gray-200 rounded-none hover:bg-gray-200 transition-colors"
           >
             <span className="text-sm text-gray-900/80">Share This Passport</span>
             <Share2 className="h-4 w-4 text-gray-900/40" />
           </button>
           <Link
             to="/shop"
-            className="flex items-center justify-between w-full p-4 bg-gray-100 border border-gray-200 rounded-2xl hover:bg-gray-200 transition-colors"
+            className="flex items-center justify-between w-full p-4 bg-gray-100 border border-gray-200 rounded-none hover:bg-gray-200 transition-colors"
           >
             <span className="text-sm text-gray-900/80">Explore Collection</span>
             <ChevronRight className="h-4 w-4 text-gray-900/40" />
@@ -294,7 +294,7 @@ const DetailCard = ({ icon, label, value }: {
   label: string;
   value: string;
 }) => (
-  <div className="bg-gray-100 rounded-xl p-3">
+  <div className="bg-gray-100  p-3">
     <div className="flex items-center gap-1.5 text-gray-900/40 mb-1">{icon}<span className="text-[10px] uppercase tracking-wider">{label}</span></div>
     <p className="text-sm text-gray-900/80 font-medium">{value}</p>
   </div>

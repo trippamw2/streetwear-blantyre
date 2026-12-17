@@ -1,4 +1,4 @@
-ï»¿import { useEffect, useMemo, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -367,7 +367,7 @@ const PrintDesignDetail = () => {
     add(
       {
         productKey: key,
-        name: `SB Print Studio Â· ${design.name}`,
+        name: `SB Print Studio · ${design.name}`,
         price: averageUnit,
         image: "/images/sb/hero-campaign.jpg",
         lineTotalMwk: lineTotal,
@@ -581,7 +581,7 @@ const PrintDesignDetail = () => {
 
   if (loading || reorderLoading) {
     return (
-      <div className="container py-24 text-center">
+      <div className="container py-14 text-center">
         <Loader2 className="mx-auto h-7 w-7 animate-spin text-primary" />
         <p className="mt-4 text-sm text-gray-500">Loading your design...</p>
       </div>
@@ -670,7 +670,7 @@ const PrintDesignDetail = () => {
 
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-              {moment?.label || design.momentKey} Â· SB Print Studio
+              {moment?.label || design.momentKey} · SB Print Studio
             </p>
             <h1 className="mt-3 sb-editorial-title">
               {design.name}
@@ -680,7 +680,7 @@ const PrintDesignDetail = () => {
             </p>
 
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
-              <span className="font-display text-3xl font-extrabold">{formatMWK(unitPricing.discounted)}</span>
+              <span className="sb-section-title">{formatMWK(unitPricing.discounted)}</span>
               <span className="text-sm text-gray-500">per tee</span>
               {unitPricing.discount > 0 && (
                 <span className="bg-emerald-50 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700">
@@ -838,15 +838,15 @@ const PrintDesignDetail = () => {
                           </div>
                           <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{method.description}</p>
                           <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
-                            {method.clothTypes.length > 0 ? method.clothTypes.join(" Â· ") : "All cloth types"}
-                            {method.productionDaysExtra > 0 ? ` Â· +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
+                            {method.clothTypes.length > 0 ? method.clothTypes.join(" · ") : "All cloth types"}
+                            {method.productionDaysExtra > 0 ? ` · +${method.productionDaysExtra} day${method.productionDaysExtra === 1 ? "" : "s"}` : ""}
                           </p>
                         </button>
                       );
                     })}
                     {compatibleMethods.length === 0 && (
                       <div className="border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
-                        Weâ€™ll confirm the best print method on WhatsApp before production.
+                        We’ll confirm the best print method on WhatsApp before production.
                       </div>
                     )}
                   </div>
@@ -870,7 +870,7 @@ const PrintDesignDetail = () => {
                     <Label className="text-xs font-semibold">Print area</Label>
                     <select className={selectClass} value={printArea} onChange={(event) => setPrintArea(event.target.value)}>
                       {PRINT_AREAS.map((area) => (
-                        <option key={area.key} value={area.key}>{area.label} Â· {area.widthIn} x {area.heightIn} in</option>
+                        <option key={area.key} value={area.key}>{area.label} · {area.widthIn} x {area.heightIn} in</option>
                       ))}
                     </select>
                     <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{activePrintArea.description}</p>
@@ -884,7 +884,7 @@ const PrintDesignDetail = () => {
                           <p className="truncate text-sm font-semibold">{artworkName || "Your artwork"}</p>
                           {artworkDimensions && (
                             <p className="mt-1 text-[11px] text-gray-500">
-                              {artworkDimensions.width} Ãƒâ€” {artworkDimensions.height}px Â· about {artworkDpi} DPI at {activePrintArea.label} size
+                              {artworkDimensions.width} Ã— {artworkDimensions.height}px · about {artworkDpi} DPI at {activePrintArea.label} size
                             </p>
                           )}
                           <span className={cn(
@@ -1060,7 +1060,7 @@ Final print file is confirmed on WhatsApp before production. Delivery is calcula
                   <span>
                     <span className="block text-sm font-semibold">Rush production</span>
                     <span className="mt-1 block text-xs text-gray-500">
-                      {formatMWK(pricing.rushFeeMwk)} Â· move ahead of the queue
+                      {formatMWK(pricing.rushFeeMwk)} · move ahead of the queue
                     </span>
                   </span>
                 </button>
@@ -1088,19 +1088,19 @@ Final print file is confirmed on WhatsApp before production. Delivery is calcula
                   </div>
                   {unitPricing.methodSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedMethod?.name || "Print method"} Â· Â· {effectiveQuantity} x {formatMWK(unitPricing.methodSurcharge)}</span>
+                      <span>{selectedMethod?.name || "Print method"} · · {effectiveQuantity} x {formatMWK(unitPricing.methodSurcharge)}</span>
                       <span>{formatMWK(unitPricing.methodSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.garmentSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>{selectedGarment.name} Â· Â· {effectiveQuantity} x {formatMWK(unitPricing.garmentSurcharge)}</span>
+                      <span>{selectedGarment.name} · · {effectiveQuantity} x {formatMWK(unitPricing.garmentSurcharge)}</span>
                       <span>{formatMWK(unitPricing.garmentSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
                   {unitPricing.artworkSurcharge > 0 && (
                     <div className="flex justify-between text-gray-600">
-                      <span>Artwork handling Â· Â· {effectiveQuantity} x {formatMWK(unitPricing.artworkSurcharge)}</span>
+                      <span>Artwork handling · · {effectiveQuantity} x {formatMWK(unitPricing.artworkSurcharge)}</span>
                       <span>{formatMWK(unitPricing.artworkSurcharge * effectiveQuantity)}</span>
                     </div>
                   )}
@@ -1116,7 +1116,7 @@ Final print file is confirmed on WhatsApp before production. Delivery is calcula
                       <span>{formatMWK(pricing.rushFeeMwk)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between border-t border-black/[0.08] pt-3 font-display text-lg font-extrabold">
+                  <div className="flex justify-between border-t border-black/[0.08] pt-3  text-lg font-extrabold">
                     <span>Total</span>
                     <span>{formatMWK(lineTotal)}</span>
                   </div>
@@ -1174,8 +1174,8 @@ Final print file is confirmed on WhatsApp before production. Delivery is calcula
         <div className="mx-auto flex max-w-[560px] items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">Total</p>
-            <p className="truncate font-display text-lg font-extrabold leading-tight">{formatMWK(lineTotal)}</p>
-            <p className="text-[10px] text-gray-500">{effectiveQuantity} item{effectiveQuantity === 1 ? "" : "s"}{rush ? " Ã¢â‚¬Â¢ rush" : ""}</p>
+            <p className="truncate  text-lg font-extrabold leading-tight">{formatMWK(lineTotal)}</p>
+            <p className="text-[10px] text-gray-500">{effectiveQuantity} item{effectiveQuantity === 1 ? "" : "s"}{rush ? " â€¢ rush" : ""}</p>
           </div>
           <Button type="button" variant="hero" size="lg" className="h-12 shrink-0 px-5" onClick={() => handleAdd()}>
             <ShoppingBag className="h-4 w-4" /> Add to bag

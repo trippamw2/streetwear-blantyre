@@ -13,16 +13,16 @@ interface StorefrontTrustStripProps {
 }
 
 export const StorefrontTrustStrip = ({ compact = false }: StorefrontTrustStripProps) => (
-  <section className="border-y border-gray-200 bg-gray-50">
-    <div className={`container grid gap-3 ${compact ? "grid-cols-2 py-4 sm:grid-cols-4" : "grid-cols-2 py-6 sm:gap-4 lg:grid-cols-4 sm:py-8"}`}>
+  <section className="border-y border-black/10 bg-[#f6f6f4]">
+    <div className={`container grid gap-3 ${compact ? "grid-cols-2 py-4 sm:grid-cols-4" : "grid-cols-2 py-5 sm:gap-4 lg:grid-cols-4 sm:py-6"}`}>
       {items.map(({ icon: Icon, title, description }) => (
         <div key={title} className={`flex ${compact ? "items-center gap-2" : "items-start gap-3"}`}>
-          <div className={`flex shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ${compact ? "h-8 w-8" : "mt-0.5 h-10 w-10"}`}>
-            <Icon className={compact ? "h-4 w-4" : "h-5 w-5"} />
+          <div className={`flex shrink-0 items-center justify-center bg-white border border-black/10 text-primary ${compact ? "h-8 w-8" : "mt-0.5 h-9 w-9"}`}>
+            <Icon className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
           </div>
           <div className="min-w-0">
-            <p className={`font-semibold text-gray-900 ${compact ? "text-xs leading-tight" : "text-sm"}`}>{title}</p>
-            <p className={`text-gray-600 ${compact ? "mt-0.5 text-[11px] leading-snug" : "mt-1 text-xs leading-relaxed sm:text-sm"}`}>{description}</p>
+            <p className={`font-bold uppercase tracking-[0.08em] text-gray-900 ${compact ? "text-[10px] leading-tight" : "text-[11px]"}`}>{title}</p>
+            <p className={`text-gray-600 ${compact ? "mt-0.5 text-[10px] leading-snug" : "mt-1 text-[11px] leading-relaxed"}`}>{description}</p>
           </div>
         </div>
       ))}

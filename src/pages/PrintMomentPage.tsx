@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -64,13 +64,13 @@ const PrintMomentPage = () => {
           <img src={heroImage} alt="" className="h-full w-full object-cover object-center opacity-40" loading="eager" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/30" />
         </div>
-        <div className="container relative py-16 sm:py-24">
+        <div className="container relative py-12 sm:py-10">
           <Link to="/print-studio" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" /> Print Studio
           </Link>
           <div className="mt-8 max-w-3xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">{heroEyebrow}</p>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">{pageHeadline}</h1>
+            <h1 className="mt-3 sb-editorial-title text-white">{pageHeadline}</h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
               {isAllDesigns
                 ? "Pick a moment, choose a design, and personalise it with the names, dates, or message that make it yours."
@@ -88,11 +88,11 @@ const PrintMomentPage = () => {
         </div>
       </section>
 
-      <section id="designs" className="container scroll-mt-24 py-14 sm:py-20">
+      <section id="designs" className="container scroll-mt-24 py-10 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">{isAllDesigns ? "All designs" : `${moment!.label} collection`}</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Start with a design. Make it yours.</h2>
+            <h2 className="mt-2 sb-section-title text-[#0a0a0a]">Start with a design. Make it yours.</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-gray-600">
             {loading ? "Loading designs..." : `${filtered.length} design${filtered.length === 1 ? "" : "s"} ready to personalise.`}
@@ -129,7 +129,7 @@ const PrintMomentPage = () => {
         ) : filtered.length === 0 ? (
           <div className="mt-10 border border-black/[0.06] bg-white p-10 text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-primary">No match</p>
-            <p className="mt-4 font-display text-2xl font-bold">No designs found.</p>
+            <p className="mt-3 text-[16px] font-black uppercase tracking-[-0.01em]">No designs found.</p>
             <p className="mt-2 text-sm text-gray-600">Try a different search, moment, or ask SB for a custom design.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button variant="outline" onClick={() => { setSearch(""); setActiveMoment("all"); }}>Clear filters</Button>
@@ -145,7 +145,7 @@ const PrintMomentPage = () => {
         )}
       </section>
 
-      <section className="border-t border-black/[0.06] bg-[#f6f6f4] py-14 sm:py-20">
+      <section className="border-t border-black/[0.06] bg-[#f6f6f4] py-10 sm:py-14">
         <div className="container">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">More moments</p>
           <div className="mt-6 flex flex-wrap gap-2">

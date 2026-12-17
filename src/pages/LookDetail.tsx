@@ -38,7 +38,7 @@ const LookDetail = () => {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-900 border-t-transparent" />
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-gray-900 border-t-transparent" />
       </div>
     );
   }
@@ -50,9 +50,9 @@ const LookDetail = () => {
           title="Look Not Found | SB"
           description="We couldn't find that look. Explore current SB looks and shoppable edits instead."
         />
-        <div className="container flex min-h-[65vh] flex-col items-center justify-center py-20 text-center">
+        <div className="container flex min-h-[65vh] flex-col items-center justify-center py-14 text-center">
           <p className="eyebrow mb-3 text-primary">404 · Look</p>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
+          <h1 className="sb-section-title text-gray-950">
             We couldn&apos;t find that look
           </h1>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-gray-600">
@@ -92,7 +92,7 @@ const LookDetail = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
         </div>
 
-        <div className="container relative py-20 sm:py-28">
+        <div className="container relative py-10 sm:py-14">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">
             <Link to="/" className="hover:text-white">Home</Link>
             <span>/</span>
@@ -103,24 +103,24 @@ const LookDetail = () => {
 
           <div className="mt-12 max-w-2xl">
             <p className="eyebrow mb-3 text-white/70">Shoppable look</p>
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="sb-editorial-title text-white">
               {look.title}
             </h1>
             {look.subtitle && <p className="mt-4 text-base font-medium text-white/85 sm:text-lg">{look.subtitle}</p>}
             {look.description && (
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">{look.description}</p>
             )}
-            <span className="mt-7 inline-flex rounded-full border border-white/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/85">
+            <span className="mt-5 inline-flex border border-white/35 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/85">
               {items.length} {items.length === 1 ? "shoppable piece" : "shoppable pieces"}
             </span>
           </div>
         </div>
       </section>
 
-      <section className="container py-14 sm:py-20">
+      <section className="container py-10 sm:py-14">
         <div className="mb-8">
           <p className="eyebrow mb-2 text-primary">The edit</p>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+          <h2 className="mt-2 sb-section-title text-gray-950">
             Shop this look
           </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-gray-600">
@@ -129,8 +129,8 @@ const LookDetail = () => {
         </div>
 
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 px-6 py-14 text-center">
-            <p className="font-display text-xl font-extrabold uppercase text-gray-900">
+          <div className="border border-black/10 bg-[#f6f6f4] px-6 py-10 text-center">
+            <p className="text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900">
               This look is still being styled
             </p>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-gray-600">
@@ -170,7 +170,7 @@ const LookDetail = () => {
               return (
                 <article
                   key={item.id}
-                  className="grid gap-5 rounded-2xl border border-gray-200 bg-white p-4 transition-shadow duration-300 hover:shadow-lg sm:grid-cols-[180px_1fr] sm:p-5"
+                  className="grid gap-4 border border-black/10 bg-white p-4 sm:grid-cols-[180px_1fr]"
                 >
                   <Link
                     to={`/product/${item.productId}`}
@@ -185,7 +185,7 @@ const LookDetail = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-                        <span className="font-display text-3xl font-extrabold uppercase tracking-[0.2em] text-primary/30">
+                        <span className="text-[24px] font-black uppercase tracking-[0.12em] text-primary/30">
                           LOOK
                         </span>
                       </div>
@@ -207,7 +207,7 @@ const LookDetail = () => {
                       )}
                     </div>
 
-                    <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-gray-950">
+                    <h3 className="mt-2 text-[16px] font-black uppercase tracking-[-0.01em] text-gray-950">
                       <Link to={`/product/${item.productId}`} className="transition-colors hover:text-primary">
                         {product?.name || "Piece coming soon"}
                       </Link>
@@ -245,11 +245,11 @@ const LookDetail = () => {
       </section>
 
       {morePieces.length > 0 && (
-        <section className="border-t border-gray-200 bg-gray-50 py-14 sm:py-20">
+        <section className="border-t border-gray-200 bg-gray-50 py-10 sm:py-14">
           <div className="container">
             <div className="mb-8">
               <p className="eyebrow mb-2 text-primary">Keep building</p>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+              <h2 className="mt-2 sb-section-title text-gray-950">
                 More pieces to explore
               </h2>
             </div>

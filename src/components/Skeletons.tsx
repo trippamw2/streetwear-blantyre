@@ -12,7 +12,7 @@ const Shimmer = ({ className }: { className?: string }) => (
 
 /* ─── ProductCard skeleton (matches ProductCard layout) ─── */
 export const ProductCardSkeleton = () => (
-  <div className="rounded-xl sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+  <div className=" sm:rounded-none bg-white border border-gray-100 overflow-hidden">
     {/* Image area */}
     <Shimmer className="aspect-[4/3] w-full rounded-none" />
     {/* Content */}
@@ -35,7 +35,7 @@ export const ProductCardSkeleton = () => (
 
 /* ─── KitCard skeleton (matches KitCard layout) ─── */
 export const KitCardSkeleton = ({ compact = false }: { compact?: boolean }) => (
-  <div className="rounded-xl sm:rounded-2xl bg-white border border-gray-100 overflow-hidden">
+  <div className=" sm:rounded-none bg-white border border-gray-100 overflow-hidden">
     <Shimmer className={`w-full rounded-none ${compact ? "aspect-[4/3] max-h-[240px]" : "aspect-[4/3] max-h-[320px]"}`} />
     <div className="p-4 sm:p-5 space-y-3">
       <Shimmer className="h-4 w-20" />
@@ -83,10 +83,10 @@ export const ProductDetailSkeleton = () => (
     <Shimmer className="h-4 w-24" />
     <div className="grid lg:grid-cols-2 gap-8">
       <div className="space-y-4">
-        <Shimmer className="aspect-square w-full rounded-2xl" />
+        <Shimmer className="aspect-square w-full rounded-none" />
         <div className="flex gap-3">
           {[1, 2, 3].map((i) => (
-            <Shimmer key={i} className="w-20 h-20 rounded-xl" />
+            <Shimmer key={i} className="w-20 h-20 " />
           ))}
         </div>
       </div>

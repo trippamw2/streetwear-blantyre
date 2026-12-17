@@ -153,7 +153,7 @@ const GiftTrack = () => {
           <div className="h-16 w-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
             <Gift className="h-8 w-8 text-gray-600" />
           </div>
-          <h1 className="font-display font-extrabold text-2xl text-gray-900 mb-2">Gift Not Found</h1>
+          <h1 className=" font-extrabold text-2xl text-gray-900 mb-2">Gift Not Found</h1>
           <p className="text-gray-600 text-sm">{error || "This tracking link is invalid or has expired."}</p>
           <Button asChild className="mt-6  rounded-full px-6">
             <a href="/">Back to Home</a>
@@ -176,12 +176,12 @@ const GiftTrack = () => {
       />
 
       <section className="bg-white text-gray-900">
-        <div className="container py-16 sm:py-20">
+        <div className="container py-10 sm:py-12">
           <div className="max-w-2xl mx-auto text-center">
             <div className="h-16 w-16 rounded-full bg-gray-200 flex items-center justify-center mx-auto mb-6">
               <Gift className="h-8 w-8 text-gray-900" />
             </div>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-3">
+            <h1 className=" font-extrabold text-3xl sm:text-4xl leading-tight mb-3">
               YOU'VE RECEIVED A GIFT.
             </h1>
             <p className="text-gray-600 text-base sm:text-lg">
@@ -191,10 +191,10 @@ const GiftTrack = () => {
         </div>
       </section>
 
-      <section className="container py-12 sm:py-16">
+      <section className="container py-12 sm:py-10">
         <div className="max-w-2xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <div className="p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div className="p-5 bg-white  border border-gray-100 shadow-sm">
               <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.15em] mb-3">Gift Details</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -224,7 +224,7 @@ const GiftTrack = () => {
               </div>
             </div>
 
-            <div className="p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <div className="p-5 bg-white  border border-gray-100 shadow-sm">
               <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.15em] mb-3">Item</p>
               {gift.gift_items?.map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
@@ -239,7 +239,7 @@ const GiftTrack = () => {
           </div>
 
           {gift.gift_message && (
-            <div className="p-5 bg-gray-50 rounded-xl mb-10 border border-gray-100">
+            <div className="p-5 bg-gray-50  mb-10 border border-gray-100">
               <div className="flex items-start gap-3">
                 <MessageCircle className="h-5 w-5 text-gray-600 mt-0.5 shrink-0" />
                 <div>
@@ -251,7 +251,7 @@ const GiftTrack = () => {
           )}
 
           <div className="mb-10">
-            <h2 className="font-display font-extrabold text-xl text-gray-900 mb-6">Tracking Progress</h2>
+            <h2 className=" font-extrabold text-xl text-gray-900 mb-6">Tracking Progress</h2>
             <div className="relative">
               <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-200" />
               <div className="space-y-6">
@@ -295,8 +295,8 @@ const GiftTrack = () => {
           </div>
 
           {gift.status === "delivered" && !gift.review_submitted && !reviewSubmitted && (
-            <div className="p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
-              <h3 className="font-display font-extrabold text-lg text-gray-900 mb-4">How Was Your Gift?</h3>
+            <div className="p-5 bg-white  border border-gray-100 shadow-sm">
+              <h3 className=" font-extrabold text-lg text-gray-900 mb-4">How Was Your Gift?</h3>
               <div className="space-y-4">
                 <div>
                   <Label className="text-sm font-medium text-gray-700">Rating</Label>
@@ -334,7 +334,7 @@ const GiftTrack = () => {
           )}
 
           {(gift.review_submitted || reviewSubmitted) && (
-            <div className="p-5 bg-gray-50 rounded-xl border border-gray-100 text-center">
+            <div className="p-5 bg-gray-50  border border-gray-100 text-center">
               <p className="text-sm text-gray-600">Thank you for your review!</p>
             </div>
           )}

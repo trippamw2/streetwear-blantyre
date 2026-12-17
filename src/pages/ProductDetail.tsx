@@ -1,4 +1,4 @@
-ï»¿import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { formatMWK, getBrandName, getCategoryLabel, getKitPrice, getKitRealSaving } from "@/data/products";
 import { SEO } from "@/components/SEO";
@@ -372,7 +372,7 @@ const ProductDetail = () => {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <motion.div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 sm:aspect-[3/4] lg:aspect-square">
+            <motion.div className="relative aspect-[4/5] w-full overflow-hidden rounded-none border border-gray-200 bg-gray-100 sm:aspect-[3/4] lg:aspect-square">
               {selectedImageSrc ? (
                 <img
                   src={selectedImageSrc}
@@ -385,7 +385,7 @@ const ProductDetail = () => {
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-gray-100 to-gray-200 px-4 text-center">
-                  <span className="font-display text-4xl font-extrabold tracking-[0.2em] text-primary/20">
+                  <span className="sb-editorial-title tracking-[0.2em] text-primary/20">
                     SB
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500">
@@ -433,30 +433,30 @@ const ProductDetail = () => {
                     initial={{ y: 100 }}
                     animate={{ y: 0 }}
                     exit={{ y: 100 }}
-                    className="w-full max-w-md rounded-t-3xl border border-gray-200 bg-white p-6 sm:rounded-3xl"
+                    className="w-full max-w-md rounded-t-3xl border border-gray-200 bg-white p-6 sm:rounded-none"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <h3 className="mb-4 font-display text-xl font-bold text-gray-900">
+                    <h3 className="mb-4 text-[16px] font-black uppercase tracking-[-0.01em] text-gray-900">
                       Share This Piece
                     </h3>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                       <button
                         onClick={() => handleShare("whatsapp")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-none bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <MessageCircle className="h-7 w-7 text-green-600" />
                         <span className="text-[11px] font-medium text-gray-700">WhatsApp</span>
                       </button>
                       <button
                         onClick={() => handleShare("facebook")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-none bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <Facebook className="h-7 w-7 text-blue-700" />
                         <span className="text-[11px] font-medium text-gray-700">Facebook</span>
                       </button>
                       <button
                         onClick={() => handleShare("twitter")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-none bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <svg
                           className="h-7 w-7 text-gray-900"
@@ -469,7 +469,7 @@ const ProductDetail = () => {
                       </button>
                       <button
                         onClick={() => handleShare("copy")}
-                        className="flex flex-col items-center gap-2 rounded-2xl bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
+                        className="flex flex-col items-center gap-2 rounded-none bg-gray-100 p-3 sm:p-4 transition-colors hover:bg-gray-200"
                       >
                         <Link2 className="h-7 w-7 text-gray-600" />
                         <span className="text-[11px] font-medium text-gray-700">Copy</span>
@@ -495,7 +495,7 @@ const ProductDetail = () => {
                   key={i}
                   onClick={() => setSelectedImage(i)}
                   title={galleryLabels[i] || `Photo ${i + 1}`}
-                  className={`relative h-20 w-20 overflow-hidden rounded-xl border-2 transition-all ${
+                  className={`relative h-20 w-20 overflow-hidden  border-2 transition-all ${
                     selectedImage === i
                       ? "border-primary"
                       : "border-transparent opacity-60 hover:opacity-100"
@@ -568,7 +568,7 @@ const ProductDetail = () => {
               )}
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-700">
+            <div className="rounded-none border border-gray-200 bg-white p-4 text-sm text-gray-700">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gray-900">What to know</p>
               <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
                 <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide"}</p>
@@ -595,7 +595,7 @@ const ProductDetail = () => {
             </div>
 
             {(product.reward_points ?? 0) > 0 && (
-              <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2">
+              <div className="flex items-center gap-2  border border-amber-200 bg-amber-50 px-3 py-2">
                 <Zap className="h-4 w-4 text-amber-500" />
                 <span className="text-sm font-medium text-amber-800">
                   Earn {product.reward_points} reward points with this purchase
@@ -612,7 +612,7 @@ const ProductDetail = () => {
               if (matchingKits.length === 0) return null;
 
               return (
-                <div className="space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-4 sm:p-5">
+                <div className="space-y-3 rounded-none border border-gray-200 bg-gray-50 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
                     <Package className="h-4 w-4 text-primary" />
                     <p className="text-sm font-semibold text-gray-900">
@@ -624,7 +624,7 @@ const ProductDetail = () => {
                       <Link
                         key={kit.id}
                         to="/combos"
-                        className="group flex items-center justify-between rounded-xl border border-gray-200 bg-white p-3 transition-colors hover:border-primary/40"
+                        className="group flex items-center justify-between  border border-gray-200 bg-white p-3 transition-colors hover:border-primary/40"
                       >
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
@@ -639,7 +639,7 @@ const ProductDetail = () => {
                               {kit.name}
                             </p>
                             <p className="text-xs text-gray-600">
-                              Save {formatMWK(getKitRealSaving(kit, products))} Â·{" "}
+                              Save {formatMWK(getKitRealSaving(kit, products))} ·{" "}
                               {kit.productIds.length} items
                             </p>
                           </div>
@@ -713,12 +713,12 @@ const ProductDetail = () => {
                         </Link>
                         {selectedVariant && (
                           <p className="hidden text-[11px] text-gray-600 sm:block">
-                            SKU {selectedVariant.sku} Â· {selectedVariant.color}
+                            SKU {selectedVariant.sku} · {selectedVariant.color}
                           </p>
                         )}
                       </div>
                     </div>
-                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} Â· {selectedVariant.color}</p>}
+                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} · {selectedVariant.color}</p>}
                     <div className="flex flex-wrap gap-2">
                       {sizeOptions.map((option, optionIndex) => {
                         const isSelected =
@@ -784,7 +784,7 @@ const ProductDetail = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 sm:grid-cols-4 sm:text-sm">
+            <div className="grid grid-cols-2 gap-2  border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 sm:grid-cols-4 sm:text-sm">
               <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /><span>Safe PayChangu</span></div>
               <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /><span>Malawi delivery</span></div>
               <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>14 day exchange</span></div>
@@ -823,7 +823,7 @@ const ProductDetail = () => {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
               <p className="text-xs text-gray-600">
-                {formatMWK(displayPrice)} Â· {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
+                {formatMWK(displayPrice)} · {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
               </p>
             </div>
             <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0 min-h-10" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>
@@ -832,7 +832,7 @@ const ProductDetail = () => {
 
         {/* Story / Context */}
         {product.culture_pillar && pillarCopy && (
-          <div className="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
+          <div className="mt-16 rounded-none border border-gray-200 bg-gray-50 p-6 sm:p-8">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                 {pillarLabel}
@@ -849,7 +849,7 @@ const ProductDetail = () => {
         )}
 
         {product.culture_story && (
-          <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+          <div className="mt-8 rounded-none border border-gray-200 bg-white p-6 sm:p-8">
             <span className="text-xs font-semibold uppercase tracking-widest text-gray-600">
               The story
             </span>
@@ -870,7 +870,7 @@ const ProductDetail = () => {
         {/* Specifications */}
         <div className="mt-16">
           <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Specifications</h2>
-          <div className="overflow-hidden rounded-2xl border border-gray-200">
+          <div className="overflow-hidden rounded-none border border-gray-200">
             <div className="divide-y divide-gray-200 md:hidden">
               {specs.map((spec) => (
                 <div key={spec.label} className="flex items-center justify-between px-4 py-3">
@@ -913,14 +913,14 @@ const ProductDetail = () => {
               <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />
             </div>
           ) : reviews.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center">
+            <div className="rounded-none border border-gray-200 bg-gray-50 p-8 text-center">
               <Star className="mx-auto mb-4 h-12 w-12 text-gray-300" />
               <p className="font-medium text-gray-900">No reviews yet</p>
               <p className="mt-1 text-sm text-gray-600">Be the first to share your experience.</p>
             </div>
           ) : (
             <>
-              <div className="mb-6 rounded-2xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
+              <div className="mb-6 rounded-none border border-gray-200 bg-gray-50 p-4 sm:p-6">
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
                   <div className="text-center">
                     <div className="text-4xl font-bold text-gray-900 sm:text-5xl">
@@ -948,7 +948,7 @@ const ProductDetail = () => {
                       const pct = reviewCount > 0 ? Math.round((count / reviewCount) * 100) : 0;
                       return (
                         <div key={stars} className="flex items-center gap-2">
-                          <span className="w-8 text-sm text-gray-600">{stars}â˜…</span>
+                          <span className="w-8 text-sm text-gray-600">{stars}?</span>
                           <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-200">
                             <div
                               className="h-full rounded-full bg-amber-400"
@@ -965,7 +965,7 @@ const ProductDetail = () => {
 
               <div className="space-y-4">
                 {reviews.map((review, idx) => (
-                  <div key={idx} className="rounded-2xl border border-gray-200 bg-white p-5">
+                  <div key={idx} className="rounded-none border border-gray-200 bg-white p-5">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
@@ -1006,7 +1006,7 @@ const ProductDetail = () => {
         {/* Write a Review */}
         <div className="mt-16">
           <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Write a Review</h2>
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+          <div className="rounded-none border border-gray-200 bg-gray-50 p-6">
             <div className="space-y-4">
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-gray-900">
@@ -1120,7 +1120,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div className="overflow-hidden  border border-gray-200 bg-white">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between px-6 py-4 text-left"
