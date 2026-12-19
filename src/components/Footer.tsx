@@ -58,6 +58,9 @@ export const Footer = () => {
             <p className="mt-5 text-sm leading-relaxed text-gray-400">
               Everyday streetwear in Malawi. Tees, vests, shirts, and shorts made for real life.
             </p>
+            <p className="mt-3 text-[11px] uppercase tracking-[0.12em] text-gray-500">
+              Streetwear Blantyre by Onlinegy
+            </p>
             <div className="mt-6 space-y-2.5 text-sm text-gray-400">
               <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-gray-500" /> Blantyre, Malawi</p>
               <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-gray-500" /> <a href="tel:+265884565963" className="transition-colors hover:text-white">+265 884 565 963</a></p>
@@ -131,8 +134,8 @@ export const Footer = () => {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-[11px] uppercase tracking-[0.12em] text-gray-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} SB. All rights reserved.</p>
-          <p className="text-gray-400">Your Style. Your Everyday.</p>
+          <p>&copy; {new Date().getFullYear()} Streetwear Blantyre by Onlinegy. All rights reserved.</p>
+          <p className="text-gray-400">SB &middot; Your Style. Your Everyday.</p>
         </div>
       </div>
     </footer>

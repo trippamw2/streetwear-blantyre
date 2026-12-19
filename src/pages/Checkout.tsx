@@ -417,6 +417,7 @@ const Checkout = () => {
     return (
       <div className="container py-12 text-center">
         <CreditCard className="h-12 w-12 mx-auto text-gray-500 mb-4" />
+        <p className="sb-ui-label text-gray-500 mb-2">Streetwear Blantyre by Onlinegy</p>
         <h2 className="sb-section-title text-[#0a0a0a] mb-2">Your bag is empty</h2>
         <p className="text-gray-600 mb-6">Add a piece to your bag before checking out.</p>
         <div className="flex gap-3 justify-center">
@@ -434,6 +435,7 @@ const Checkout = () => {
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
 
+      <p className="sb-ui-label text-gray-500 mb-2">Streetwear Blantyre by Onlinegy</p>
       <h1 className="sb-section-title text-[#0a0a0a] mb-5">Checkout</h1>
 
       {items.length > 0 && (
@@ -536,7 +538,7 @@ const Checkout = () => {
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-sm text-gray-900">Pay securely with PayChangu</p>
-              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You’ll return here after payment.</p>
+              <p className="mt-1 text-xs text-gray-600">Mobile money or card. Youï¿½ll return here after payment.</p>
               <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                 {["Airtel Money", "TNM Mpamba", "Visa", "Mastercard"].map((m) => (
                   <span key={m} className=" bg-gray-100 px-2 py-0.5 font-medium text-gray-700">{m}</span>

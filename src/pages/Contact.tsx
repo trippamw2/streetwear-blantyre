@@ -15,6 +15,9 @@ const Contact = () => {
       <SEO {...defaultSEO.contact} path="/contact" />
 
       <StorefrontHeader sections={sections} />
+      <div className="container pt-6">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-gray-500">Streetwear Blantyre by Onlinegy</p>
+      </div>
 
       <div className="container py-10 sm:py-14">
         <div className="grid gap-px bg-black/10 lg:grid-cols-3">
