@@ -1,10 +1,10 @@
 import { CreditCard, MessageCircle, RefreshCw, Truck } from "lucide-react";
 
 const items = [
-  { icon: Truck, title: "Malawi delivery", description: "Blantyre 1-3 days. Other areas 3-5 days." },
-  { icon: CreditCard, title: "Safe PayChangu pay", description: "Airtel Money, TNM Mpamba, Visa, Mastercard." },
-  { icon: RefreshCw, title: "Easy exchange", description: "14 day size swap. 30 day quality cover." },
-  { icon: MessageCircle, title: "WhatsApp help", description: "Chat us on +265 884 565 963." },
+  { icon: Truck, title: "Malawi delivery", description: "Blantyre 1–3 days. Other areas 3–5 working days. Free over MWK 50,000." },
+  { icon: CreditCard, title: "PayChangu checkout", description: "Airtel Money, TNM Mpamba, Visa, Mastercard." },
+  { icon: RefreshCw, title: "Easy exchange", description: "14-day size exchange. 30-day quality cover for faults." },
+  { icon: MessageCircle, title: "Real WhatsApp help", description: "Streetwear Blantyre by Onlinegy: +265 884 565 963." },
 ];
 
 interface StorefrontTrustStripProps {

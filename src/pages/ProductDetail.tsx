@@ -327,19 +327,19 @@ const ProductDetail = () => {
   const faqs = [
     {
       q: "Is this genuine?",
-      a: "Yes. Every piece is sourced from trusted brands and suppliers. We are a retailer and do not manufacture the items we sell.",
+      a: "Yes. Streetwear Blantyre by Onlinegy sells real SB products with clear order confirmation and support.",
     },
     {
       q: "What if there is a fault?",
-      a: "Contact us within 30 days of delivery. If the item has a manufacturing fault, we will repair, replace or refund it.",
+      a: "Contact us within 30 days of delivery. If the item has a manufacturing fault, we will help with repair, replacement, or refund according to our policy.",
     },
     {
       q: "How long does delivery take?",
-      a: "Blantyre: same day or 1 to 3 days. Other areas in Malawi: 3 to 5 working days.",
+      a: "Blantyre: 1â€“3 days (same-day option may be available at checkout). Other Malawi areas: 3â€“5 working days. Orders over MWK 50,000 qualify for free delivery (express surcharge may apply).",
     },
     {
       q: "Can I change the size?",
-      a: "Yes, if the size is still in stock. The item must be unworn with its tags attached. Message us on WhatsApp to arrange it.",
+      a: "Yes, if the size is still in stock. The item must be unworn with tags attached. Message us on WhatsApp to arrange it.",
     },
   ];
 
@@ -573,8 +573,8 @@ const ProductDetail = () => {
               <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
                 <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide"}</p>
                 <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See details"}</p>
-                <p><span className="font-semibold text-gray-900">Delivery:</span> Across Malawi (at checkout)</p>
-                <p><span className="font-semibold text-gray-900">Payment:</span> Secure PayChangu</p>
+                <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1â€“3 days / other areas 3â€“5 working days</p>
+                <p><span className="font-semibold text-gray-900">Payment:</span> PayChangu (mobile money/cards)</p>
               </div>
               {product.care_instructions && <p className="mt-3 text-xs text-gray-600"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
               <details className="mt-3 group border-t border-gray-200 pt-3">
@@ -639,7 +639,7 @@ const ProductDetail = () => {
                               {kit.name}
                             </p>
                             <p className="text-xs text-gray-600">
-                              Save {formatMWK(getKitRealSaving(kit, products))} ·{" "}
+                              Save {formatMWK(getKitRealSaving(kit, products))} ï¿½{" "}
                               {kit.productIds.length} items
                             </p>
                           </div>
@@ -713,12 +713,12 @@ const ProductDetail = () => {
                         </Link>
                         {selectedVariant && (
                           <p className="hidden text-[11px] text-gray-600 sm:block">
-                            SKU {selectedVariant.sku} · {selectedVariant.color}
+                            SKU {selectedVariant.sku} ï¿½ {selectedVariant.color}
                           </p>
                         )}
                       </div>
                     </div>
-                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} · {selectedVariant.color}</p>}
+                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} ï¿½ {selectedVariant.color}</p>}
                     <div className="flex flex-wrap gap-2">
                       {sizeOptions.map((option, optionIndex) => {
                         const isSelected =
@@ -784,11 +784,15 @@ const ProductDetail = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2  border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 sm:grid-cols-4 sm:text-sm">
-              <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /><span>Safe PayChangu</span></div>
-              <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /><span>Malawi delivery</span></div>
-              <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>14 day exchange</span></div>
+            <div className="grid grid-cols-2 gap-2 border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 sm:grid-cols-4 sm:text-sm">
+              <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /><span>PayChangu checkout</span></div>
+              <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /><span>Delivery across Malawi</span></div>
+              <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>14-day size exchange</span></div>
               <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
+            </div>
+            <div className="border border-black/10 bg-white p-4 text-[12px] leading-relaxed text-gray-600">
+              <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1â€“3 days. Other Malawi areas 3â€“5 working days. Free delivery on orders over MWK 50,000 (express surcharge may apply).</p>
+              <p className="mt-2"><span className="font-semibold text-gray-900">Returns & cover:</span> 14-day size exchange on eligible items. 30-day quality cover for faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns policy</Link></p>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -798,7 +802,7 @@ const ProductDetail = () => {
                   <span className="w-10 text-center font-semibold text-gray-900">{qty}</span>
                   <button onClick={() => setQty((q) => Math.max(1, Math.min(q + 1, Math.max(stock, 1))))} className="p-3 text-gray-600 hover:text-primary" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button>
                 </div>
-                <p className="text-xs text-gray-500">Delivery across Malawi (at checkout)</p>
+                <p className="text-xs text-gray-500">{stock > 0 ? (stock <= 5 ? `Only ${stock} left in stock` : "In stock") : "Currently unavailable"} Â· Delivery across Malawi</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <Button onClick={handleAdd} variant="hero" size="lg" className="w-full" disabled={!inStock}><ShoppingBag className="h-5 w-5" /> {inStock ? "Add to bag" : "Sold Out"}</Button>
@@ -823,7 +827,7 @@ const ProductDetail = () => {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
               <p className="text-xs text-gray-600">
-                {formatMWK(displayPrice)} · {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
+                {formatMWK(displayPrice)} ï¿½ {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
               </p>
             </div>
             <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0 min-h-10" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>

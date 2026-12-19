@@ -268,21 +268,21 @@ const section = (
 
 const homeDefaults: SbStorefrontSection[] = [
   section("home", "hero", "hero", 10, {
-    eyebrow: "Streetwear in Malawi",
-    heading: "Your style.",
-    headingAccent: "Your everyday.",
+    eyebrow: "Streetwear Blantyre by Onlinegy",
+    heading: "Streetwear made for",
+    headingAccent: "everyday Malawi.",
     subheading:
-      "Quality tees, vests, shirts, and shorts. Made for real life in Malawi.",
+      "Shop real tees, vests, shirts, and shorts. Pay with PayChangu, get help on WhatsApp, and track your order from checkout to delivery.",
     ctaLabel: "Shop now",
     ctaHref: "/shop",
-    secondaryCtaLabel: "View collections",
-    secondaryCtaHref: "/collections",
+    secondaryCtaLabel: "See new arrivals",
+    secondaryCtaHref: "/shop?sort=new",
     imageUrl: HOME_HERO,
-    imageAlt: "SB streetwear clothing",
+    imageAlt: "SB streetwear clothing in Malawi",
     items: [
-      { label: "Quality feel" },
-      { label: "Easy to order" },
-      { label: "Delivered in Malawi" },
+      { label: "PayChangu / mobile money" },
+      { label: "WhatsApp support" },
+      { label: "Delivery across Malawi" },
     ],
   }),
   section("home", "marquee", "marquee", 20, {
@@ -358,11 +358,11 @@ const homeDefaults: SbStorefrontSection[] = [
     ],
   }),
   section("home", "product-grid", "product_grid", 40, {
-    eyebrow: "Selected for you",
-    heading: "Popular now.",
-    ctaLabel: "New arrivals",
-    ctaHref: "/shop?sort=new",
-    settings: { source: "featured", limit: 8 },
+    eyebrow: "Shop the collection",
+    heading: "Ready to wear now.",
+    ctaLabel: "Shop all",
+    ctaHref: "/shop",
+    settings: { source: "all", limit: 8 },
   }),
   section("home", "campaign-banner", "campaign_banner", 60, {
     eyebrow: "Everyday streetwear",
@@ -374,18 +374,19 @@ const homeDefaults: SbStorefrontSection[] = [
     imageAlt: "SB streetwear campaign",
   }),
   section("home", "trust-support", "trust_support", 70, {
-    eyebrow: "Buy with confidence",
-    heading: "Real style. Real support.",
-    body: "Simple shopping, secure payment, and help when you need it.",
+    eyebrow: "Why shop SB",
+    heading: "Easy to buy. Easy to trust.",
+    body:
+      "Real streetwear, clear delivery, and real people on WhatsApp when you need help.",
     imageUrl: DETAIL,
     imageAlt: "Person wearing SB streetwear",
     secondaryImageUrl: CAMPAIGN,
     secondaryImageAlt: "SB streetwear look",
     items: [
-      { label: "Secure checkout", value: "Pay safely with PayChangu" },
-      { label: "Delivery", value: "Across Malawi, to your area" },
-      { label: "Easy exchange", value: "14-day size exchange on eligible items" },
-      { label: "Need help?", value: "WhatsApp us anytime" },
+      { label: "WhatsApp help", value: WHATSAPP_NUMBER + " (real support before and after order)" },
+      { label: "Delivery", value: "Blantyre 1–3 days. Other Malawi areas 3–5 working days. Free delivery on orders over MWK 50,000." },
+      { label: "Payments", value: "PayChangu: Airtel Money, TNM Mpamba, Visa/Mastercard." },
+      { label: "Returns & cover", value: "14-day size exchange on eligible items. 30-day quality cover for faults." },
     ],
     settings: {
       showTestimonials: true,
