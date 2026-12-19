@@ -8,7 +8,7 @@ export const BRANDS = {
     id: "11111111-1111-1111-1111-111111111111",
     slug: "sb",
     name: "SB",
-    domain: "wearsb.com",
+    domain: "streetwear-blantyre.vercel.app",
     tagline: "Your Style. Your Everyday.",
     currency: "MWK" as const,
     storefrontPath: "/",

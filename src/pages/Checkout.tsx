@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/contexts/CartContext";
@@ -86,6 +86,15 @@ const Checkout = () => {
    
   const totalDiscount = promoDiscount + loyaltyDiscount;
   const total = subtotal - totalDiscount + deliveryFee;
+
+  // Real delivery rules, shown before payment. No invented rates or ETAs.
+  const deliveryPreview = useMemo(() => {
+    const location = formData.location.trim();
+    return getDeliveryOptions(location.length >= 3 ? location : "Blantyre", subtotal);
+  }, [formData.location, subtotal]);
+  const selectedDeliverySummary = selectedDelivery
+    ? `${selectedDelivery.label} · ${selectedDelivery.estimatedDays} · ${selectedDelivery.fee === 0 ? "Free" : formatMWK(selectedDelivery.fee)}`
+    : null;
 
   const readyToPay = Boolean(
     (formData.name || "").trim() &&
@@ -316,7 +325,7 @@ const Checkout = () => {
       try {
         const { sendOrderConfirmationEmail, sendAdminNotificationEmail } = await import("@/lib/brevo");
         const emailParams = {
-          to: formData.phone ? `${formData.phone}@wearsb.com` : "customer@wearsb.com",
+          to: formData.phone ? `${formData.phone}@streetwear-blantyre.vercel.app` : "customer@streetwear-blantyre.vercel.app",
           toName: formData.name,
           orderId,
           adminAction: "transactional" as const,
@@ -396,7 +405,7 @@ const Checkout = () => {
       redirectToPayChangu({
         amount: finalTotal,
         currency: "MWK",
-        email: `${cleanPhone}@wearsb.com`,
+        email: `${cleanPhone}@streetwear-blantyre.vercel.app`,
         firstName: formData.name.split(" ")[0],
         lastName: formData.name.split(" ").slice(1).join(" ") || "",
         txRef,
@@ -437,6 +446,26 @@ const Checkout = () => {
 
       <p className="sb-ui-label text-gray-500 mb-2">Streetwear Blantyre by Onlinegy</p>
       <h1 className="sb-section-title text-[#0a0a0a] mb-5">Checkout</h1>
+
+      {items.length > 0 && (
+        <div className="mb-5 border border-black/10 bg-gray-50 p-3 text-[12px] leading-relaxed text-gray-700">
+          <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-900">
+            <Truck className="h-3.5 w-3.5 text-primary" /> Delivery, upfront
+          </p>
+          <p>
+            {subtotal >= FREE_DELIVERY_THRESHOLD
+              ? `Your bag is over ${formatMWK(FREE_DELIVERY_THRESHOLD)}, so standard delivery is free. Express keeps a small surcharge.`
+              : `Standard delivery is charged at a flat rate. Blantyre orders can arrive the same day; other areas in Malawi take longer.`}
+          </p>
+          <p className="mt-1 text-gray-600">
+            {formData.location.trim().length >= 3
+              ? selectedDeliverySummary
+                ? `Selected: ${selectedDeliverySummary}`
+                : `Available here: ${deliveryPreview.map((option) => `${option.label} (${option.estimatedDays}, ${option.fee === 0 ? "Free" : formatMWK(option.fee)})`).join(" · ")}`
+              : "Enter your area below to see the exact fee and timing."}
+          </p>
+        </div>
+      )}
 
       {items.length > 0 && (
         <ol className="mb-6 flex items-center gap-2" aria-label="Checkout progress">
@@ -538,7 +567,7 @@ const Checkout = () => {
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-sm text-gray-900">Pay securely with PayChangu</p>
-              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You�ll return here after payment.</p>
+              <p className="mt-1 text-xs text-gray-600">Mobile money or card. You’ll return here after payment.</p>
               <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                 {["Airtel Money", "TNM Mpamba", "Visa", "Mastercard"].map((m) => (
                   <span key={m} className=" bg-gray-100 px-2 py-0.5 font-medium text-gray-700">{m}</span>
@@ -664,8 +693,8 @@ const Checkout = () => {
           </summary>
           <div className="mt-3 space-y-1.5 text-xs text-gray-600">
             <p>Check size, location, and phone number.</p>
-            <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> ? <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality cover</Link></p>
-            <p>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
+            <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality cover</Link></p>
+            <p>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" onClick={() => trackSbEvent("whatsapp_click", { source: "checkout" })} className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
           </div>
         </details>
 

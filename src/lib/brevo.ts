@@ -24,8 +24,8 @@ const BRANDS: Record<EmailBrand, BrandConfig> = {
   sb: {
     name: "SB",
     tagline: "Your Style. Your Everyday.",
-    email: "orders@wearsb.com",
-    website: "https://www.wearsb.com",
+    email: "orders@streetwear-blantyre.vercel.app",
+    website: "https://streetwear-blantyre.vercel.app",
     primaryColor: "${primary}",
     businessName: "SB",
     address: "Blantyre, Malawi",
@@ -428,7 +428,7 @@ export const sendDeliveredEmail = async (order: OrderEmailParams) => {
         ? `<p style="margin: 16px 0;">Enjoy your fresh fish. Eat it within 2 days of delivery.</p>
            <p style="margin: 16px 0;"><a href="${B.website}/reviews" style="color: #073B78;">Tell us about your order</a></p>`
         : `<p style="margin: 16px 0;">Hope you love your ${B.name} gear.</p>
-           <p>Please leave a review: <a href="https://www.wearsb.com/reviews" style="color: #0f172a;">www.wearsb.com/reviews</a></p>`}
+           <p>Please leave a review: <a href="https://streetwear-blantyre.vercel.app/reviews" style="color: #0f172a;">streetwear-blantyre.vercel.app/reviews</a></p>`}
       <p style="margin-top: 24px;">Thanks for choosing ${B.name}.</p>
     </div>
   `;
@@ -502,7 +502,7 @@ export const sendAdminNotificationEmail = async (order: OrderEmailParams) => {
       
       <p>Order #${order.orderId.slice(0, 8).toUpperCase()}</p>
       <p style="margin-top: 16px;">
-        <a href="https://www.wearsb.com/admin/orders" style="background: #0f172a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px;">View in Admin</a>
+        <a href="https://streetwear-blantyre.vercel.app/admin/orders" style="background: #0f172a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px;">View in Admin</a>
       </p>
     </div>
   `;

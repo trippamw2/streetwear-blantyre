@@ -20,7 +20,7 @@ export function generateProductBarcode(_productId: string): string {
  * Get the verification URL for a barcode
  */
 export function getVerificationUrl(barcode: string): string {
-  return `https://wearsb.com/scan/${barcode}`;
+  return `https://streetwear-blantyre.vercel.app/scan/${barcode}`;
 }
 
 /**
@@ -186,7 +186,7 @@ export async function downloadBarcodeLabel(options: {
   ctx.fillStyle = "#ffffff";
   ctx.font = "600 11px 'DM Sans', Helvetica, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("www.wearsb.com  \u2022  SB  \u2022  Authentic Streetwear", W / 2, H - 20);
+  ctx.fillText("streetwear-blantyre.vercel.app  \u2022  SB  \u2022  Authentic Streetwear", W / 2, H - 20);
 
   // Download
   return new Promise<void>((resolve) => {
@@ -273,7 +273,7 @@ export function printBarcodeLabel(options: {
           <p style="font-family:monospace;font-size:9px;color:#9ca3af;">${verificationUrl}</p>
         </div>
         <div class="footer">
-          www.wearsb.com • SB • Authentic Streetwear
+          streetwear-blantyre.vercel.app • SB • Authentic Streetwear
         </div>
       </div>
       <script>window.onload = function() { window.print(); }</script>

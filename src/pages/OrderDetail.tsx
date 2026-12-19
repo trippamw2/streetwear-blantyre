@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCart } from "@/contexts/CartContext";
+import { useProducts } from "@/hooks/useProducts";
 import { supabase } from "@/integrations/supabase/client";
+import { trackSbEvent } from "@/lib/analytics";
 import { formatMWK } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
@@ -30,6 +33,7 @@ interface OrderDetail {
 
 interface ItemRow {
   id: string;
+  product_key: string;
   product_name: string;
   unit_price_mwk: number;
   quantity: number;
@@ -82,6 +86,8 @@ const OrderDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
+  const { add: addToCart } = useCart();
+  const { products } = useProducts();
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [items, setItems] = useState<ItemRow[]>([]);
   const [printOrder, setPrintOrder] = useState<PrintOrderRow | null>(null);
@@ -100,7 +106,7 @@ const OrderDetailPage = () => {
     (async () => {
       const [o, i] = await Promise.all([
         supabase.from("orders").select("*").eq("id", id).maybeSingle(),
-        supabase.from("order_items").select("id, product_name, unit_price_mwk, quantity").eq("order_id", id),
+        supabase.from("order_items").select("id, product_key, product_name, unit_price_mwk, quantity").eq("order_id", id),
       ]);
       if (cancelled) return;
       setOrder(o.data as any);
@@ -195,6 +201,32 @@ const OrderDetailPage = () => {
     }
   };
 
+  const itemProducts = items.map((item) => {
+    const key = item.product_key || "";
+    const product = products.find((p) => key === p.id || key.startsWith(`${p.id}-`));
+    const variantId = product && key.startsWith(`${product.id}-`) ? key.slice(product.id.length + 1) : "";
+    return { item, product, variantId };
+  });
+  const buyAgain = (item: ItemRow, productId: string, variantId: string, name: string, price: number, image: string) => {
+    addToCart(
+      {
+        productKey: `${productId}-${variantId}`,
+        productId,
+        name,
+        price,
+        image,
+      },
+      item.quantity,
+    );
+    trackSbEvent("buy_again", {
+      order_id: order?.id,
+      product_id: productId,
+      name,
+      value: price,
+      quantity: item.quantity,
+    });
+  };
+
   if (authLoading || loading) return <PageSkeleton />;
   if (!user) {
     window.location.href = `/auth?redirect=/orders/${id}`;
@@ -257,7 +289,12 @@ const OrderDetailPage = () => {
                 <Link to="/orders">Track my orders</Link>
               </Button>
               <Button asChild variant="whatsapp" size="sm">
-                <a href={buildWhatsAppLink(`Hi SB, I just paid for order #${order.id.slice(0, 8).toUpperCase()}. Here is my confirmation.`)} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={buildWhatsAppLink(`Hi SB, I just paid for order #${order.id.slice(0, 8).toUpperCase()}. Here is my confirmation.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackSbEvent("whatsapp_click", { source: "payment_confirmed", order_id: order.id })}
+                >
                   <MessageCircle className="h-4 w-4" /> WhatsApp confirmation
                 </a>
               </Button>
@@ -429,10 +466,28 @@ const OrderDetailPage = () => {
         {/* Items */}
         <div className="space-y-3">
           <h2 className="text-[14px] font-bold uppercase tracking-[0.04em]">Items</h2>
-          {items.map((i) => (
-            <div key={i.id} className="flex items-center justify-between gap-3 py-2 border-b border-border/60 last:border-0">
-              <p className="text-sm">{i.quantity} × {i.product_name}</p>
-              <p className="text-sm font-semibold">{formatMWK(i.unit_price_mwk * i.quantity)}</p>
+          {itemProducts.map(({ item, product, variantId }) => (
+            <div key={item.id} className="flex items-start justify-between gap-3 py-2 border-b border-border/60 last:border-0">
+              <div className="min-w-0">
+                <p className="text-sm">{item.quantity} × {item.product_name}</p>
+                {product && (
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold">
+                    <Link to={`/product/${product.id}`} className="text-primary hover:underline">View piece</Link>
+                    {(product.stock ?? 0) > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => buyAgain(item, product.id, variantId, item.product_name, product.price, product.image)}
+                        className="text-primary hover:underline"
+                      >
+                        Buy again
+                      </button>
+                    ) : (
+                      <span className="font-normal text-gray-500">Currently unavailable</span>
+                    )}
+                  </div>
+                )}
+              </div>
+              <p className="shrink-0 text-sm font-semibold">{formatMWK(item.unit_price_mwk * item.quantity)}</p>
             </div>
           ))}
           <div className="flex justify-between pt-3">
@@ -480,7 +535,7 @@ const OrderDetailPage = () => {
               onClick={() =>
                 redirectToPayChangu({
                   amount: order.total_mwk,
-                  email: user?.email || "customer@wearsb.com",
+                  email: user?.email || "customer@streetwear-blantyre.vercel.app",
                   firstName: order.customer_name.split(" ")[0] || "Customer",
                   lastName: order.customer_name.split(" ").slice(1).join(" ") || "",
                   txRef: buildSbPaymentRef(order.id),
@@ -503,12 +558,37 @@ const OrderDetailPage = () => {
         {order.status === "delivered" && (
           <div className="rounded-none bg-primary/5 border border-primary/20 p-5 space-y-3">
             <p className="text-[16px] font-black uppercase tracking-[-0.01em]">Thanks for shopping SB</p>
-            <p className="text-sm text-gray-600">Love your order? Send us a photo or feedback on WhatsApp. Need help with size or quality? We are here.</p>
-            <Button asChild variant="whatsapp" size="sm">
-              <a href={buildWhatsAppLink(`Hi SB, I just received order #${order.id.slice(0,8).toUpperCase()}. Here's my feedback:`)} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-4 w-4" /> Share feedback
-              </a>
-            </Button>
+            <p className="text-sm text-gray-600">
+              Wearing it? Leave a real review on the piece below, or send us feedback on WhatsApp.
+              Size or quality issue? Message us within 14 days for an exchange or 30 days for a fault.
+            </p>
+            {itemProducts.filter((entry) => entry.product).length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {itemProducts
+                  .filter((entry) => entry.product)
+                  .slice(0, 4)
+                  .map(({ item, product }) => (
+                    <Button asChild key={item.id} variant="outline" size="sm" className="text-[11px]">
+                      <Link to={`/product/${product!.id}#reviews`}>Review {product!.name}</Link>
+                    </Button>
+                  ))}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="whatsapp" size="sm">
+                <a
+                  href={buildWhatsAppLink(`Hi SB, I just received order #${order.id.slice(0,8).toUpperCase()}. Here's my feedback:`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackSbEvent("whatsapp_click", { source: "order_delivered", order_id: order.id })}
+                >
+                  <MessageCircle className="h-4 w-4" /> Share feedback
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/returns">Returns help</Link>
+              </Button>
+            </div>
           </div>
         )}
 
@@ -528,7 +608,12 @@ const OrderDetailPage = () => {
         </div>
 
         <Button asChild variant="outlineGlow" className="w-full">
-              <a href={buildWhatsAppLink(`Hi SB, I'm checking on order #${order.id.slice(0,8).toUpperCase()}.`)} target="_blank" rel="noopener noreferrer">
+              <a
+                href={buildWhatsAppLink(`Hi SB, I'm checking on order #${order.id.slice(0,8).toUpperCase()}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSbEvent("whatsapp_click", { source: "order_detail", order_id: order.id })}
+              >
             <MessageCircle className="h-4 w-4" /> Chat about this order
           </a>
         </Button>

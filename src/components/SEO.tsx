@@ -19,9 +19,12 @@ interface SEOProps {
 }
 
 const SITE_NAME = "SB";
-const SITE_URL = "https://www.wearsb.com";
+const SITE_URL =
+  typeof window !== "undefined"
+    ? window.location.origin
+    : "https://streetwear-blantyre.vercel.app";
 const DEFAULT_DESC = "SB is streetwear clothing made for everyday life. Shop quality tees, vests, shirts, and shorts in Malawi with simple shopping and reliable delivery.";
-const DEFAULT_IMAGE = "https://www.wearsb.com/images/sb/home-menu.jpg";
+const DEFAULT_IMAGE = `${SITE_URL}/images/sb/home-menu.jpg`;
 
 const BRAND_META: Record<BrandSlug, { siteName: string; siteUrl: string; image: string }> = {
   sb: { siteName: SITE_NAME, siteUrl: SITE_URL, image: DEFAULT_IMAGE },

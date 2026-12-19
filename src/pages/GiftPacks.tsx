@@ -114,7 +114,7 @@ const GiftPacks = () => {
       redirectToPayChangu({
         amount: kitPrice,
         currency: "MWK",
-        email: user.email || `${formData.recipientPhone}@wearsb.com`,
+        email: user.email || `${formData.recipientPhone}@streetwear-blantyre.vercel.app`,
         firstName: user.user_metadata?.full_name?.split(" ")[0] || "Gift",
         lastName: user.user_metadata?.full_name?.split(" ").slice(1).join(" ") || "Sender",
         txRef,

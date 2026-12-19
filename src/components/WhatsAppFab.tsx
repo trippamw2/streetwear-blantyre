@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { buildWhatsAppLink, defaultMessage } from "@/lib/whatsapp";
+import { trackSbEvent } from "@/lib/analytics";
 import { MessageCircle, X } from "lucide-react";
 
 export const WhatsAppFab = () => {
@@ -15,7 +16,7 @@ export const WhatsAppFab = () => {
             </div>
             <div>
               <p className="font-semibold text-gray-900 text-sm sm:text-base">SB Support</p>
-              <p className="text-xs text-green-600">We usually reply quickly</p>
+              <p className="text-xs text-green-600">Ask about your order</p>
             </div>
           </div>
           <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
@@ -25,6 +26,7 @@ export const WhatsAppFab = () => {
             href={buildWhatsAppLink(defaultMessage)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSbEvent("whatsapp_click", { source: "fab" })}
             className="block w-full py-2.5 bg-green-500 hover:bg-green-600 text-gray-900 text-center rounded-xl font-medium text-sm transition-colors"
           >
             Start Chat

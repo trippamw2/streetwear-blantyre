@@ -90,7 +90,7 @@ const ScheduledGift = () => {
       redirectToPayChangu({
         amount: selectedProduct.price,
         currency: "MWK",
-        email: user.email || `${recipientPhone}@wearsb.com`,
+        email: user.email || `${recipientPhone}@streetwear-blantyre.vercel.app`,
         firstName: user.user_metadata?.full_name?.split(" ")[0] || "Gift",
         lastName: user.user_metadata?.full_name?.split(" ").slice(1).join(" ") || "Sender",
         txRef,

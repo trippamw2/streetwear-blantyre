@@ -5,6 +5,10 @@ export type SbAnalyticsEvent =
   | "add_to_bag"
   | "begin_checkout"
   | "purchase"
+  | "search"
+  | "filter_shop"
+  | "whatsapp_click"
+  | "buy_again"
   | "print_design_start"
   | "print_design_save"
   | "print_design_share";

@@ -146,14 +146,14 @@ const AdminGifts = () => {
       if (gift && newStatus === "dispatched") {
         const phone = gift.recipient_phone.replace(/[^0-9]/g, "");
         const waPhone = phone.startsWith("0") ? `265${phone.slice(1)}` : phone;
-        const message = `Hi ${gift.recipient_name}! 🎁\n\nYour gift from ${gift.sender_name} is on its way!\n\nTrack it here: https://wearsb.com/gift-track/${gift.tracking_token}\n\n- SB`;
+        const message = `Hi ${gift.recipient_name}! 🎁\n\nYour gift from ${gift.sender_name} is on its way!\n\nTrack it here: https://streetwear-blantyre.vercel.app/gift-track/${gift.tracking_token}\n\n- SB`;
         window.open(buildWhatsAppLink(message, waPhone), "_blank");
       }
 
       if (gift && newStatus === "delivered") {
         const phone = gift.recipient_phone.replace(/[^0-9]/g, "");
         const waPhone = phone.startsWith("0") ? `265${phone.slice(1)}` : phone;
-        const message = `Hi ${gift.recipient_name}! 🎁\n\nYour gift from ${gift.sender_name} has been delivered! We hope you love it.\n\nLeave a review: https://wearsb.com/gift-track/${gift.tracking_token}\n\n- SB`;
+        const message = `Hi ${gift.recipient_name}! 🎁\n\nYour gift from ${gift.sender_name} has been delivered! We hope you love it.\n\nLeave a review: https://streetwear-blantyre.vercel.app/gift-track/${gift.tracking_token}\n\n- SB`;
         window.open(buildWhatsAppLink(message, waPhone), "_blank");
       }
 
@@ -484,7 +484,7 @@ const AdminGifts = () => {
                 <div className="p-3 bg-gray-50 rounded-xl">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Tracking Link</p>
                   <p className="text-xs font-mono text-gray-600 break-all">
-                    https://wearsb.com/gift-track/{selectedGift.tracking_token}
+                    https://streetwear-blantyre.vercel.app/gift-track/{selectedGift.tracking_token}
                   </p>
                 </div>
               </div>

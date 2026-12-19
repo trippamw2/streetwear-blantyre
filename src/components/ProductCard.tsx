@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useCompare } from "@/contexts/CompareContext";
 import { useWishlist } from "@/hooks/useWishlist";
+import { trackSbEvent } from "@/lib/analytics";
 import { Heart, Star, GitCompare, Plus, ArrowUpRight } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
@@ -33,9 +34,9 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
 
   const isOnSale = product.is_on_sale || false;
   const discountPercent = product.discount_percent || 0;
-  const isBestSeller = product.is_best_seller || false;
-  const isNew = product.is_new_arrival || false;
-  const isFeatured = product.is_featured || false;
+  const isBestSeller = product.is_best_seller || product.bestseller || false;
+  const isNew = product.is_new_arrival || product.new_arrival || false;
+  const isFeatured = product.is_featured || product.featured || false;
   const rating = product.rating || 0;
 
   const handleAdd = (e: React.MouseEvent) => {
@@ -45,6 +46,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
     const fullName = typeName ? `${product.name} (${typeName})` : product.name;
     const finalPrice = isOnSale && discountPercent > 0 ? product.price * (1 - discountPercent / 100) : product.price;
     add({ productKey: `${product.id}-${selectedType}`, productId: product.id, name: fullName, price: finalPrice, image: product.image });
+    trackSbEvent("add_to_bag", { product_id: product.id, name: fullName, value: finalPrice, source: "product_card" });
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1600);
     window.dispatchEvent(new CustomEvent("sb:cart-open"));
@@ -211,9 +213,9 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
                   <Star className="h-3 w-3 fill-[#141414] text-[#141414]" />
                   {rating.toFixed(1)}
                 </>
-              ) : (
-                <span className="text-gray-400">New</span>
-              )}
+              ) : isNew ? (
+                <span className="text-primary">Just in</span>
+              ) : null}
             </span>
           </div>
 

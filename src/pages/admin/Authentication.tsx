@@ -146,7 +146,7 @@ async function downloadQRLabel(record: ProductAuthRecord) {
   ctx.stroke();
 
   // Render QR code onto canvas
-  const qrUrl = `https://wearsb.com/verify/${record.qr_token}`;
+  const qrUrl = `https://streetwear-blantyre.vercel.app/verify/${record.qr_token}`;
   const tempDiv = document.createElement("div");
   tempDiv.style.position = "fixed";
   tempDiv.style.left = "-9999px";
@@ -191,7 +191,7 @@ async function downloadQRLabel(record: ProductAuthRecord) {
   ctx.fillStyle = "#ffffff";
   ctx.font = "600 11px 'DM Sans', Helvetica, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("www.wearsb.com  \u2022  SB  \u2022  Authentic Streetwear", W / 2, H - 20);
+  ctx.fillText("streetwear-blantyre.vercel.app  \u2022  SB  \u2022  Authentic Streetwear", W / 2, H - 20);
 
   // Download
   return new Promise<void>((resolve) => {
@@ -829,7 +829,7 @@ const AdminAuthentication = () => {
             <div className="text-center space-y-4">
               <div className="bg-white p-4 rounded-2xl inline-block border border-gray-100">
                 <QRCodeSVG
-                  value={`https://wearsb.com/verify/${qrRecord.qr_token}`}
+                  value={`https://streetwear-blantyre.vercel.app/verify/${qrRecord.qr_token}`}
                   size={200}
                   level="H"
                   includeMargin={false}
@@ -841,7 +841,7 @@ const AdminAuthentication = () => {
               </div>
               <div className="bg-muted/50 rounded-xl p-3">
                 <p className="text-xs text-muted-foreground break-all">
-                  {`https://wearsb.com/verify/${qrRecord.qr_token}`}
+                  {`https://streetwear-blantyre.vercel.app/verify/${qrRecord.qr_token}`}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -849,7 +849,7 @@ const AdminAuthentication = () => {
                   variant="outline"
                   className="w-full"
                   onClick={() => {
-                    navigator.clipboard.writeText(`https://wearsb.com/verify/${qrRecord.qr_token}`);
+                    navigator.clipboard.writeText(`https://streetwear-blantyre.vercel.app/verify/${qrRecord.qr_token}`);
                     toast({ title: "Copied", description: "Verification URL copied to clipboard" });
                   }}
                 >

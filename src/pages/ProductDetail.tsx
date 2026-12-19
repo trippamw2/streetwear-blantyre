@@ -43,6 +43,7 @@ import {
   getVariantColorOptions,
 } from "@/data/sbArchitecture";
 import { buildWhatsAppLink, productMessage } from "@/lib/whatsapp";
+import { trackSbEvent } from "@/lib/analytics";
 import { toast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -160,6 +161,15 @@ const ProductDetail = () => {
   useEffect(() => {
     fetchReviews();
   }, [fetchReviews]);
+
+  useEffect(() => {
+    if (!product?.id) return;
+    trackSbEvent("view_product", {
+      product_id: product.id,
+      name: product.name,
+      value: product.price,
+    });
+  }, [product?.id]);
 
   // Recently viewed (local only, real browsing behavior)
   useEffect(() => {
@@ -297,6 +307,7 @@ const ProductDetail = () => {
       },
       qty,
     );
+    trackSbEvent("add_to_bag", { product_id: product.id, name: fullName, value: displayPrice, quantity: qty, source: "product_detail" });
     toast({ title: "Added to bag", description: `${qty} x ${fullName}` });
   };
 
@@ -608,12 +619,21 @@ const ProductDetail = () => {
                   <span className="text-gray-500 font-normal group-open:hidden">View</span>
                 </summary>
                 <div className="mt-2 space-y-2 text-xs text-gray-600">
+                  <p><span className="font-semibold text-gray-900">Available sizes:</span> {sizeOptions.length > 0 ? sizeOptions.map((option) => option.name).join(", ") : "One size"}</p>
                   <p>{product.model_fit_note || "Need size help? Use the size guide or WhatsApp us before ordering."}</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 font-semibold">
                     <Link to="/faq#size-guide" className="text-primary hover:underline">Size guide</Link>
                     <Link to="/returns" className="text-primary hover:underline">Returns</Link>
                     <Link to="/warranty" className="text-primary hover:underline">Quality cover</Link>
-                    <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">WhatsApp</a>
+                    <a
+                      href={buildWhatsAppLink(productMessage(product.name, displayPrice, `${window.location.origin}/product/${product.id}`))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackSbEvent("whatsapp_click", { source: "product_detail", product_id: product.id })}
+                      className="text-primary hover:underline"
+                    >
+                      Ask about size
+                    </a>
                   </div>
                 </div>
               </details>
@@ -664,7 +684,7 @@ const ProductDetail = () => {
                               {kit.name}
                             </p>
                             <p className="text-xs text-gray-600">
-                              Save {formatMWK(getKitRealSaving(kit, products))} �{" "}
+                              Save {formatMWK(getKitRealSaving(kit, products))} •{" "}
                               {kit.productIds.length} items
                             </p>
                           </div>
@@ -738,12 +758,12 @@ const ProductDetail = () => {
                         </Link>
                         {selectedVariant && (
                           <p className="hidden text-[11px] text-gray-600 sm:block">
-                            SKU {selectedVariant.sku} � {selectedVariant.color}
+                            SKU {selectedVariant.sku} • {selectedVariant.color}
                           </p>
                         )}
                       </div>
                     </div>
-                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} � {selectedVariant.color}</p>}
+                    {selectedVariant && <p className="text-[11px] text-gray-600 sm:hidden">SKU {selectedVariant.sku} • {selectedVariant.color}</p>}
                     <div className="flex flex-wrap gap-2">
                       {sizeOptions.map((option, optionIndex) => {
                         const isSelected =
@@ -813,7 +833,7 @@ const ProductDetail = () => {
               <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /><span>PayChangu checkout</span></div>
               <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-primary" /><span>Delivery across Malawi</span></div>
               <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>14-day size exchange</span></div>
-              <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
+              <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" onClick={() => trackSbEvent("whatsapp_click", { source: "product_trust", product_id: product.id })} className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
             </div>
             <div className="border border-black/10 bg-white p-4 text-[12px] leading-relaxed text-gray-600">
               <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1–3 days. Other Malawi areas 3–5 working days. Free delivery on orders over MWK 50,000 (express surcharge may apply).</p>
@@ -852,7 +872,7 @@ const ProductDetail = () => {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900">{product.name}</p>
               <p className="text-xs text-gray-600">
-                {formatMWK(displayPrice)} � {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
+                {formatMWK(displayPrice)} • {inStock ? (selectedSize ? `Size ${selectedSize}` : "In stock") : "Sold out"}
               </p>
             </div>
             <Button onClick={handleAdd} variant="hero" size="sm" className="shrink-0 min-h-10" disabled={!inStock}>{inStock ? "Add to bag" : "Sold out"}</Button>
@@ -934,7 +954,7 @@ const ProductDetail = () => {
         </div>
 
         {/* Reviews */}
-        <div className="mt-16">
+        <div id="reviews" className="mt-16 scroll-mt-24">
           <h2 className="mb-6 sb-section-title text-[#0a0a0a]">Customer Reviews</h2>
 
           {reviewsLoading ? (

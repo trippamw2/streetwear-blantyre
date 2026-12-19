@@ -11,7 +11,7 @@ export const WHATSAPP_NUMBERS: Record<BrandSlug, string> = {
 };
 
 export const STORE_URLS: Record<BrandSlug, string> = {
-  sb: "https://www.wearsb.com",
+  sb: "https://streetwear-blantyre.vercel.app",
   "lake-fresh": "https://lakefreshmw.com",
 };
 

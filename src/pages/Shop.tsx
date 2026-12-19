@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { culturePillars } from "@/data/products";
 import { SB_PRODUCT_TYPES } from "@/data/sbArchitecture";
 import { useProducts } from "@/hooks/useProducts";
@@ -12,6 +12,7 @@ import { SEO, defaultSEO } from "@/components/SEO";
 import { StorefrontExtras } from "@/components/sb/StorefrontSection";
 import { PageSkeleton } from "@/components/Skeletons";
 import { Search, X, SlidersHorizontal, ArrowUpDown, ChevronRight, RotateCcw } from "lucide-react";
+import { trackSbEvent } from "@/lib/analytics";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -63,6 +64,30 @@ const Shop = () => {
   useEffect(() => {
     setSearchQuery(qParam);
   }, [qParam]);
+
+  useEffect(() => {
+    const q = qParam.trim();
+    if (q.length >= 2) trackSbEvent("search", { query: q.slice(0, 60), source: "shop" });
+  }, [qParam]);
+
+  const filtersTracked = useRef(false);
+  useEffect(() => {
+    if (!filtersTracked.current) {
+      filtersTracked.current = true;
+      return;
+    }
+    trackSbEvent("filter_shop", {
+      action: "change",
+      category: selectedCategory,
+      style: selectedStyle,
+      culture: selectedCulture,
+      size: selectedSize,
+      in_stock_only: inStockOnly,
+      price_min: priceMin,
+      price_max: priceMax,
+      brands: selectedBrands.length,
+    });
+  }, [selectedCategory, selectedStyle, selectedCulture, selectedSize, inStockOnly, priceMin, priceMax, selectedBrands.length]);
 
   useEffect(() => {
     setVisibleCount(PRODUCTS_PER_PAGE);
@@ -134,12 +159,12 @@ const Shop = () => {
         return a.name.localeCompare(b.name);
       case "best":
         return (
-          Number(Boolean(b.is_best_seller)) - Number(Boolean(a.is_best_seller)) ||
-          Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured)) ||
+          Number(Boolean(b.is_best_seller || b.bestseller)) - Number(Boolean(a.is_best_seller || a.bestseller)) ||
+          Number(Boolean(b.is_featured || b.featured)) - Number(Boolean(a.is_featured || a.featured)) ||
           a.name.localeCompare(b.name)
         );
       default:
-        return Number(Boolean(b.is_new_arrival)) - Number(Boolean(a.is_new_arrival)) || a.name.localeCompare(b.name);
+        return Number(Boolean(b.is_new_arrival || b.new_arrival)) - Number(Boolean(a.is_new_arrival || a.new_arrival)) || a.name.localeCompare(b.name);
     }
   });
 
@@ -313,7 +338,11 @@ const Shop = () => {
           <div className="flex flex-1 items-center gap-2">
             <Button
               variant={showFilters ? "default" : "outline"}
-              onClick={() => setShowFilters((v) => !v)}
+              onClick={() => {
+                const next = !showFilters;
+                setShowFilters(next);
+                if (next) trackSbEvent("filter_shop", { action: "open", category: selectedCategory });
+              }}
               className="h-10 gap-2 px-4 text-[12px]"
               aria-expanded={showFilters}
               aria-controls="shop-filters"
@@ -644,6 +673,24 @@ const Shop = () => {
 
         {/* PRODUCT GRID */}
         <section className="-mx-4 mt-6 bg-[#efefef] px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 lg:-mx-8 lg:px-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-600">
+            <span>
+              {sorted.length > 0
+                ? `Showing ${Math.min(visibleCount, sorted.length)} of ${sorted.length} pieces`
+                : "0 pieces found"}
+            </span>
+            <span className="text-gray-500">
+              {sortBy === "best"
+                ? "Best sellers first"
+                : sortBy === "newest"
+                  ? "New arrivals first"
+                  : sortBy === "price-low"
+                    ? "Lowest price first"
+                    : sortBy === "price-high"
+                      ? "Highest price first"
+                      : "A–Z"}
+            </span>
+          </div>
           {sorted.length > 0 ? (
             <>
               <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 lg:grid-cols-4">
@@ -666,11 +713,16 @@ const Shop = () => {
               <Search className="mx-auto mb-3 h-7 w-7 text-primary" />
               <h2 className="sb-section-title text-[#0a0a0a]">No pieces match those filters</h2>
               <p className="mx-auto mt-2 max-w-sm text-[12px] text-gray-600">
-                Try a different size, brand or price range. Your next favourite piece is close.
+                Try another size, brand or price range. You can also browse the full collection.
               </p>
-              <Button onClick={clearFilters} className="mt-5 h-10 px-5 text-[11px] font-bold uppercase tracking-[0.14em]" variant="hero">
-                Clear filters
-              </Button>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <Button onClick={clearFilters} className="h-10 px-5 text-[11px] font-bold uppercase tracking-[0.14em]" variant="hero">
+                  Clear filters
+                </Button>
+                <Button asChild variant="outline" className="h-10 px-5 text-[11px] font-bold uppercase tracking-[0.14em]">
+                  <Link to="/shop">Browse all</Link>
+                </Button>
+              </div>
             </div>
           )}
         </section>

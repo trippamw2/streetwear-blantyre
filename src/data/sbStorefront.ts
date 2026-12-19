@@ -1,3 +1,5 @@
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
+
 export const SB_STOREFRONT_PAGES = [
   {
     key: "home",

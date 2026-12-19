@@ -48,7 +48,7 @@ Next Steps:
 2. We prepare your items
 3. We dispatch and notify you
 
-Track: https://www.wearsb.com/track/${details.orderId}`;
+Track: https://streetwear-blantyre.vercel.app/track/${details.orderId}`;
 };
 
 export const paymentReceived = (details: OrderDetails) => {
@@ -71,7 +71,7 @@ Tracking: ${trackingCode}
 
 We will notify you when it is dispatched.
 
-Track: https://www.wearsb.com/track/${orderId}`;
+Track: https://streetwear-blantyre.vercel.app/track/${orderId}`;
 };
 
 export const orderDispatched = (update: StatusUpdate) => {
@@ -91,7 +91,7 @@ Est. Delivery: ${eta}
 
 Please ensure someone is available to receive your order.
 
-Track: https://www.wearsb.com/track/${orderId}
+Track: https://streetwear-blantyre.vercel.app/track/${orderId}
 
 Questions? Reply here.`;
 };
@@ -113,7 +113,7 @@ Ref: ${trackingCode}
 Thank you for choosing SB.
 
 Please leave a review to help other customers:
-https://www.wearsb.com/product/powerbank-001
+https://streetwear-blantyre.vercel.app/product/powerbank-001
 
 Need anything else? Just reply.`;
 };
@@ -128,7 +128,7 @@ Your order ${trackingCode} (${formatMWK(total)}) has been cancelled.
 
 If this was a mistake, we would love to help you reorder.
 
-Browse: https://www.wearsb.com/shop
+Browse: https://streetwear-blantyre.vercel.app/shop
 
 Questions? Reply here.`;
 };
@@ -143,7 +143,7 @@ ${eta ? `ETA: ${eta}` : ''}
 
 ${items.map(i => `  ${i.quantity}x ${i.name}`).join('\n')}
 
-Track: https://www.wearsb.com/track/${orderId}`;
+Track: https://streetwear-blantyre.vercel.app/track/${orderId}`;
 };
 
 export const statusCheck = (status: string, _eta?: string) => {
@@ -193,5 +193,5 @@ export const buildWhatsAppLink = (message: string, phone?: string) => {
 };
 
 export const STORE_PHONE = "265884565963";
-export const STORE_URL = "https://www.wearsb.com";
+export const STORE_URL = "https://streetwear-blantyre.vercel.app";
 export const defaultMessage = "Hi SB. I want to order.";

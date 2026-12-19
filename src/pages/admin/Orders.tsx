@@ -188,7 +188,7 @@ ${itemsList.map(i => `• ${i.quantity}× ${i.name}`).join('\n')}
 
 Total: MK ${order.total_mwk.toLocaleString()}
 
-Track: https://www.wearsb.com/track/${order.id}`;
+Track: https://streetwear-blantyre.vercel.app/track/${order.id}`;
     }
     
     window.open(buildWhatsAppLink(message, waPhone), "_blank");
