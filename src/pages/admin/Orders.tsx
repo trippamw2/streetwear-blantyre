@@ -37,6 +37,7 @@ interface Order {
   user_id: string | null;
   customer_name: string;
   customer_phone: string;
+  customer_email?: string | null;
   customer_location: string | null;
   total_mwk: number;
   subtotal_mwk?: number;
@@ -211,55 +212,24 @@ Track: https://streetwear-blantyre.vercel.app/track/${order.id}`;
     }
     setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, ...updates } : o)));
     
-    if (order && STATUS_MESSAGES[newStatus] && !markPaid) {
-      // Fetch order items for email
-      const { data: items } = await supabase.from("order_items").select("product_name, unit_price_mwk, quantity").eq("order_id", orderId);
-      const orderItems = items?.map(i => ({ name: i.product_name, quantity: i.quantity, price: i.unit_price_mwk })) || [];
-      
-      sendWhatsAppNotification(order, newStatus);
-      
-      // Send email notification based on status
+    if (order && STATUS_MESSAGES[newStatus]) {
+      // WhatsApp is the primary customer channel (manual prefilled message).
+      sendWhatsAppNotification(order, newStatus, markPaid);
+
+      // Email update to the real customer email (if stored).
       try {
-        const { sendPaymentReceivedEmail, sendDispatchedEmail, sendDeliveredEmail } = await import("@/lib/brevo");
-        const email = `${order.customer_phone.replace(/[^0-9]/g, "")}@streetwearblantyre.mw`;
-        
-        if (newStatus === "confirmed" || markPaid) {
-          sendPaymentReceivedEmail({
-            to: email,
-            toName: order.customer_name,
-            orderId: order.id,
-            adminAction: "transactional" as const,
-            items: orderItems,
-            total: order.total_mwk,
-            location: order.customer_location || "",
-            deliveryMethod: order.delivery_method || "standard",
-            type: "payment",
-          });
-        } else if (newStatus === "dispatched") {
-          sendDispatchedEmail({
-            to: email,
-            toName: order.customer_name,
-            orderId: order.id,
-            adminAction: "transactional" as const,
-            items: orderItems,
-            total: order.total_mwk,
-            location: order.customer_location || "",
-            deliveryMethod: order.delivery_method || "standard",
-            eta: "Today",
-            type: "dispatched",
-          });
-        } else if (newStatus === "delivered") {
-          sendDeliveredEmail({
-            to: email,
-            toName: order.customer_name,
-            orderId: order.id,
-            adminAction: "transactional" as const,
-            items: orderItems,
-            total: order.total_mwk,
-            location: order.customer_location || "",
-            deliveryMethod: order.delivery_method || "",
-            type: "delivered",
-          });
+        const { data: { session } } = await supabase.auth.getSession();
+        const res = await fetch("/api/order-notify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          },
+          body: JSON.stringify({ orderId, type: markPaid ? "confirmed" : newStatus }),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (result?.customerEmailSent) {
+          toast({ title: "Customer emailed", description: "Order update email sent." });
         }
       } catch (e) {
         console.warn("Order status email failed", e);
@@ -406,6 +376,11 @@ Track: https://streetwear-blantyre.vercel.app/track/${order.id}`;
                     <span className="capitalize">{status}</span>
                   </Button>
                 ))}
+              </div>
+              <div className="text-sm text-muted-foreground space-y-1">
+                <p><span className="font-medium text-foreground">Phone/WhatsApp:</span> {selectedOrder.customer_phone}</p>
+                <p><span className="font-medium text-foreground">Email:</span> {selectedOrder.customer_email || "Not provided"}</p>
+                <p><span className="font-medium text-foreground">Location:</span> {selectedOrder.customer_location || "—"}</p>
               </div>
               <div className="space-y-2">
                 {orderItems.map((item) => (

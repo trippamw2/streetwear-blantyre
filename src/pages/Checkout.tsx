@@ -32,6 +32,7 @@ const Checkout = () => {
     return {
       name: user?.user_metadata?.full_name || user?.email?.split("@")[0] || parsed.name || "",
       phone: user?.user_metadata?.phone || parsed.phone || "",
+      email: user?.email || parsed.email || "",
       location: parsed.location || "",
       deliveryNote: parsed.deliveryNote || "",
     };
@@ -302,12 +303,14 @@ const Checkout = () => {
       // Create order. The id is generated here so signed-out customers never
       // need SELECT permission on orders just to read the row back.
       const orderId = crypto.randomUUID();
+      const customerEmail = formData.email.trim().toLowerCase();
       const { error } = await supabase.from("orders").insert({
         id: orderId,
         user_id: user?.id,
         brand_id: SB_BRAND_ID,
         customer_name: formData.name,
         customer_phone: formData.phone,
+        customer_email: customerEmail || null,
         customer_location: formData.location,
         notes: formData.deliveryNote,
         subtotal_mwk: subtotal,
@@ -321,25 +324,19 @@ const Checkout = () => {
 
       if (error) throw error;
 
-      // Send order confirmation email
+      // Send order confirmation (email to real address if provided; WhatsApp remains primary).
       try {
-        const { sendOrderConfirmationEmail, sendAdminNotificationEmail } = await import("@/lib/brevo");
-        const emailParams = {
-          to: formData.phone ? `${formData.phone}@streetwear-blantyre.vercel.app` : "customer@streetwear-blantyre.vercel.app",
-          toName: formData.name,
-          orderId,
-          adminAction: "transactional" as const,
-          items: items.map(i => ({ name: i.name, quantity: i.quantity, price: i.price })),
-          total: finalTotal,
-          location: formData.location,
-          deliveryMethod: selectedDelivery?.label || "Standard",
-          eta: selectedDelivery?.estimatedDays,
-          type: "confirmation" as const,
-        };
-        await sendOrderConfirmationEmail(emailParams);
-        await sendAdminNotificationEmail({ ...emailParams, type: "payment" as const });
+        await fetch("/api/order-notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId,
+            type: "confirmation",
+            phone: cleanPhone,
+          }),
+        });
       } catch (e) {
-        console.warn("Email sending failed (non-critical):", e);
+        console.warn("Order notification failed (non-critical):", e);
       }
 
       // Add order items
@@ -383,6 +380,7 @@ const Checkout = () => {
         localStorage.setItem("sb_shipping", JSON.stringify({
           name: formData.name,
           phone: formData.phone,
+          email: formData.email,
           location: formData.location,
         }));
       } catch { /* best-effort: ignore */ }
@@ -405,7 +403,7 @@ const Checkout = () => {
       redirectToPayChangu({
         amount: finalTotal,
         currency: "MWK",
-        email: `${cleanPhone}@streetwear-blantyre.vercel.app`,
+        email: customerEmail || `${cleanPhone}@streetwear-blantyre.vercel.app`,
         firstName: formData.name.split(" ")[0],
         lastName: formData.name.split(" ").slice(1).join(" ") || "",
         txRef,
@@ -461,7 +459,7 @@ const Checkout = () => {
             {formData.location.trim().length >= 3
               ? selectedDeliverySummary
                 ? `Selected: ${selectedDeliverySummary}`
-                : `Available here: ${deliveryPreview.map((option) => `${option.label} (${option.estimatedDays}, ${option.fee === 0 ? "Free" : formatMWK(option.fee)})`).join(" · ")}`
+                : `Available here: ${deliveryPreview.map((option) => `${option.label} (${option.estimatedDays}, ${option.fee === 0 ? "Free" : formatMWK(option.fee)})`).join(' · ')}`
               : "Enter your area below to see the exact fee and timing."}
           </p>
         </div>
@@ -513,7 +511,7 @@ const Checkout = () => {
               />
             </div>
             <div>
-              <Label className="text-xs" htmlFor="checkout-phone">Phone number *</Label>
+              <Label className="text-xs" htmlFor="checkout-phone">WhatsApp / phone number *</Label>
               <Input
                 id="checkout-phone"
                 name="tel"
@@ -526,6 +524,20 @@ const Checkout = () => {
                 required
               />
             </div>
+          </div>
+          <div className="mt-3">
+            <Label className="text-xs" htmlFor="checkout-email">Email for order updates (optional)</Label>
+            <Input
+              id="checkout-email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={e => setFormData({...formData, email: e.target.value})}
+              placeholder="you@example.com"
+            />
+            <p className="mt-1 text-[11px] text-gray-500">We’ll send updates by WhatsApp and email (if provided).</p>
           </div>
         </div>
 

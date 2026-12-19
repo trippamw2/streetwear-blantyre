@@ -157,7 +157,7 @@ async function sendGiftEmail(gift: {
 }): Promise<void> {
   if (!BREVO_API_KEY || !gift.recipient_email) return;
 
-  const trackingUrl = `https://wearsb.com/gift-track/${encodeURIComponent(
+  const trackingUrl = `https://streetwear-blantyre.vercel.app/gift-track/${encodeURIComponent(
     String(gift.tracking_token ?? ""),
   )}`;
 
