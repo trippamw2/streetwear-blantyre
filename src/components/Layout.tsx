@@ -12,7 +12,7 @@ export const Layout = () => (
       Skip to content
     </a>
     <div className="relative overflow-hidden bg-[#0a0a0a] px-4 py-1.5 text-center text-[9px] font-bold uppercase tracking-[0.18em] text-white/85 sm:text-[10px]">
-      <span className="relative z-10">Your style. Your everyday. &nbsp;·&nbsp; Delivery across Malawi &nbsp;·&nbsp; WhatsApp +265 884 565 963</span>
+      <span className="relative z-10">Streetwear Blantyre by Onlinegy &nbsp;·&nbsp; Your style. Your everyday. &nbsp;·&nbsp; WhatsApp +265 884 565 963</span>
     </div>
     <Navbar />
     <main id="main-content" className="flex-1" tabIndex={-1}>
