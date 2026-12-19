@@ -39,9 +39,10 @@ const Shop = () => {
   const [selectedStyle, setSelectedStyle] = useState(styleParam);
   const [selectedCulture, setSelectedCulture] = useState(searchParams.get("culture") || "");
   const [searchQuery, setSearchQuery] = useState(qParam);
-  const [sortBy, setSortBy] = useState<"newest" | "best" | "price-low" | "price-high" | "name">(
-    searchParams.get("sort") === "best" ? "best" : "newest",
-  );
+  const [sortBy, setSortBy] = useState<"newest" | "best" | "price-low" | "price-high" | "name">(() => {
+    const s = searchParams.get("sort");
+    return s === "best" || s === "price-low" || s === "price-high" || s === "name" ? s : "newest";
+  });
   const [showFilters, setShowFilters] = useState(false);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedSize, setSelectedSize] = useState<string>("all");
@@ -334,11 +335,16 @@ const Shop = () => {
               <ArrowUpDown className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                onChange={(e) => {
+                  const v = e.target.value as typeof sortBy;
+                  setSortBy(v);
+                  updateParam("sort", v === "newest" ? "" : v);
+                }}
                 aria-label="Sort products"
                 className="h-10 w-full appearance-none rounded-none border border-black/15 bg-white pl-10 pr-9 text-[12px] font-medium text-gray-900 focus:border-primary focus:outline-none sm:w-auto"
               >
                 <option value="newest">Newest</option>
+                <option value="best">Best sellers</option>
                 <option value="price-low">Price: low to high</option>
                 <option value="price-high">Price: high to low</option>
                 <option value="name">Name</option>

@@ -206,11 +206,13 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
               {getBrandName(product.brand)}
             </span>
             <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-gray-500">
-              {rating > 0 && (
+              {rating > 0 ? (
                 <>
                   <Star className="h-3 w-3 fill-[#141414] text-[#141414]" />
                   {rating.toFixed(1)}
                 </>
+              ) : (
+                <span className="text-gray-400">New</span>
               )}
             </span>
           </div>
@@ -252,6 +254,11 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             {isOnSale && discountPercent > 0 && (
               <span className="pb-0.5 text-[10px] text-gray-400 line-through">{formatMWK(product.price)}</span>
             )}
+          </div>
+
+          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.08em] text-gray-500">
+            <span>{isInStock ? (stockQty <= 5 ? `Only ${stockQty} left` : "In stock") : "Out of stock"}</span>
+            <span>MW delivery</span>
           </div>
 
           <Button

@@ -161,6 +161,19 @@ const ProductDetail = () => {
     fetchReviews();
   }, [fetchReviews]);
 
+  // Recently viewed (local only, real browsing behavior)
+  useEffect(() => {
+    if (!product?.id) return;
+    try {
+      const key = "sb_recently_viewed";
+      const ids = (JSON.parse(localStorage.getItem(key) || "[]") as string[]).filter(Boolean);
+      const next = [product.id, ...ids.filter((id) => id !== product.id)].slice(0, 8);
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }, [product?.id]);
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
@@ -254,6 +267,18 @@ const ProductDetail = () => {
 
   const completeLook = getCompleteLookProducts(product, products, completeLookRules, relations, 4);
   const related = getRelatedProducts(product, products, relations, 4);
+  const recentlyViewed = (() => {
+    try {
+      const ids = (JSON.parse(localStorage.getItem("sb_recently_viewed") || "[]") as string[]).filter(Boolean);
+      return ids
+        .filter((id) => id !== product.id)
+        .map((id) => products.find((p) => p.id === id))
+        .filter(Boolean)
+        .slice(0, 4) as typeof products;
+    } catch {
+      return [] as typeof products;
+    }
+  })();
 
   const selectedTypeName = selectedVariant?.sizeLabel ||
     (variants.length === 0
@@ -1110,6 +1135,20 @@ const ProductDetail = () => {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {related.map((p, i) => (
+                <ProductCard key={p.id} product={p} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {recentlyViewed.length > 0 && (
+          <div className="mt-16">
+            <div className="mb-6">
+              <p className="eyebrow mb-2 text-primary">Recently viewed</p>
+              <h2 className="sb-section-title text-[#0a0a0a]">Pick up where you left off</h2>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {recentlyViewed.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
             </div>
