@@ -310,6 +310,16 @@ export default async function handler(req: any, res: any) {
     await sendGiftEmail(gift);
   }
 
+  // SB order paid => confirmed notification (SMS + email). Idempotent.
+  if (outcome === "paid" && firstTransition && (result as any)?.order_id) {
+    try {
+      const { dispatchOrderNotificationById } = await import("./_lib/notifications");
+      await dispatchOrderNotificationById(String((result as any).order_id), "confirmed", { service: supabase as any });
+    } catch (notifyError) {
+      console.error("Payment callback: order notification failed", notifyError);
+    }
+  }
+
   if (outcome === "amount_mismatch" || outcome === "currency_mismatch") {
     console.error("Payment callback rejected", txRef, outcome, result);
   }

@@ -248,6 +248,15 @@ export default async function handler(req: any, res: any) {
         ? "failed"
         : "pending";
 
+  if (status === "paid" && outcome === "paid" && kind === "order") {
+    try {
+      const { dispatchOrderNotificationById } = await import("./_lib/notifications");
+      await dispatchOrderNotificationById(recordId, "confirmed", { service: supabase as any });
+    } catch (notifyError) {
+      console.error("verify: order notification failed", notifyError);
+    }
+  }
+
   return res.status(200).json({
     status,
     outcome,
