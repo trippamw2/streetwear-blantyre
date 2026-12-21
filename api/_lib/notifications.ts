@@ -175,15 +175,15 @@ export function buildEmailHtml(order: OrderLike, trigger: Exclude<NotificationTr
   </div></body></html>`;
 }
 
-function getServiceClient() {
+function getServiceClient(): any {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) throw new Error("Supabase service configuration is missing");
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
-async function wasAlreadySent(service: ReturnType<typeof createClient>, orderId: string, channel: NotificationChannel, trigger: NotificationTrigger) {
-  const { data } = await service
+async function wasAlreadySent(service: any, orderId: string, channel: NotificationChannel, trigger: NotificationTrigger) {
+  const { data }: any = await service
     .from("notification_logs")
     .select("id")
     .eq("order_id", orderId)
@@ -194,7 +194,7 @@ async function wasAlreadySent(service: ReturnType<typeof createClient>, orderId:
   return Boolean(data?.id);
 }
 
-async function logNotification(service: ReturnType<typeof createClient>, row: {
+async function logNotification(service: any, row: {
   order_id: string; channel: NotificationChannel; status_trigger: NotificationTrigger; recipient: string;
   provider_message_id?: string | null; provider_cost?: number | null; delivery_status: DeliveryStatus; error_message?: string | null;
 }) {
@@ -272,8 +272,8 @@ export async function sendBrevoEmail(order: OrderLike, trigger: Exclude<Notifica
   return { channel: "email", status: "sent", recipient: email, providerMessageId: json?.messageId ? String(json.messageId) : null };
 }
 
-export async function loadSbOrderForNotification(service: ReturnType<typeof createClient>, orderId: string): Promise<OrderLike | null> {
-  const { data: order, error } = await service
+export async function loadSbOrderForNotification(service: any, orderId: string): Promise<OrderLike | null> {
+  const { data: order, error }: any = await service
     .from("orders")
     .select("id, brand_id, status, payment_status, total_mwk, customer_name, customer_phone, customer_email, customer_location")
     .eq("id", orderId)
@@ -307,7 +307,7 @@ export async function loadSbOrderForNotification(service: ReturnType<typeof crea
 export async function dispatchOrderNotification(
   order: OrderLike,
   newStatus: NotificationTrigger,
-  opts?: { service?: ReturnType<typeof createClient>; sendSms?: boolean; sendEmail?: boolean }
+  opts?: { service?: any; sendSms?: boolean; sendEmail?: boolean }
 ): Promise<{ ok: boolean; results: NotificationResult[] }> {
   const service = opts?.service || getServiceClient();
   const results: NotificationResult[] = [];
@@ -385,7 +385,7 @@ export async function dispatchOrderNotification(
 export async function dispatchOrderNotificationById(
   orderId: string,
   newStatus: NotificationTrigger,
-  opts?: { service?: ReturnType<typeof createClient> }
+  opts?: { service?: any }
 ) {
   const service = opts?.service || getServiceClient();
   const order = await loadSbOrderForNotification(service, orderId);
