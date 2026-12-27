@@ -823,22 +823,22 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
     case "final_cta":
       return (
         <section className="bg-[#0a0a0a] text-white">
-          <div className="grid min-h-[420px] lg:grid-cols-2">
-            <div className="relative min-h-[320px] overflow-hidden bg-[#111] sm:min-h-[420px]">
+          <div className="grid lg:grid-cols-2">
+            <div className="w-full bg-[#111]">
               {section.imageUrl ? (
                 <img
                   src={section.imageUrl}
                   alt={section.imageAlt || ""}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="block h-auto w-full object-contain"
                   loading="lazy"
                   decoding="async"
                 />
               ) : (
-                <div className="absolute inset-0 bg-[#1a1a1a]" />
+                <div className="min-h-[320px] w-full bg-[#1a1a1a]" />
               )}
             </div>
             <div className="flex items-center">
-              <div className="container py-10 sm:py-14 lg:max-w-none lg:px-12 xl:px-16">
+              <div className="w-full px-5 py-10 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
                 {section.eyebrow && (
                   <p className="sb-ui-label text-white/60">
                     {section.eyebrow}
