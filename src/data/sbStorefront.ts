@@ -365,8 +365,8 @@ const homeDefaults: SbStorefrontSection[] = [
     body: "Campus. Town. Weekend. Show up in SB.",
     ctaLabel: "Shop the collection",
     ctaHref: "/shop",
-    imageUrl: HOME_STREET,
-    imageAlt: "SB streetwear campaign",
+    imageUrl: "/images/sb/campaign-urban-crew.jpg",
+    imageAlt: "Young people in urban streetwear",
   }),
   section("home", "trust-support", "trust_support", 70, {
     eyebrow: "Why shop SB",
