@@ -822,59 +822,62 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
     case "final_cta":
       return (
-        <section className="relative overflow-hidden bg-[#0a0a0a] text-white">
-          {section.imageUrl && (
-            <div className="absolute inset-0">
-              <img
-                src={section.imageUrl}
-                alt={section.imageAlt || ""}
-                className="h-full w-full object-cover object-center brightness-[0.45]"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/20" />
-            </div>
-          )}
-          <div className="container relative grid gap-6 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              {section.eyebrow && (
-                <p className="sb-ui-label text-white/60">
-                  {section.eyebrow}
-                </p>
+        <section className="bg-[#0a0a0a] text-white">
+          <div className="grid min-h-[420px] lg:grid-cols-2">
+            <div className="relative min-h-[320px] overflow-hidden bg-[#111] sm:min-h-[420px]">
+              {section.imageUrl ? (
+                <img
+                  src={section.imageUrl}
+                  alt={section.imageAlt || ""}
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="absolute inset-0 bg-[#1a1a1a]" />
               )}
-              <h2 className="mt-4 max-w-3xl sb-editorial-title">
-                {section.heading}
-                {section.headingAccent && (
-                  <span className="text-white/55"> {section.headingAccent}</span>
+            </div>
+            <div className="flex items-center">
+              <div className="container py-10 sm:py-14 lg:max-w-none lg:px-12 xl:px-16">
+                {section.eyebrow && (
+                  <p className="sb-ui-label text-white/60">
+                    {section.eyebrow}
+                  </p>
                 )}
-              </h2>
-              {section.subheading && (
-                <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/80">
-                  {section.subheading}
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:pb-2">
-              {section.ctaLabel && section.ctaHref && (
-                <SectionLink
-                  href={section.ctaHref}
-                  className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
-                >
-                  {section.ctaLabel} <ArrowRight className="h-4 w-4" />
-                </SectionLink>
-              )}
-              {section.secondaryCtaLabel && section.secondaryCtaHref ? (
-                <SectionLink
-                  href={section.secondaryCtaHref}
-                  className="sb-action border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  {section.secondaryCtaLabel}
-                </SectionLink>
-              ) : section.secondaryCtaLabel ? (
-                <p className="self-center text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
-                  {section.secondaryCtaLabel}
-                </p>
-              ) : null}
+                <h2 className="mt-4 max-w-xl sb-editorial-title">
+                  {section.heading}
+                  {section.headingAccent && (
+                    <span className="block text-white/55"> {section.headingAccent}</span>
+                  )}
+                </h2>
+                {section.subheading && (
+                  <p className="mt-5 max-w-md text-[14px] leading-relaxed text-white/78">
+                    {section.subheading}
+                  </p>
+                )}
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  {section.ctaLabel && section.ctaHref && (
+                    <SectionLink
+                      href={section.ctaHref}
+                      className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
+                    >
+                      {section.ctaLabel} <ArrowRight className="h-4 w-4" />
+                    </SectionLink>
+                  )}
+                  {section.secondaryCtaLabel && section.secondaryCtaHref ? (
+                    <SectionLink
+                      href={section.secondaryCtaHref}
+                      className="sb-action border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
+                    >
+                      {section.secondaryCtaLabel}
+                    </SectionLink>
+                  ) : section.secondaryCtaLabel ? (
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                      {section.secondaryCtaLabel}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
             </div>
           </div>
         </section>
