@@ -338,7 +338,7 @@ const homeDefaults: SbStorefrontSection[] = [
       {
         label: "Shirts",
         slug: "short-sleeve-shirts",
-        image: DETAIL,
+        image: "/images/sb/shirts-streetwear-portrait.png",
         caption: "SB Clothing",
         cta: "Shop now",
       },
