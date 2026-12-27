@@ -391,13 +391,16 @@ const homeDefaults: SbStorefrontSection[] = [
     },
   }),
   section("home", "final-cta", "final_cta", 80, {
-    eyebrow: "SB Streetwear",
-    heading: "Your next fit",
-    headingAccent: "starts here.",
-    ctaLabel: "Shop now",
-    ctaHref: "/shop",
-    secondaryCtaLabel: "WhatsApp us",
-    secondaryCtaHref: "https://wa.me/265884565963",
+    eyebrow: "SB Print Studio",
+    heading: "Wear where you belong.",
+    headingAccent: "",
+    subheading: "Your city. Your campus. Your crew. Your culture. Put what represents you on a tee worth wearing.",
+    ctaLabel: "Create Your Tee",
+    ctaHref: "/print-studio",
+    secondaryCtaLabel: "Group orders. Rush production. Secure checkout.",
+    secondaryCtaHref: "",
+    imageUrl: "/images/sb/final-cta-graphic-tees.jpg",
+    imageAlt: "SB graphic tees streetwear",
   }),
 ];
 
