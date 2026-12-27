@@ -411,7 +411,19 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
       return (
         <section className="relative isolate min-h-[72svh] overflow-hidden bg-[#0a0a0a] sm:min-h-[84svh]">
           <div className="absolute inset-0 bg-[#0a0a0a]">
-            {section.imageUrl && (
+            {section.imageUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(section.imageUrl) ? (
+              <video
+                className="h-full w-full object-cover object-[center_20%] scale-[1.01]"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={section.secondaryImageUrl || undefined}
+              >
+                <source src={section.imageUrl} />
+              </video>
+            ) : section.imageUrl ? (
               <img
                 src={imageSource(section)}
                 alt={section.imageAlt || ""}
@@ -420,7 +432,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 {...({ fetchpriority: "high" } as Record<string, string>)}
                 decoding="async"
               />
-            )}
+            ) : null}
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
 
@@ -660,9 +672,10 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                       <img
                         src={item.image}
                         alt={item.label}
-                        className="h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.02]"
+                        className="h-full w-full object-cover object-top brightness-[0.90] contrast-[1.06] saturate-[0.92] transition-transform duration-[900ms] ease-out group-hover:scale-[1.02]"
                         loading="lazy"
                         decoding="async"
+                        fetchPriority="low"
                       />
                     ) : (
                       <div className="h-full w-full bg-[#e7e7e4]" />
