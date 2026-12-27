@@ -3,7 +3,7 @@ import { CreditCard, MessageCircle, RefreshCw, Truck } from "lucide-react";
 const items = [
   { icon: Truck, title: "Malawi delivery", description: "Blantyre 1 to 3 days. Other areas 3 to 5 working days. Free over MWK 50,000." },
   { icon: CreditCard, title: "PayChangu checkout", description: "Airtel Money, TNM Mpamba, Visa, Mastercard." },
-  { icon: RefreshCw, title: "Easy exchange", description: "14-day size exchange. 30-day quality cover for faults." },
+  { icon: RefreshCw, title: "Easy exchange", description: "14 day size exchange. 30 day quality cover for faults." },
   { icon: MessageCircle, title: "Real WhatsApp help", description: "Streetwear Blantyre by Onlinegy: +265 884 565 963." },
 ];
 

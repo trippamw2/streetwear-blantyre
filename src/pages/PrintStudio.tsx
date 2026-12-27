@@ -66,7 +66,7 @@ const PrintStudio = () => {
           {PRINT_COLLECTIONS.map((collection, index) => (
             <Link
               key={collection.key}
-              to="/print-studio/designs"
+              to={`/print-studio/designs?theme=${collection.key}`}
               className="group relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-[#0f0f10] p-5 text-white transition-opacity duration-200 hover:opacity-95 sm:min-h-[320px]"
             >
               <img

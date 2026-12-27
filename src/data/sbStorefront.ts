@@ -110,12 +110,9 @@ export interface SbSectionTypeDefinition {
   defaults?: Partial<SbStorefrontSection>;
 }
 
-const HOME_HERO = "/images/sb/home-menu.jpg";
 const HOME_STREET = "/images/sb/home-street.jpg";
 const LIFESTYLE = "/images/sb/blue-streetwear-squad.jpg";
 const DETAIL = "/images/sb/urban-blue-style-duo.jpg";
-const CAMPAIGN = "/images/sb/hero-campaign.jpg";
-const LOOK_ONE = "/images/sb/look-01.jpg";
 const STREET_CAMPAIGN = "/images/sb/street-campaign.jpg";
 
 export const SB_SECTION_TYPES: SbSectionTypeDefinition[] = [
@@ -325,7 +322,7 @@ const homeDefaults: SbStorefrontSection[] = [
       {
         label: "T Shirts",
         slug: "t-shirts",
-        image: HOME_STREET,
+        image: "/images/sb/tshirts-urban-saint-love-duo.jpg",
         caption: "SB Clothing",
         cta: "Shop now",
       },

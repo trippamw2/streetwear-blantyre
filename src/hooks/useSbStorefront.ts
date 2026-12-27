@@ -5,7 +5,6 @@ import {
   defaultSectionsForPage,
   mapStorefrontRow,
   type SbStorefrontSection,
-  type SbSectionType,
 } from "@/data/sbStorefront";
 
 function sortSections(sections: SbStorefrontSection[]) {
@@ -111,16 +110,4 @@ export function useAllSbStorefrontSections() {
   }, [refresh]);
 
   return { sections, loading, error, refresh };
-}
-
-export function useSbStorefrontSection(
-  pageKey: string,
-  sectionType: SbSectionType,
-) {
-  const { sections, loading } = useSbStorefrontSections(pageKey);
-  return {
-    section: sections.find((entry) => entry.sectionType === sectionType) || null,
-    sections,
-    loading,
-  };
 }

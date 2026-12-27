@@ -269,7 +269,6 @@ const Shop = () => {
     return (
       <div className="bg-white">
         <div className="container py-8 sm:py-12">
-          <PromotionSlider page="shop" className="mb-6" />
           <PageSkeleton />
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { PrintDesignCard } from "@/components/print-studio/PrintDesignCard";
-import { getPrintMoment, PRINT_MOMENTS } from "@/data/sbPrintStudio";
+import { getPrintCollection, getPrintMoment, PRINT_COLLECTIONS, PRINT_MOMENTS, PRINT_THEME_MOMENTS } from "@/data/sbPrintStudio";
 import { usePrintDesigns, usePrintPricing } from "@/hooks/useSbPrintStudio";
 
 const MOMENT_IMAGE: Record<string, string> = {
@@ -19,9 +19,11 @@ const MOMENT_IMAGE: Record<string, string> = {
 
 const PrintMomentPage = () => {
   const { momentKey: rawMomentKey } = useParams<{ momentKey: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const momentKey = rawMomentKey || "";
   const isAllDesigns = momentKey === "" || momentKey === "all" || momentKey === "designs";
   const moment = getPrintMoment(momentKey);
+  const activeTheme = isAllDesigns ? getPrintCollection(searchParams.get("theme")) : undefined;
   const { pricing } = usePrintPricing();
   const { designs, loading } = usePrintDesigns(isAllDesigns ? undefined : momentKey);
   const [search, setSearch] = useState("");
@@ -32,18 +34,21 @@ const PrintMomentPage = () => {
     return <Navigate to={momentKey === "other" ? "/print-studio/custom" : "/print-studio"} replace />;
   }
 
-  const pageTitle = isAllDesigns ? "All Designs" : `${moment!.label} T-Shirts`;
-  const pageHeadline = isAllDesigns ? "Find the design that fits your moment." : moment!.headline;
-  const pageDescription = isAllDesigns
+  const pageTitle = activeTheme ? `${activeTheme.label} Designs` : isAllDesigns ? "All Designs" : `${moment!.label} Tees`;
+  const pageHeadline = activeTheme ? `${activeTheme.label} tees that represent you.` : isAllDesigns ? "Find the design that fits your moment." : moment!.headline;
+  const pageDescription = activeTheme
+    ? `${activeTheme.description} Personalise an SB design and make it yours.`
+    : isAllDesigns
     ? "Browse every SB Print Studio design across birthdays, weddings, graduations, crews, sports and more. Personalise it and make it yours."
-    : `${moment!.headline} Personalised ${moment!.label.toLowerCase()} T-shirts made by SB Print Studio in Malawi.`;
-  const pagePath = isAllDesigns ? "/print-studio/designs" : `/print-studio/${moment!.key}`;
-  const heroImage = isAllDesigns ? "/images/sb/hero-campaign.jpg" : MOMENT_IMAGE[moment!.key] || "/images/sb/hero-campaign.jpg";
-  const heroEyebrow = isAllDesigns ? "SB Print Studio" : moment!.label;
+    : `${moment!.headline} Personalised ${moment!.label.toLowerCase()} tees made by SB Print Studio in Malawi.`;
+  const pagePath = activeTheme ? `/print-studio/designs?theme=${activeTheme.key}` : isAllDesigns ? "/print-studio/designs" : `/print-studio/${moment!.key}`;
+  const heroImage = activeTheme?.image || (isAllDesigns ? "/images/sb/hero-campaign.jpg" : MOMENT_IMAGE[moment!.key] || "/images/sb/hero-campaign.jpg");
+  const heroEyebrow = activeTheme ? "SB Print Studio" : isAllDesigns ? "SB Print Studio" : moment!.label;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     let list = designs.filter((d) => {
+      if (activeTheme && !PRINT_THEME_MOMENTS[activeTheme.key].includes(d.momentKey as never)) return false;
       if (isAllDesigns && activeMoment !== "all" && d.momentKey !== activeMoment) return false;
       if (!q) return true;
       const hay = `${d.name} ${d.description || ""} ${d.momentKey}`.toLowerCase();
@@ -53,7 +58,7 @@ const PrintMomentPage = () => {
     if (sort === "price-high") list = [...list].sort((a, b) => (b.basePriceMwk ?? pricing.singleBasePriceMwk) - (a.basePriceMwk ?? pricing.singleBasePriceMwk));
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [designs, search, activeMoment, isAllDesigns, sort, pricing.singleBasePriceMwk]);
+  }, [designs, search, activeMoment, activeTheme, isAllDesigns, sort, pricing.singleBasePriceMwk]);
 
   return (
     <div className="bg-[#fbfbfc] text-[#141414]">
@@ -91,7 +96,7 @@ const PrintMomentPage = () => {
       <section id="designs" className="container scroll-mt-24 py-10 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">{isAllDesigns ? "All designs" : `${moment!.label} collection`}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#141414]/65">{activeTheme ? `${activeTheme.label} collection` : isAllDesigns ? "All designs" : `${moment!.label} collection`}</p>
             <h2 className="mt-2 sb-section-title text-[#0a0a0a]">Start with a design. Make it yours.</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-gray-600">
@@ -147,20 +152,30 @@ const PrintMomentPage = () => {
 
       <section className="border-t border-black/[0.06] bg-[#f6f6f4] py-10 sm:py-14">
         <div className="container">
-          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">More moments</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#141414]/65">{activeTheme ? "More themes" : "More moments"}</p>
           <div className="mt-6 flex flex-wrap gap-2">
+            {isAllDesigns && PRINT_COLLECTIONS.map((collection) => (
+              <button
+                key={collection.key}
+                type="button"
+                onClick={() => { setActiveMoment("all"); setSearchParams(collection.key === activeTheme?.key ? {} : { theme: collection.key }); }}
+                className={`border px-4 py-2 text-xs font-semibold ${activeTheme?.key === collection.key ? "border-[#141414] bg-[#141414] text-white" : "border-black/10 bg-white text-gray-700 hover:border-[#141414] hover:text-[#141414]"}`}
+              >
+                {collection.label}
+              </button>
+            ))}
             {isAllDesigns && (
-              <button type="button" onClick={() => setActiveMoment("all")} className={`border px-4 py-2 text-xs font-semibold ${activeMoment === "all" ? "border-primary bg-primary text-white" : "border-black/10 bg-white text-gray-700"}`}>
+              <button type="button" onClick={() => { setActiveMoment("all"); setSearchParams({}); }} className={`border px-4 py-2 text-xs font-semibold ${!activeTheme && activeMoment === "all" ? "border-[#141414] bg-[#141414] text-white" : "border-black/10 bg-white text-gray-700"}`}>
                 All designs
               </button>
             )}
             {PRINT_MOMENTS.filter((item) => item.key !== "other" && (isAllDesigns || item.key !== moment!.key)).map((item) => (
               isAllDesigns ? (
-                <button key={item.key} type="button" onClick={() => setActiveMoment(item.key)} className={`border px-4 py-2 text-xs font-semibold ${activeMoment === item.key ? "border-primary bg-primary text-white" : "border-black/10 bg-white text-gray-700 hover:border-primary hover:text-primary"}`}>
+                <button key={item.key} type="button" onClick={() => setActiveMoment(item.key)} className={`border px-4 py-2 text-xs font-semibold ${activeMoment === item.key ? "border-[#141414] bg-[#141414] text-white" : "border-black/10 bg-white text-gray-700 hover:border-[#141414] hover:text-[#141414]"}`}>
                   {item.label}
                 </button>
               ) : (
-                <Link key={item.key} to={`/print-studio/${item.key}`} className="border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-gray-700 transition-colors hover:border-primary hover:text-primary">
+                <Link key={item.key} to={`/print-studio/${item.key}`} className="border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-gray-700 transition-colors hover:border-[#141414] hover:text-[#141414]">
                   {item.label}
                 </Link>
               )

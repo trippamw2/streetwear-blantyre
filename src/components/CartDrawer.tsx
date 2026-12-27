@@ -9,11 +9,11 @@ import { ShoppingBag, Minus, Plus, Trash2, ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
-  const { items, subtotal, deliveryFee, total, count, setQuantity, remove, add } = useCart();
-  const { settings } = useDeliverySettings();
-  const { products } = useProducts();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { items, subtotal, deliveryFee, total, count, setQuantity, remove, add } = useCart();
+  const { settings } = useDeliverySettings({ enabled: open });
+  const { products } = useProducts({ enabled: open });
+  const navigate = useNavigate();
 
   const upsell = useMemo(() => {
     const inCart = new Set(items.map((i) => i.productId).filter(Boolean));
@@ -197,7 +197,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                     Free delivery on orders over {formatMWK(settings.freeDeliveryThreshold)}
                   </p>
                 )}
-                <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. SB may confirm details by WhatsApp/phone.</p>
+                <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. SB may confirm details by WhatsApp or phone.</p>
                 <div className="flex items-center justify-between font-bold text-base border-t border-black/[0.08] pt-3">
                   <span className="uppercase tracking-[0.08em] text-[12px]">Total</span>
                   <span>{formatMWK(total)}</span>
@@ -216,9 +216,9 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 </Link>
               </Button>
               <div className="grid grid-cols-3 gap-2 text-[10px] text-gray-600">
-                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">Secure PayChangu</div>
-                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">14-day exchange</div>
-                <div className="rounded-md bg-gray-50 px-2 py-2 text-center font-medium">WhatsApp help</div>
+                <div className="bg-[#f6f6f4] px-2 py-2 text-center font-medium">Secure PayChangu</div>
+                <div className="bg-[#f6f6f4] px-2 py-2 text-center font-medium">14 day exchange</div>
+                <div className="bg-[#f6f6f4] px-2 py-2 text-center font-medium">WhatsApp help</div>
               </div>
               <p className="text-[11px] text-center text-gray-500">Airtel Money, TNM Mpamba, Visa & Mastercard · <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">+265 884 565 963</a></p>
             </div>

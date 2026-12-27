@@ -18,7 +18,6 @@ export interface PrintMoment {
   headline: string;
   description: string;
   cta: string;
-  cardTone: string;
 }
 
 export const PRINT_MOMENTS: PrintMoment[] = [
@@ -27,54 +26,48 @@ export const PRINT_MOMENTS: PrintMoment[] = [
     label: "Birthday",
     headline: "Make their birthday unforgettable.",
     description:
-      "Personalised birthday T-shirts, age designs, names, birthday crews and matching shirts.",
+      "Personalised birthday tees, age designs, names, birthday crews and matching shirts.",
     cta: "Shop Birthday Designs",
-    cardTone: "from-[#102C54] to-[#1a3f73]",
   },
   {
     key: "anniversary",
     label: "Anniversary",
     headline: "Some dates deserve to be worn.",
     description:
-      "Couple T-shirts, names, dates, relationship designs and personalised romantic pieces.",
+      "Couple tees, names, dates, relationship designs and personalised romantic pieces.",
     cta: "Shop Anniversary Designs",
-    cardTone: "from-[#2a1f2f] to-[#102C54]",
   },
   {
     key: "wedding",
     label: "Wedding",
     headline: "One day. One crew. One story.",
     description:
-      "Bride, groom, bridesmaids, groomsmen, family and wedding crew T-shirts.",
+      "Bride, groom, bridesmaids, groomsmen, family and wedding crew tees.",
     cta: "Shop Wedding Designs",
-    cardTone: "from-[#1f2937] to-[#102C54]",
   },
   {
     key: "baby",
     label: "Baby",
     headline: "Small moments. Big memories.",
     description:
-      "Baby shower, mum-to-be, dad-to-be, newborn and first-birthday designs.",
+      "Baby shower, mum to be, dad to be, newborn and first birthday designs.",
     cta: "Shop Baby Designs",
-    cardTone: "from-[#334155] to-[#102C54]",
   },
   {
     key: "graduation",
     label: "Graduation",
     headline: "You earned the moment. Wear it.",
     description:
-      "Graduate names, degree/programme, graduation year and class designs.",
+      "Graduate names, degree and programme, graduation year and class designs.",
     cta: "Shop Graduation Designs",
-    cardTone: "from-[#111827] to-[#102C54]",
   },
   {
     key: "friends",
     label: "Friends/Group",
     headline: "Your people. Your identity.",
     description:
-      "Friendship groups, trips, reunions, squads and matching group T-shirts.",
+      "Friendship groups, trips, reunions, squads and matching group tees.",
     cta: "Shop Group Designs",
-    cardTone: "from-[#102C54] to-[#0f172a]",
   },
   {
     key: "sports",
@@ -83,7 +76,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
     description:
       "Team shirts, supporter designs, player numbers, names and sports groups.",
     cta: "Shop Sports Designs",
-    cardTone: "from-[#0f172a] to-[#102C54]",
   },
   {
     key: "other",
@@ -92,7 +84,6 @@ export const PRINT_MOMENTS: PrintMoment[] = [
     description:
       "Describe any other occasion and request a custom design made for your moment.",
     cta: "Request Custom Design",
-    cardTone: "from-[#1e293b] to-[#102C54]",
   },
 ];
 
@@ -133,6 +124,17 @@ export const PRINT_COLLECTIONS: PrintCollection[] = [
     image: "/images/sb/sb-vibe-urban-trio.jpg",
   },
 ];
+
+/** Frontend projection of the four SB themes onto real design moment keys. */
+export const PRINT_THEME_MOMENTS: Record<PrintCollection["key"], PrintMomentKey[]> = {
+  city: ["birthday", "anniversary", "wedding", "baby"],
+  campus: ["graduation", "sports"],
+  crew: ["friends", "sports", "wedding"],
+  culture: ["birthday", "anniversary", "graduation", "friends", "baby"],
+};
+
+export const getPrintCollection = (key?: string | null) =>
+  PRINT_COLLECTIONS.find((collection) => collection.key === key);
 
 export interface PrintField {
   key: string;
@@ -567,8 +569,6 @@ export function estimateCompletionDate(
   }
   return { ok: true, date: est };
 }
-
-export const PRINT_ORDER_REF_PREFIX = "SBP";
 
 export const buildPrintRequestRef = () => {
   const now = new Date();

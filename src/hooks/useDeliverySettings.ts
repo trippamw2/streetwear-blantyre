@@ -13,48 +13,65 @@ const DEFAULT_SETTINGS: DeliverySettings = {
   expressDeliveryFee: 8500,
 };
 
-export function useDeliverySettings() {
-  const [settings, setSettings] = useState<DeliverySettings>(DEFAULT_SETTINGS);
-  const [loading, setLoading] = useState(true);
+let cachedSettings: DeliverySettings | null = null;
+let inflightSettings: Promise<DeliverySettings> | null = null;
 
-  const fetchSettings = useCallback(async () => {
+async function loadDeliverySettings(): Promise<DeliverySettings> {
+  if (cachedSettings) return cachedSettings;
+  if (inflightSettings) return inflightSettings;
+  inflightSettings = (async () => {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("key, value")
+      .in("key", ["free_delivery_threshold", "delivery_fee", "express_delivery_fee"]);
+    if (error) throw error;
+    const settingsMap: Record<string, string> = {};
+    data?.forEach((s) => {
+      settingsMap[s.key] = s.value;
+    });
+    const next: DeliverySettings = {
+      freeDeliveryThreshold: Number(settingsMap.free_delivery_threshold) || DEFAULT_SETTINGS.freeDeliveryThreshold,
+      deliveryFee: Number(settingsMap.delivery_fee) || DEFAULT_SETTINGS.deliveryFee,
+      expressDeliveryFee: Number(settingsMap.express_delivery_fee) || DEFAULT_SETTINGS.expressDeliveryFee,
+    };
+    cachedSettings = next;
+    return next;
+  })().finally(() => {
+    inflightSettings = null;
+  });
+  return inflightSettings;
+}
+
+export function useDeliverySettings(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? true;
+  const [settings, setSettings] = useState<DeliverySettings>(cachedSettings || DEFAULT_SETTINGS);
+  const [loading, setLoading] = useState(enabled && !cachedSettings);
+
+  const fetchSettings = useCallback(async (force = false) => {
+    if (!enabled && !force) {
+      setLoading(false);
+      return;
+    }
     try {
-      const { data, error } = await supabase
-        .from("site_settings")
-        .select("key, value")
-        .in("key", ["free_delivery_threshold", "delivery_fee", "express_delivery_fee"]);
-
-      if (error) {
-        console.error("Fetch settings error:", error);
-        setSettings(DEFAULT_SETTINGS);
-        return;
-      }
-
-      const settingsMap: Record<string, string> = {};
-      data?.forEach((s) => {
-        settingsMap[s.key] = s.value;
-      });
-
-      setSettings({
-        freeDeliveryThreshold: Number(settingsMap.free_delivery_threshold) || DEFAULT_SETTINGS.freeDeliveryThreshold,
-        deliveryFee: Number(settingsMap.delivery_fee) || DEFAULT_SETTINGS.deliveryFee,
-        expressDeliveryFee: Number(settingsMap.express_delivery_fee) || DEFAULT_SETTINGS.expressDeliveryFee,
-      });
+      if (force) cachedSettings = null;
+      setLoading(!cachedSettings);
+      const next = await loadDeliverySettings();
+      setSettings(next);
     } catch (err) {
       console.error("Settings fetch error:", err);
       setSettings(DEFAULT_SETTINGS);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [enabled]);
 
   useEffect(() => {
-    fetchSettings();
+    void fetchSettings();
   }, [fetchSettings]);
 
   return {
     settings,
     loading,
-    refresh: fetchSettings,
+    refresh: () => fetchSettings(true),
   };
 }

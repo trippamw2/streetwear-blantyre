@@ -11,167 +11,149 @@ interface InventoryRecord {
   cost_price_mwk: number;
 }
 
-export function useProducts() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+let cachedProducts: Product[] | null = null;
+let inflightProducts: Promise<Product[]> | null = null;
+
+export function useProducts(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? true;
+  const [products, setProducts] = useState<Product[]>(cachedProducts || []);
+  const [loading, setLoading] = useState(enabled && !cachedProducts);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchProducts = useCallback(async () => {
+  const fetchProducts = useCallback(async (force = false) => {
+    if (!enabled && !force) {
+      setLoading(false);
+      return;
+    }
     try {
-      setLoading(true);
       setError(null);
-
-      // Fetch active products from database
-      const { data: productsArray, error: fetchError } = await supabase
-        .from("products")
-        .select("*")
-        .eq("brand_id", SB_BRAND_ID)
-        .or("is_active.eq.true,is_active.is.null");
-
-      if (fetchError) {
-        console.error("Products fetch error:", fetchError);
-        setError("Failed to load products");
-        setProducts([]);
+      if (force) cachedProducts = null;
+      if (cachedProducts) {
+        setProducts(cachedProducts);
         setLoading(false);
         return;
       }
+      if (!inflightProducts) {
+        inflightProducts = (async () => {
+          const { data: productsArray, error: fetchError } = await supabase
+            .from("products")
+            .select("*")
+            .eq("brand_id", SB_BRAND_ID)
+            .or("is_active.eq.true,is_active.is.null");
+          if (fetchError) throw fetchError;
+          if (!productsArray || productsArray.length === 0) return [];
 
-      if (!productsArray || productsArray.length === 0) {
-        console.warn("No products found in database");
-        setProducts([]);
-        setLoading(false);
-        return;
+          const productIds = productsArray.map((product) => product.id);
+          const [{ data: inventory }, { data: productTypes }, { data: structuredVariants }, { data: tagRows }] = await Promise.all([
+            supabase.from("inventory").select("product_id, quantity, reserved_quantity").in("product_id", productIds),
+            supabase.from("product_types").select("id, product_id, name, sort_order").in("product_id", productIds).order("sort_order", { ascending: true }),
+            supabase.from("sb_product_variants").select("id, product_id, size_label, price_mwk, stock_qty, reserved_qty, availability").eq("brand_id", SB_BRAND_ID).eq("is_active", true).order("size_label", { ascending: true }),
+            supabase.from("sb_product_tags").select("product_id, tag, sort_order").eq("brand_id", SB_BRAND_ID).order("sort_order", { ascending: true }),
+          ]);
+
+          const inventoryMap = new Map<string, InventoryRecord>();
+          inventory?.forEach((inv) => {
+            inventoryMap.set(inv.product_id, inv as InventoryRecord);
+          });
+          const tagMap = new Map<string, string[]>();
+          tagRows?.forEach((row) => {
+            const tags = tagMap.get(row.product_id) || [];
+            tags.push(row.tag);
+            tagMap.set(row.product_id, tags);
+          });
+          const typesMap = new Map<string, { id: string; name: string }[]>();
+          const variantStockMap = new Map<string, number>();
+          structuredVariants?.forEach((variant) => {
+            if (!variant?.product_id) return;
+            const list = typesMap.get(variant.product_id) || [];
+            if (!list.some((item) => item.name === variant.size_label)) {
+              list.push({ id: variant.id, name: variant.size_label });
+              typesMap.set(variant.product_id, list);
+            }
+            if (variant.availability !== "disabled") {
+              variantStockMap.set(
+                variant.product_id,
+                (variantStockMap.get(variant.product_id) || 0) +
+                  Math.max(0, (variant.stock_qty || 0) - (variant.reserved_qty || 0)),
+              );
+            }
+          });
+          productTypes?.forEach((t: any) => {
+            if (!t?.product_id || !t?.name || typesMap.has(t.product_id)) return;
+            typesMap.set(t.product_id, [{ id: t.id, name: t.name }]);
+          });
+
+          const mappedProducts: Product[] = productsArray.map((p: any) => {
+            const inventoryRecord = inventoryMap.get(p.id);
+            const availableStock = variantStockMap.has(p.id)
+              ? variantStockMap.get(p.id)!
+              : inventoryRecord
+                ? Math.max(0, (inventoryRecord.quantity || 0) - (inventoryRecord.reserved_quantity || 0))
+                : Math.max(0, p.stock_quantity || 0);
+            const isFeatured = p.featured ?? p.is_featured ?? false;
+            const isBestSeller = p.bestseller ?? p.is_best_seller ?? false;
+            const isNewArrival = p.new_arrival ?? p.is_new_arrival ?? false;
+
+            return {
+              id: p.id,
+              name: displayCopy(p.name),
+              slug: p.slug || undefined,
+              sku: p.sku || undefined,
+              benefit: displayCopy(p.description || p.benefit || ""),
+              description: displayCopy(p.description || p.benefit || ""),
+              price: p.price,
+              compare_at_price: p.compare_at_price ?? null,
+              cost_price: p.cost_price ?? null,
+              category: (p.category || "all") as any,
+              subcategory: displayCopy(p.subcategory) || undefined,
+              collection_name: displayCopy(p.collection_name) || undefined,
+              product_type_code: p.product_type_code || undefined,
+              fit: displayCopy(p.fit) || undefined,
+              material: displayCopy(p.material) || undefined,
+              gender_classification: p.gender_classification || "unisex",
+              status: p.status || "active",
+              featured: isFeatured,
+              bestseller: isBestSeller,
+              new_arrival: isNewArrival,
+              limited_drop: p.limited_drop || false,
+              release_date: p.release_date || null,
+              care_instructions: displayCopy(p.care_instructions) || undefined,
+              model_fit_note: displayCopy(p.model_fit_note) || undefined,
+              tags: displayCopyList(tagMap.get(p.id) || []),
+              image: p.image || "",
+              brand: displayCopy(p.brand) || "SB",
+              types: typesMap.get(p.id) || [],
+              stock: availableStock,
+              is_featured: isFeatured,
+              is_best_seller: isBestSeller,
+              is_new_arrival: isNewArrival,
+              is_on_sale: p.is_on_sale || false,
+              discount_percent: p.discount_percent || 0,
+              gallery_images: p.gallery_images || [],
+              specs: Object.fromEntries(
+                Object.entries((p.specs || {}) as Record<string, unknown>).map(([key, value]) => [
+                  displayCopy(key),
+                  displayCopy(typeof value === "string" ? value : String(value ?? "")),
+                ]),
+              ),
+              reward_points: p.reward_points || Math.round(p.price / 100),
+              rating: p.rating || 0,
+              culture_pillar: p.culture_pillar || "",
+              culture_pillar_color: culturePillars.find((cp) => cp.id === p.culture_pillar)?.color || "#102C54",
+              culture_story: displayCopy(p.culture_story) || "",
+              culture_context: displayCopy(p.culture_context) || "",
+            };
+          });
+          cachedProducts = mappedProducts;
+          return mappedProducts;
+        })().finally(() => {
+          inflightProducts = null;
+        });
       }
-
-      const productIds = productsArray.map((product) => product.id);
-
-      // Fetch inventory for stock levels
-      const { data: inventory } = await supabase
-        .from("inventory")
-        .select("product_id, quantity, reserved_quantity")
-        .in("product_id", productIds);
-
-      // Fetch product variants (sizes). Legacy product_types remain as a
-      // fallback until every product has a proper sb_product_variants row.
-      const { data: productTypes } = await supabase
-        .from("product_types")
-        .select("id, product_id, name, sort_order")
-        .in("product_id", productIds)
-        .order("sort_order", { ascending: true });
-
-      const { data: structuredVariants } = await supabase
-        .from("sb_product_variants")
-        .select("id, product_id, size_label, price_mwk, stock_qty, reserved_qty, availability")
-        .eq("brand_id", SB_BRAND_ID)
-        .eq("is_active", true)
-        .order("size_label", { ascending: true });
-
-      const { data: tagRows } = await supabase
-        .from("sb_product_tags")
-        .select("product_id, tag, sort_order")
-        .eq("brand_id", SB_BRAND_ID)
-        .order("sort_order", { ascending: true });
-
-      // Build inventory map
-      const inventoryMap = new Map<string, InventoryRecord>();
-      inventory?.forEach((inv) => {
-        inventoryMap.set(inv.product_id, inv as InventoryRecord);
-      });
-
-      const tagMap = new Map<string, string[]>();
-      tagRows?.forEach((row) => {
-        const tags = tagMap.get(row.product_id) || [];
-        tags.push(row.tag);
-        tagMap.set(row.product_id, tags);
-      });
-
-      // Build variants map from structured variants, falling back to legacy labels.
-      const typesMap = new Map<string, { id: string; name: string }[]>();
-      const variantStockMap = new Map<string, number>();
-      structuredVariants?.forEach((variant) => {
-        if (!variant?.product_id) return;
-        const list = typesMap.get(variant.product_id) || [];
-        if (!list.some((item) => item.name === variant.size_label)) {
-          list.push({ id: variant.id, name: variant.size_label });
-          typesMap.set(variant.product_id, list);
-        }
-        if (variant.availability !== "disabled") {
-          variantStockMap.set(
-            variant.product_id,
-            (variantStockMap.get(variant.product_id) || 0) +
-              Math.max(0, (variant.stock_qty || 0) - (variant.reserved_qty || 0)),
-          );
-        }
-      });
-      productTypes?.forEach((t: any) => {
-        if (!t?.product_id || !t?.name || typesMap.has(t.product_id)) return;
-        typesMap.set(t.product_id, [{ id: t.id, name: t.name }]);
-      });
-
-      // Map database products to frontend format
-      const mappedProducts: Product[] = productsArray.map((p: any) => {
-        const inventoryRecord = inventoryMap.get(p.id);
-        const availableStock = variantStockMap.has(p.id)
-          ? variantStockMap.get(p.id)!
-          : inventoryRecord
-            ? Math.max(0, (inventoryRecord.quantity || 0) - (inventoryRecord.reserved_quantity || 0))
-            : Math.max(0, p.stock_quantity || 0);
-        const isFeatured = p.featured ?? p.is_featured ?? false;
-        const isBestSeller = p.bestseller ?? p.is_best_seller ?? false;
-        const isNewArrival = p.new_arrival ?? p.is_new_arrival ?? false;
-
-        return {
-          id: p.id,
-          name: displayCopy(p.name),
-          slug: p.slug || undefined,
-          sku: p.sku || undefined,
-          benefit: displayCopy(p.description || p.benefit || ""),
-          description: displayCopy(p.description || p.benefit || ""),
-          price: p.price,
-          compare_at_price: p.compare_at_price ?? null,
-          cost_price: p.cost_price ?? null,
-          category: (p.category || "all") as any,
-          subcategory: displayCopy(p.subcategory) || undefined,
-          collection_name: displayCopy(p.collection_name) || undefined,
-          product_type_code: p.product_type_code || undefined,
-          fit: displayCopy(p.fit) || undefined,
-          material: displayCopy(p.material) || undefined,
-          gender_classification: p.gender_classification || "unisex",
-          status: p.status || "active",
-          featured: isFeatured,
-          bestseller: isBestSeller,
-          new_arrival: isNewArrival,
-          limited_drop: p.limited_drop || false,
-          release_date: p.release_date || null,
-          care_instructions: displayCopy(p.care_instructions) || undefined,
-          model_fit_note: displayCopy(p.model_fit_note) || undefined,
-          tags: displayCopyList(tagMap.get(p.id) || []),
-          image: p.image || "",
-          brand: displayCopy(p.brand) || "SB",
-          types: typesMap.get(p.id) || [],
-          stock: availableStock,
-          is_featured: isFeatured,
-          is_best_seller: isBestSeller,
-          is_new_arrival: isNewArrival,
-          is_on_sale: p.is_on_sale || false,
-          discount_percent: p.discount_percent || 0,
-          gallery_images: p.gallery_images || [],
-          specs: Object.fromEntries(
-            Object.entries((p.specs || {}) as Record<string, unknown>).map(([key, value]) => [
-              displayCopy(key),
-              displayCopy(typeof value === "string" ? value : String(value ?? "")),
-            ]),
-          ),
-          reward_points: p.reward_points || Math.round(p.price / 100),
-          rating: p.rating || 0,
-          culture_pillar: p.culture_pillar || "",
-          culture_pillar_color: culturePillars.find((cp) => cp.id === p.culture_pillar)?.color || "#102C54",
-          culture_story: displayCopy(p.culture_story) || "",
-          culture_context: displayCopy(p.culture_context) || "",
-        };
-      });
-
+      setLoading(!cachedProducts);
+      const mappedProducts = await inflightProducts;
       setProducts(mappedProducts);
+
     } catch (err) {
       console.error("Products fetch error:", err);
       setError("Failed to load products");

@@ -285,42 +285,6 @@ export function getRelatedProducts(
     .slice(0, limit);
 }
 
-export function pickBalancedNewArrivals(products: Product[], perType = 1): Product[] {
-  const picked: Product[] = [];
-  const used = new Set<string>();
-
-  for (const type of SB_PRODUCT_TYPES) {
-    const candidates = products
-      .filter(
-        (product) =>
-          product.is_new_arrival &&
-          !used.has(product.id) &&
-          getProductTypeCode(product) === type.code,
-      )
-      .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
-    const batch = candidates.slice(0, perType);
-    batch.forEach((product) => used.add(product.id));
-    picked.push(...batch);
-  }
-
-  if (picked.length < 4) {
-    const remaining = products
-      .filter((product) => !used.has(product.id))
-      .sort(
-        (a, b) =>
-          Number(Boolean(b.is_new_arrival)) - Number(Boolean(a.is_new_arrival)) ||
-          Number(Boolean(b.image)) - Number(Boolean(a.image)),
-      );
-    for (const product of remaining) {
-      if (picked.length >= 4) break;
-      picked.push(product);
-      used.add(product.id);
-    }
-  }
-
-  return picked.slice(0, 4);
-}
-
 export function getTypeOptions(variants: SbVariant[], type: ProductType[] = []): ProductType[] {
   if (variants.length > 0) {
     const seen = new Set<string>();

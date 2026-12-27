@@ -69,7 +69,7 @@ export const Footer = () => {
             <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] text-gray-400">
               <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="border border-white/15 px-3 py-2 font-semibold uppercase tracking-[0.08em] transition-colors hover:border-white/40 hover:text-white">WhatsApp</a>
               <span className="border border-white/10 px-3 py-2 uppercase tracking-[0.08em]">PayChangu</span>
-              <span className="border border-white/10 px-3 py-2 uppercase tracking-[0.08em]">14-day exchange</span>
+              <span className="border border-white/10 px-3 py-2 uppercase tracking-[0.08em]">14 day exchange</span>
             </div>
           </div>
 

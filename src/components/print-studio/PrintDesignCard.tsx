@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { formatMWK } from "@/data/products";
+import { getPrintMoment } from "@/data/sbPrintStudio";
 import type { PrintDesign } from "@/hooks/useSbPrintStudio";
 import { PrintDesignPreview } from "./PrintDesignPreview";
 
@@ -10,12 +12,13 @@ interface Props {
 
 export const PrintDesignCard = ({ design, basePrice }: Props) => {
   const price = design.basePriceMwk ?? basePrice;
+  const momentLabel = getPrintMoment(design.momentKey)?.label ?? "SB Print Studio";
   return (
     <Link
       to={`/print-studio/design/${design.slug}`}
-      className="group flex h-full flex-col overflow-hidden border border-black/[0.06] bg-white transition-all duration-500 hover:border-black/15 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.18)]"
+      className="group flex h-full flex-col overflow-hidden bg-white transition-opacity duration-300 hover:opacity-95"
     >
-      <div className="overflow-hidden border-b border-black/[0.05] bg-[#eceae5]">
+      <div className="overflow-hidden bg-[#eceae5]">
         <PrintDesignPreview
           name={design.name}
           previewBg={design.previewBg}
@@ -25,14 +28,14 @@ export const PrintDesignCard = ({ design, basePrice }: Props) => {
           className="transition-transform duration-700 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">{design.momentKey}</p>
-        <h3 className="mt-2 font-display text-lg font-extrabold tracking-tight text-[#141414]">{design.name}</h3>
-        <p className="mt-2 text-sm text-gray-600 line-clamp-2">{design.description || "Personalised SB Print Studio design."}</p>
-        <div className="mt-auto flex items-center justify-between pt-5">
-          <span className="text-sm font-bold text-[#141414]">{formatMWK(price)}</span>
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500 group-hover:text-primary transition-colors">
-            Personalise →
+      <div className="flex flex-1 flex-col pt-3">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#141414]/55">{momentLabel}</p>
+        <h3 className="mt-1.5 font-display text-[15px] font-extrabold uppercase tracking-[0.01em] text-[#141414]">{design.name}</h3>
+        <p className="mt-1.5 text-[12px] leading-relaxed text-gray-600 line-clamp-2">{design.description || "Personalised SB Print Studio design."}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <span className="text-[13px] font-bold text-[#141414]">{formatMWK(price)}</span>
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#141414]/70 transition-colors group-hover:text-[#141414]">
+            Personalise <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>
