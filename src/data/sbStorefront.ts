@@ -1,4 +1,4 @@
-import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
+﻿import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 export const SB_STOREFRONT_PAGES = [
   {
