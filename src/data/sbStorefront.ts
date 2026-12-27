@@ -331,7 +331,7 @@ const homeDefaults: SbStorefrontSection[] = [
       {
         label: "Vests",
         slug: "vests",
-        image: LOOK_ONE,
+        image: "/images/sb/vests-urban-cool-portrait.png",
         caption: "SB Clothing",
         cta: "Shop now",
       },
