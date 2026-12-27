@@ -99,6 +99,41 @@ export const PRINT_MOMENTS: PrintMoment[] = [
 export const getPrintMoment = (key: string) =>
   PRINT_MOMENTS.find((moment) => moment.key === key);
 
+/** The four SB Print Studio collections shown on the storefront. */
+export interface PrintCollection {
+  key: "city" | "campus" | "crew" | "culture";
+  label: string;
+  description: string;
+  image: string;
+}
+
+export const PRINT_COLLECTIONS: PrintCollection[] = [
+  {
+    key: "city",
+    label: "City",
+    description: "Statement tees for town, weekends, and every day in SB.",
+    image: "/images/sb/campaign-urban-crew.jpg",
+  },
+  {
+    key: "campus",
+    label: "Campus",
+    description: "Class, campus, and graduation fits made to represent your crew.",
+    image: "/images/sb/blue-streetwear-squad.jpg",
+  },
+  {
+    key: "crew",
+    label: "Crew",
+    description: "Matching tees for your squad, group, or team.",
+    image: "/images/sb/trust-skater-reel.jpg",
+  },
+  {
+    key: "culture",
+    label: "Culture",
+    description: "Wear what represents you and the moments that matter.",
+    image: "/images/sb/sb-vibe-urban-trio.jpg",
+  },
+];
+
 export interface PrintField {
   key: string;
   label: string;

@@ -844,22 +844,22 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                     {section.eyebrow}
                   </p>
                 )}
-                <h2 className="mt-4 max-w-xl sb-editorial-title">
+                <h2 className="mt-3 sb-editorial-title text-[clamp(22px,2.4vw,36px)] lg:whitespace-nowrap">
                   {section.heading}
                   {section.headingAccent && (
                     <span className="block text-white/55"> {section.headingAccent}</span>
                   )}
                 </h2>
                 {section.subheading && (
-                  <p className="mt-5 max-w-md text-[14px] leading-relaxed text-white/78">
+                  <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-white/80">
                     {section.subheading}
                   </p>
                 )}
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
                   {section.ctaLabel && section.ctaHref && (
                     <SectionLink
                       href={section.ctaHref}
-                      className="sb-action bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
+                      className="sb-action !min-h-[36px] shrink-0 whitespace-nowrap !px-4 bg-white text-[#0a0a0a] transition-colors hover:bg-white/90"
                     >
                       {section.ctaLabel} <ArrowRight className="h-4 w-4" />
                     </SectionLink>
@@ -867,12 +867,12 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                   {section.secondaryCtaLabel && section.secondaryCtaHref ? (
                     <SectionLink
                       href={section.secondaryCtaHref}
-                      className="sb-action border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
+                      className="sb-action !min-h-[36px] whitespace-nowrap border border-white/35 !px-4 text-white transition-colors hover:border-white hover:bg-white/10"
                     >
                       {section.secondaryCtaLabel}
                     </SectionLink>
                   ) : section.secondaryCtaLabel ? (
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                    <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.11em] text-white/65">
                       {section.secondaryCtaLabel}
                     </p>
                   ) : null}
