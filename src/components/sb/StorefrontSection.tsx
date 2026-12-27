@@ -221,12 +221,12 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                 <img
                   src={section.imageUrl}
                   alt={section.imageAlt || ""}
-                  className="h-full min-h-[220px] w-full object-cover object-top sm:min-h-[300px]"
+                  className="aspect-[9/16] w-full object-cover object-top"
                   loading="lazy"
                   decoding="async"
                 />
               ) : (
-                <div className="min-h-[220px] w-full bg-[#e7e7e4] sm:min-h-[300px]" />
+                <div className="aspect-[9/16] w-full bg-[#e7e7e4]" />
               )}
             </div>
             <div className="overflow-hidden bg-[#f0f0ee]">
@@ -234,12 +234,12 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                 <img
                   src={section.secondaryImageUrl}
                   alt={section.secondaryImageAlt || ""}
-                  className="h-full min-h-[220px] w-full object-cover object-top sm:min-h-[300px]"
+                  className="aspect-[9/16] w-full object-cover object-top"
                   loading="lazy"
                   decoding="async"
                 />
               ) : (
-                <div className="min-h-[220px] w-full bg-[#e7e7e4] sm:min-h-[300px]" />
+                <div className="aspect-[9/16] w-full bg-[#e7e7e4]" />
               )}
             </div>
           </div>

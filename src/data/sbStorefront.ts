@@ -373,10 +373,10 @@ const homeDefaults: SbStorefrontSection[] = [
     heading: "Real drip. Real support.",
     body:
       "Real SB pieces, clear delivery, and real people on WhatsApp when you need help.",
-    imageUrl: DETAIL,
-    imageAlt: "Person wearing SB streetwear",
-    secondaryImageUrl: CAMPAIGN,
-    secondaryImageAlt: "SB streetwear look",
+    imageUrl: "/images/sb/trust-skater-reel.jpg",
+    imageAlt: "Young person in urban streetwear",
+    secondaryImageUrl: "/images/sb/trust-portrait-reel.jpg",
+    secondaryImageAlt: "Urban streetwear portrait",
     items: [
       { label: "WhatsApp help", value: WHATSAPP_NUMBER + " (real support before and after order)" },
       { label: "Delivery", value: "Blantyre 1 to 3 days. Other Malawi areas 3 to 5 working days. Free delivery on orders over MWK 50,000." },
