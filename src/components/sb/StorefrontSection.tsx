@@ -129,7 +129,7 @@ const ProductGrid = ({ section }: { section: SbStorefrontSection }) => {
           <p className="sb-section-title text-[#0a0a0a]">
             New pieces are landing soon.
           </p>
-          <p className="mt-2 text-[12px] text-gray-600">
+          <p className="mt-2 text-[14px] text-gray-600">
             Explore the full collection in the meantime.
           </p>
           <Link
@@ -169,7 +169,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
               {section.heading}
             </h2>
             {section.body && (
-              <p className="mt-5 max-w-md text-[12px] leading-relaxed text-gray-600">
+              <p className="mt-5 max-w-md text-[14px] leading-relaxed text-gray-600">
                 {section.body}
               </p>
             )}
@@ -267,7 +267,7 @@ const TrustSupport = ({ section }: { section: SbStorefrontSection }) => {
                       <Star key={index} className="h-3.5 w-3.5 fill-current" />
                     ))}
                   </div>
-                  <p className="mt-4 text-[12px] leading-relaxed text-gray-700">
+                  <p className="mt-4 text-[14px] leading-relaxed text-gray-700">
                     "{testimonial.message}"
                   </p>
                   <div className="mt-5 flex items-center gap-3 border-t border-black/[0.06] pt-4">
@@ -320,7 +320,7 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
               {section.heading}
             </h2>
             {section.body && (
-              <p className="mt-5 max-w-md text-[12px] leading-relaxed text-gray-600">
+              <p className="mt-5 max-w-md text-[14px] leading-relaxed text-gray-600">
                 {section.body}
               </p>
             )}
@@ -342,7 +342,7 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
                   <h3 className="mt-4 text-[15px] font-extrabold uppercase tracking-[-0.01em] text-[#0a0a0a] sm:text-base">
                     {itemText(item, "title")}
                   </h3>
-                  <p className="mt-2 text-[12px] leading-relaxed text-gray-600">
+                  <p className="mt-2 text-[14px] leading-relaxed text-gray-600">
                     {itemText(item, "copy")}
                   </p>
                 </div>
@@ -365,7 +365,7 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
             {section.heading}
           </h2>
           {section.body && (
-            <p className="mt-3 text-[12px] leading-relaxed text-gray-600 sm:text-[12px]">
+            <p className="mt-3 text-[14px] leading-relaxed text-gray-600 sm:text-[12px]">
               {section.body}
             </p>
           )}
@@ -393,7 +393,7 @@ const FeatureColumns = ({ section }: { section: SbStorefrontSection }) => {
                 <h3 className="mt-3 text-[15px] font-extrabold uppercase tracking-[-0.01em] text-[#0a0a0a] sm:text-base">
                   {itemText(item, "title")}
                 </h3>
-                <p className="mt-2 text-[12px] leading-relaxed text-gray-600">
+                <p className="mt-2 text-[14px] leading-relaxed text-gray-600">
                   {itemText(item, "copy")}
                 </p>
               </div>
@@ -568,7 +568,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                 )}
               </h1>
               {section.subheading && (
-                <p className="mx-auto max-w-lg text-[12px] leading-relaxed text-gray-600 sm:text-[12px]">
+                <p className="mx-auto max-w-lg text-[14px] leading-relaxed text-gray-600 sm:text-[12px]">
                   {section.subheading}
                 </p>
               )}
@@ -719,7 +719,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                   )}
                 </h2>
                 {section.body && (
-                  <p className="mt-6 max-w-md text-[12px] leading-relaxed text-gray-600 sm:text-[13px]">
+                  <p className="mt-6 max-w-md text-[14px] leading-relaxed text-gray-600 sm:text-[13px]">
                     {section.body}
                   </p>
                 )}
@@ -732,7 +732,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                           <p className="text-[12px] font-bold text-[#0a0a0a]">
                             {itemText(item, "title")}
                           </p>
-                          <p className="mt-0.5 text-[12px] leading-relaxed text-gray-600">
+                          <p className="mt-0.5 text-[14px] leading-relaxed text-gray-600">
                             {itemText(item, "copy")}
                           </p>
                         </div>

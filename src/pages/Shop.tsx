@@ -612,43 +612,6 @@ const Shop = () => {
           </div>
         </div>
 
-        {/* STYLE CHIPS (only when a category has styles) */}
-        {visibleSubcategories.length > 0 && (
-          <div className="mb-6 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">Style</span>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedStyle("");
-                updateParam("style", "");
-              }}
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-                selectedStyle === ""
-                  ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
-                  : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-              }`}
-            >
-              All
-            </button>
-            {visibleSubcategories.map((sub) => (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => {
-                  setSelectedStyle(sub.slug);
-                  updateParam("style", sub.slug);
-                }}
-                className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-                  selectedStyle === sub.slug
-                    ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
-                    : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-                }`}
-              >
-                {sub.name}
-              </button>
-            ))}
-          </div>
-        )}
 
         {/* PRODUCT GRID */}
         <section className="-mx-4 mt-6 bg-[#efefef] px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 lg:-mx-8 lg:px-8">
