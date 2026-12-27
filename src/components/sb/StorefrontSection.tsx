@@ -441,7 +441,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
 
             {section.subheading && (
               <p
-                className="sb-rise mt-5 max-w-xl text-[14px] leading-relaxed text-white/82 sm:text-[15px]"
+                className="sb-rise mt-5 max-w-xl text-[15px] font-semibold leading-relaxed text-white sm:text-[17px]"
                 style={{ animationDelay: "160ms" }}
               >
                 {section.subheading}
