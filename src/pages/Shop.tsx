@@ -289,9 +289,9 @@ const Shop = () => {
               <h1 className="mt-2 sb-section-title text-[#0a0a0a]">
                 {categoryName || "Shop all"}
               </h1>
-              <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-gray-600 sm:text-[14px]">
+              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-gray-800 sm:text-[15px]">
                 {selectedCategory === "all"
-                  ? "Streetwear for the youth. Find your next tee, vest, shirt, or shorts — made for everyday moves in Malawi."
+                  ? "Fresh streetwear for Malawi's youth. Pick your fit and order in minutes."
                   : selectedType?.description || "Clean streetwear fits for everyday Malawi."}
               </p>
             </div>

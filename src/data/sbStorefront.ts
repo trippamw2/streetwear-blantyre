@@ -274,7 +274,7 @@ const homeDefaults: SbStorefrontSection[] = [
     heading: "Built for the",
     headingAccent: "youth on the move.",
     subheading:
-      "Streetwear for Malawi's young generation — tees, vests, shirts, and shorts you can wear to campus, town, or the weekend link-up. Order on your phone, pay with PayChangu, and get it delivered.",
+      "Streetwear for Malawi's youth. Fresh fits for campus, town, and every day. Order on your phone and get delivery across Malawi.",
     ctaLabel: "Shop the drop",
     ctaHref: "/shop",
     secondaryCtaLabel: "New arrivals",
@@ -378,7 +378,7 @@ const homeDefaults: SbStorefrontSection[] = [
     secondaryImageAlt: "SB streetwear look",
     items: [
       { label: "WhatsApp help", value: WHATSAPP_NUMBER + " (real support before and after order)" },
-      { label: "Delivery", value: "Blantyre 1–3 days. Other Malawi areas 3–5 working days. Free delivery on orders over MWK 50,000." },
+      { label: "Delivery", value: "Blantyre 1 to 3 days. Other Malawi areas 3 to 5 working days. Free delivery on orders over MWK 50,000." },
       { label: "Payments", value: "PayChangu: Airtel Money, TNM Mpamba, Visa/Mastercard." },
       { label: "Returns & cover", value: "14-day size exchange on eligible items. 30-day quality cover for faults." },
     ],
@@ -479,7 +479,7 @@ const aboutDefaults: SbStorefrontSection[] = [
     eyebrow: "What we stand for",
     heading: "Built for youth culture.",
     body:
-      "Streetwear should feel easy, look sharp, and move with you — from class to the city to the weekend.",
+      "Streetwear should feel easy, look sharp, and move with you from class to the city to the weekend.",
     items: [
       { title: "Youth-first style", copy: "Made for the next generation in Malawi." },
       { title: "Everyday essentials", copy: "Tees, vests, shirts, and shorts you can actually live in." },

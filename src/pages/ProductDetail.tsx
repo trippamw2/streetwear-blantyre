@@ -371,7 +371,7 @@ const ProductDetail = () => {
     },
     {
       q: "How long does delivery take?",
-      a: "Blantyre: 1–3 days (same-day option may be available at checkout). Other Malawi areas: 3–5 working days. Orders over MWK 50,000 qualify for free delivery (express surcharge may apply).",
+      a: "Blantyre: 1 to 3 days (same day option may be available at checkout). Other Malawi areas: 3 to 5 working days. Orders over MWK 50,000 qualify for free delivery (express surcharge may apply).",
     },
     {
       q: "Can I change the size?",
@@ -609,7 +609,7 @@ const ProductDetail = () => {
               <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
                 <p><span className="font-semibold text-gray-900">Fit:</span> {product.fit || "See size guide"}</p>
                 <p><span className="font-semibold text-gray-900">Material:</span> {product.material || "See details"}</p>
-                <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1–3 days / other areas 3–5 working days</p>
+                <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1 to 3 days / other areas 3 to 5 working days</p>
                 <p><span className="font-semibold text-gray-900">Payment:</span> PayChangu (mobile money/cards)</p>
               </div>
               {product.care_instructions && <p className="mt-3 text-xs text-gray-600"><span className="font-semibold text-gray-900">Care:</span> {product.care_instructions}</p>}
@@ -836,7 +836,7 @@ const ProductDetail = () => {
               <div className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-primary" /><a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" onClick={() => trackSbEvent("whatsapp_click", { source: "product_trust", product_id: product.id })} className="font-semibold text-primary hover:underline">WhatsApp help</a></div>
             </div>
             <div className="border border-black/10 bg-white p-4 text-[12px] leading-relaxed text-gray-600">
-              <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1–3 days. Other Malawi areas 3–5 working days. Free delivery on orders over MWK 50,000 (express surcharge may apply).</p>
+              <p><span className="font-semibold text-gray-900">Delivery:</span> Blantyre 1 to 3 days. Other Malawi areas 3 to 5 working days. Free delivery on orders over MWK 50,000 (express surcharge may apply).</p>
               <p className="mt-2"><span className="font-semibold text-gray-900">Returns & cover:</span> 14-day size exchange on eligible items. 30-day quality cover for faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns policy</Link></p>
             </div>
 
