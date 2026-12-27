@@ -30,8 +30,8 @@ body {
   background-color: #ffffff;
   color: #0a0a0a;
   font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -100,26 +100,26 @@ button, input, select, textarea {
 
   .eyebrow {
     font-family: 'Archivo', sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   .sb-ui-label {
     font-family: 'Archivo', sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   .sb-section-title {
     font-family: 'Archivo', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0;
+    font-size: clamp(1.75rem, 4.5vw, 2.9rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
   }
 
@@ -233,8 +233,8 @@ html {
   body {
     @apply bg-background text-foreground;
     font-family: 'Archivo', sans-serif;
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 

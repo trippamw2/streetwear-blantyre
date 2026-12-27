@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { culturePillars } from "@/data/products";
 import { SB_PRODUCT_TYPES } from "@/data/sbArchitecture";
@@ -289,10 +289,10 @@ const Shop = () => {
               <h1 className="mt-2 sb-section-title text-[#0a0a0a]">
                 {categoryName || "Shop all"}
               </h1>
-              <p className="mt-2 max-w-xl text-[12px] leading-relaxed text-gray-600">
+              <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-gray-600 sm:text-[14px]">
                 {selectedCategory === "all"
-                  ? "Tees, vests, shirts, and shorts. Simple pieces for every day."
-                  : selectedType?.description || "Find your next favorite piece."}
+                  ? "Streetwear for the youth. Find your next tee, vest, shirt, or shorts — made for everyday moves in Malawi."
+                  : selectedType?.description || "Clean streetwear fits for everyday Malawi."}
               </p>
             </div>
             <p className="sb-ui-label text-gray-500">
@@ -441,119 +441,131 @@ const Shop = () => {
                 </button>
               </div>
               <div className="space-y-5">
-            <div>
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Brand</h3>
-              <div className="flex flex-wrap gap-2">
-                {allBrands.length > 0 ? (
-                  allBrands.map((brand) => (
+                {visibleSubcategories.length > 0 && (
+                  <div>
+                    <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Style</h3>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedStyle("");
+                          updateParam("style", "");
+                        }}
+                        className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                          !selectedStyle ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                        }`}
+                      >
+                        All styles
+                      </button>
+                      {visibleSubcategories.map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedStyle(sub.slug);
+                            updateParam("style", sub.slug);
+                          }}
+                          className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                            selectedStyle === sub.slug ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                          }`}
+                        >
+                          {sub.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Size</h3>
+                  <div className="flex flex-wrap gap-2">
                     <button
-                      key={brand}
                       type="button"
-                      onClick={() => toggleBrand(brand)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                        selectedBrands.includes(brand)
-                          ? "border-[#0a0a0a] text-[#0a0a0a]"
-                          : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
+                      onClick={() => setSelectedSize("all")}
+                      className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        selectedSize === "all" ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
                       }`}
                     >
-                      {brand}
+                      All sizes
                     </button>
-                  ))
-                ) : (
-                  <p className="text-xs text-gray-600">Brands appear as stock is added.</p>
+                    {allSizes.map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                          selectedSize === size ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2.5 flex items-center justify-between gap-3">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Price</h3>
+                    <span className="text-[11px] text-gray-500">MWK</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { label: "Any price", min: priceFloor, max: priceCeiling },
+                      { label: "Under 20K", min: 0, max: 20000 },
+                      { label: "20Kâ€“40K", min: 20000, max: 40000 },
+                      { label: "40K+", min: 40000, max: 1000000 },
+                    ].map((range) => {
+                      const active = priceMin === range.min && priceMax === range.max;
+                      return (
+                        <button
+                          key={range.label}
+                          type="button"
+                          onClick={() => {
+                            setPriceMin(range.min);
+                            setPriceMax(range.max);
+                          }}
+                          className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                            active ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                          }`}
+                        >
+                          {range.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <label className="flex w-fit cursor-pointer items-center gap-2.5 border border-gray-200 bg-white px-3.5 py-2.5">
+                  <input
+                    type="checkbox"
+                    checked={inStockOnly}
+                    onChange={(e) => setInStockOnly(e.target.checked)}
+                    className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                  />
+                  <span className="text-xs font-semibold text-gray-700">In stock only</span>
+                </label>
+
+                {allBrands.length > 1 && (
+                  <div>
+                    <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Brand</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {allBrands.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          onClick={() => toggleBrand(brand)}
+                          className={`border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                            selectedBrands.includes(brand)
+                              ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                              : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                          }`}
+                        >
+                          {brand}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">Size</h3>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSize("all")}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                    selectedSize === "all"
-                      ? "border-[#0a0a0a] text-[#0a0a0a]"
-                      : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-                  }`}
-                >
-                  All sizes
-                </button>
-                {allSizes.map((size) => (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => setSelectedSize(size)}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      selectedSize === size
-                        ? "border-[#0a0a0a] text-[#0a0a0a]"
-                        : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-                    }`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-2.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-900">
-                Price (MWK)
-              </h3>
-              <div className="flex flex-wrap items-center gap-2">
-                <input
-                  type="number"
-                  value={priceMin}
-                  min={0}
-                  onChange={(e) => setPriceMin(Number(e.target.value))}
-                  placeholder="Min"
-                  aria-label="Minimum price"
-                  className="h-10 w-24 rounded-full border border-gray-200 bg-white px-3 text-xs text-gray-900 placeholder:text-gray-500 focus:border-primary focus:outline-none"
-                />
-                <span className="text-gray-600">to</span>
-                <input
-                  type="number"
-                  value={priceMax}
-                  min={0}
-                  onChange={(e) => setPriceMax(Number(e.target.value))}
-                  placeholder="Max"
-                  aria-label="Maximum price"
-                  className="h-10 w-28 rounded-full border border-gray-200 bg-white px-3 text-xs text-gray-900 placeholder:text-gray-500 focus:border-primary focus:outline-none"
-                />
-                {[
-                  { label: "Under 20K", min: 0, max: 20000 },
-                  { label: "20K to 40K", min: 20000, max: 40000 },
-                  { label: "40K to 70K", min: 40000, max: 70000 },
-                  { label: "70K+", min: 70000, max: 1000000 },
-                ].map((range) => (
-                  <button
-                    key={range.label}
-                    type="button"
-                    onClick={() => {
-                      setPriceMin(range.min);
-                      setPriceMax(range.max);
-                    }}
-                    className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
-                      priceMin === range.min && priceMax === range.max
-                        ? "border-[#0a0a0a] text-[#0a0a0a]"
-                        : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-                    }`}
-                  >
-                    {range.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <label className="flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-gray-200 bg-white px-3.5 py-2">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-              />
-              <span className="text-xs font-semibold text-gray-700">In stock only</span>
-            </label>
               </div>
               <div className="mt-5 flex gap-3 lg:hidden">
                 <Button variant="outline" className="flex-1" onClick={clearFilters}>Clear all</Button>
@@ -564,112 +576,79 @@ const Shop = () => {
         )}
 
         {/* CATEGORY CHIPS */}
-        <div className="mb-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedCategory("all");
-              updateParam("category", "all");
-            }}
-            className={`border-b-2 border-transparent px-1 py-2 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
-              selectedCategory === "all"
-                ? "border-[#0a0a0a] text-[#0a0a0a]"
-                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-            }`}
-          >
-            All
-          </button>
-          {categories.map((c) => (
+        <div className="mb-5 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <div className="flex min-w-max gap-4 border-b border-black/10 sm:min-w-0 sm:flex-wrap sm:gap-x-5 sm:gap-y-0">
             <button
-              key={c.id}
               type="button"
               onClick={() => {
-                setSelectedCategory(c.slug);
-                updateParam("category", c.slug);
+                setSelectedCategory("all");
+                updateParam("category", "all");
               }}
-              className={`border-b-2 border-transparent px-1 py-2 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
-                selectedCategory === c.slug
+              className={`border-b-2 px-0.5 pb-3 pt-1 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                selectedCategory === "all"
                   ? "border-[#0a0a0a] text-[#0a0a0a]"
                   : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
               }`}
             >
-              {c.name}
+              All
             </button>
-          ))}
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(c.slug);
+                  updateParam("category", c.slug);
+                }}
+                className={`border-b-2 px-0.5 pb-3 pt-1 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                  selectedCategory === c.slug
+                    ? "border-[#0a0a0a] text-[#0a0a0a]"
+                    : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* STYLE CHIPS */}
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-600">Style</span>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedStyle("");
-              updateParam("style", "");
-            }}
-            className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
-              selectedStyle === ""
-                ? "border-[#0a0a0a] text-[#0a0a0a]"
-                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-            }`}
-          >
-            All styles
-          </button>
-          {visibleSubcategories.map((sub) => (
+        {/* STYLE CHIPS (only when a category has styles) */}
+        {visibleSubcategories.length > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500">Style</span>
             <button
-              key={sub.id}
               type="button"
               onClick={() => {
-                setSelectedStyle(sub.slug);
-                updateParam("style", sub.slug);
+                setSelectedStyle("");
+                updateParam("style", "");
               }}
-              className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
-                selectedStyle === sub.slug
-                  ? "border-[#0a0a0a] text-[#0a0a0a]"
-                  : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
+              className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                selectedStyle === ""
+                  ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                  : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
               }`}
             >
-              {sub.name}
+              All
             </button>
-          ))}
-        </div>
-
-        {/* VIBE CHIPS */}
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-600">Vibe</span>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedCulture("");
-              updateParam("culture", "");
-            }}
-            className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
-              selectedCulture === ""
-                ? "border-[#0a0a0a] text-[#0a0a0a]"
-                : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-            }`}
-          >
-            All vibes
-          </button>
-          {culturePillars.map((cp) => (
-            <button
-              key={cp.id}
-              type="button"
-              onClick={() => {
-                const next = selectedCulture === cp.id ? "" : cp.id;
-                setSelectedCulture(next);
-                updateParam("culture", next);
-              }}
-              className={`border-b-2 border-transparent px-2 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
-                selectedCulture === cp.id
-                  ? "border-[#0a0a0a] text-[#0a0a0a]"
-                  : "border-transparent text-gray-500 hover:text-[#0a0a0a]"
-              }`}
-            >
-              {cp.label}
-            </button>
-          ))}
-        </div>
+            {visibleSubcategories.map((sub) => (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => {
+                  setSelectedStyle(sub.slug);
+                  updateParam("style", sub.slug);
+                }}
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                  selectedStyle === sub.slug
+                    ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                    : "border-gray-200 text-gray-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+                }`}
+              >
+                {sub.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* PRODUCT GRID */}
         <section className="-mx-4 mt-6 bg-[#efefef] px-4 py-6 sm:-mx-6 sm:px-6 sm:py-8 lg:-mx-8 lg:px-8">
@@ -688,7 +667,7 @@ const Shop = () => {
                     ? "Lowest price first"
                     : sortBy === "price-high"
                       ? "Highest price first"
-                      : "A–Z"}
+                      : "A-Z"}
             </span>
           </div>
           {sorted.length > 0 ? (
@@ -709,11 +688,11 @@ const Shop = () => {
               )}
             </>
           ) : (
-            <div className="bg-white px-6 py-14 text-center">
+            <div className="border border-black/10 bg-white px-6 py-14 text-center">
               <Search className="mx-auto mb-3 h-7 w-7 text-primary" />
               <h2 className="sb-section-title text-[#0a0a0a]">No pieces match those filters</h2>
               <p className="mx-auto mt-2 max-w-sm text-[12px] text-gray-600">
-                Try another size, brand or price range. You can also browse the full collection.
+                Try a different size, price, or category. You can also clear filters and browse everything.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 <Button onClick={clearFilters} className="h-10 px-5 text-[11px] font-bold uppercase tracking-[0.14em]" variant="hero">
