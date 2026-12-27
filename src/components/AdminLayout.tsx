@@ -222,12 +222,6 @@ export const AdminLayout = () => {
     }
   }, [user, authLoading, navigate, authPath, location.pathname, location.search]);
 
-  useEffect(() => {
-    if (access === "denied") {
-      navigate(storeHome, { replace: true });
-    }
-  }, [access, navigate, storeHome]);
-
   if (authLoading || access === "checking" || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -239,6 +233,35 @@ export const AdminLayout = () => {
             )}
           />
           <p className="mt-4 text-gray-500">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (access === "denied") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-6">
+        <div className="w-full max-w-md border border-gray-200 bg-white p-6 text-center">
+          <h1 className="text-xl font-bold text-gray-900">Admin access required</h1>
+          <p className="mt-2 text-sm text-gray-600">
+            This account does not have access to this admin area. Sign in with an admin account.
+          </p>
+          <div className="mt-5 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => navigate(`${authPath}?redirect=${encodeURIComponent(location.pathname + location.search)}`)}
+              className="inline-flex h-10 items-center justify-center bg-[#0a0a0a] px-4 text-sm font-semibold text-white"
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(storeHome)}
+              className="inline-flex h-10 items-center justify-center border border-gray-300 px-4 text-sm font-semibold text-gray-800"
+            >
+              Back to store
+            </button>
+          </div>
         </div>
       </div>
     );
