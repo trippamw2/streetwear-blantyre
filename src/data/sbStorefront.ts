@@ -305,16 +305,15 @@ const homeDefaults: SbStorefrontSection[] = [
     eyebrow: "The SB vibe",
     heading: "Real streetwear.",
     headingAccent: "Real life.",
-    body:
-      "SB is for young people who want to look good without trying too hard. Clean fits for class, the city, content, and everyday moves around Malawi.",
+    body: "Clean streetwear for class, city, and weekends.",
     ctaLabel: "About SB",
     ctaHref: "/about",
-    imageUrl: LIFESTYLE,
-    imageAlt: "Young people wearing SB streetwear in Malawi",
+    imageUrl: "/images/sb/sb-vibe-urban-trio.jpg",
+    imageAlt: "Young people in SB streetwear",
     items: [
-      { title: "Made to stand out", copy: "Simple pieces with street confidence." },
-      { title: "Easy to style", copy: "Mix tees, vests, shirts, and shorts your way." },
-      { title: "Easy to cop", copy: "Order from your phone. PayChangu or mobile money. Delivery across Malawi." },
+      { title: "Made to stand out", copy: "Simple street confidence." },
+      { title: "Easy to style", copy: "Mix it your way." },
+      { title: "Easy to cop", copy: "Order on your phone. Delivery across Malawi." },
     ],
   }),
   section("home", "category-grid", "category_grid", 30, {
