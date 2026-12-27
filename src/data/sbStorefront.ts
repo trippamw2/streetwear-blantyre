@@ -393,11 +393,11 @@ const homeDefaults: SbStorefrontSection[] = [
   section("home", "final-cta", "final_cta", 80, {
     eyebrow: "SB Print Studio",
     heading: "Wear where you belong.",
-    headingAccent: "",
+    headingAccent: "Your identity. Your design. Your tee.",
     subheading: "Your city. Your campus. Your crew. Your culture. Put what represents you on a tee worth wearing.",
     ctaLabel: "Create Your Tee",
     ctaHref: "/print-studio",
-    secondaryCtaLabel: "Group orders. Rush production. Secure checkout.",
+    secondaryCtaLabel: "",
     secondaryCtaHref: "",
     imageUrl: "/images/sb/final-cta-graphic-tees.jpg",
     imageAlt: "SB graphic tees streetwear",
