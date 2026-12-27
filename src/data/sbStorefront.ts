@@ -281,8 +281,8 @@ const homeDefaults: SbStorefrontSection[] = [
     secondaryCtaHref: "/shop?sort=new",
     imageUrl: "/images/sb/hero-streetwear.mp4",
     imageAlt: "Young people wearing SB streetwear in Malawi",
-    secondaryImageUrl: HOME_HERO,
-    secondaryImageAlt: "SB streetwear hero poster",
+    secondaryImageUrl: "",
+    secondaryImageAlt: "",
     items: [
       { label: "Made for youth culture" },
       { label: "PayChangu / mobile money" },
