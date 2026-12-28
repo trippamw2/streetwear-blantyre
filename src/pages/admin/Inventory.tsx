@@ -59,6 +59,16 @@ const AdminInventory = () => {
     setLoading(false);
   };
 
+  // Keep products.stock_quantity in sync: inventory is the canonical sellable stock.
+  const syncProductStock = async (productId: string, quantity: number) => {
+    if (!productId) return;
+    const { error } = await supabase
+      .from("products")
+      .update({ stock_quantity: quantity })
+      .eq("id", productId);
+    return error;
+  };
+
   const handleSaveNew = async () => {
     const item = {
       product_id: formData.product_id,
@@ -77,6 +87,7 @@ const AdminInventory = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
+      await syncProductStock(formData.product_id, formData.quantity);
       toast({ title: "Inventory added!" });
       setIsAddDialogOpen(false);
       resetForm();
@@ -101,6 +112,7 @@ const AdminInventory = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
+      await syncProductStock(formData.product_id || editingItem.product_id, formData.quantity);
       toast({ title: "Inventory updated!" });
       setIsEditDialogOpen(false);
       setEditingItem(null);
@@ -131,12 +143,14 @@ const AdminInventory = () => {
   };
 
   const updateQuantity = async (item: InventoryItem, change: number, _type: string) => {
+    const newQuantity = Math.max(0, item.quantity + change);
     const { error } = await supabase
       .from("inventory")
-      .update({ quantity: Math.max(0, item.quantity + change) })
+      .update({ quantity: newQuantity })
       .eq("id", item.id);
 
     if (!error) {
+      await syncProductStock(item.product_id, newQuantity);
       fetchInventory();
     }
   };

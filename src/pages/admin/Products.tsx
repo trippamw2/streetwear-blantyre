@@ -304,6 +304,35 @@ const AdminProducts = () => {
     }
   };
 
+  // Keep the inventory row quantity in sync with products.stock_quantity.
+  const syncInventoryForProduct = async (productId: string, quantity: number) => {
+    if (!productId) return;
+    const { data: existing } = await supabase
+      .from("inventory")
+      .select("id")
+      .eq("product_id", productId)
+      .limit(1);
+    if (existing && existing.length > 0) {
+      const { error } = await supabase
+        .from("inventory")
+        .update({ quantity })
+        .eq("id", existing[0].id);
+      return error;
+    }
+    const { error } = await supabase
+      .from("inventory")
+      .insert({
+        brand_id: SB_BRAND_ID,
+        product_id: productId,
+        sku: `${productId}-INV`,
+        quantity,
+        reorder_level: 5,
+        cost_price_mwk: 0,
+        location: "Store",
+      });
+    return error;
+  };
+
   const handleSave = async () => {
     setSaving(true);
     try {
@@ -345,7 +374,7 @@ const AdminProducts = () => {
         new_arrival: formData.is_new_arrival,
         is_on_sale: formData.is_on_sale,
         discount_percent: formData.discount_percent || 0,
-        brand: formData.brand,
+        brand: " SB,
         is_active: true,
         sort_order: 0,
         supplier_id: formData.supplier_id || null,
@@ -384,6 +413,7 @@ const AdminProducts = () => {
         }
         
         await syncArchitecture(productId);
+        await syncInventoryForProduct(productId, productData.stock_quantity || 0);
         toast({ title: "Product updated!" });
       } else {
         const { data: newProduct, error: insertError } = await supabase
@@ -411,6 +441,7 @@ const AdminProducts = () => {
         }
         
         await syncArchitecture(productId);
+        await syncInventoryForProduct(productId, productData.stock_quantity || 0);
         toast({ title: "Product created!" });
       }
 

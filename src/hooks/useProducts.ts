@@ -62,20 +62,12 @@ export function useProducts(options?: { enabled?: boolean }) {
             tagMap.set(row.product_id, tags);
           });
           const typesMap = new Map<string, { id: string; name: string }[]>();
-          const variantStockMap = new Map<string, number>();
           structuredVariants?.forEach((variant) => {
             if (!variant?.product_id) return;
             const list = typesMap.get(variant.product_id) || [];
             if (!list.some((item) => item.name === variant.size_label)) {
               list.push({ id: variant.id, name: variant.size_label });
               typesMap.set(variant.product_id, list);
-            }
-            if (variant.availability !== "disabled") {
-              variantStockMap.set(
-                variant.product_id,
-                (variantStockMap.get(variant.product_id) || 0) +
-                  Math.max(0, (variant.stock_qty || 0) - (variant.reserved_qty || 0)),
-              );
             }
           });
           productTypes?.forEach((t: any) => {
@@ -85,11 +77,10 @@ export function useProducts(options?: { enabled?: boolean }) {
 
           const mappedProducts: Product[] = productsArray.map((p: any) => {
             const inventoryRecord = inventoryMap.get(p.id);
-            const availableStock = variantStockMap.has(p.id)
-              ? variantStockMap.get(p.id)!
-              : inventoryRecord
-                ? Math.max(0, (inventoryRecord.quantity || 0) - (inventoryRecord.reserved_quantity || 0))
-                : Math.max(0, p.stock_quantity || 0);
+            // Canonical sellable stock: inventory (quantity - reserved), then product stock_quantity.
+            const availableStock = inventoryRecord
+              ? Math.max(0, (inventoryRecord.quantity || 0) - (inventoryRecord.reserved_quantity || 0))
+              : Math.max(0, p.stock_quantity || 0);
             const isFeatured = p.featured ?? p.is_featured ?? false;
             const isBestSeller = p.bestseller ?? p.is_best_seller ?? false;
             const isNewArrival = p.new_arrival ?? p.is_new_arrival ?? false;
