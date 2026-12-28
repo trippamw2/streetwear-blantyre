@@ -1,276 +1,274 @@
 import { Link } from "react-router-dom";
 import { useCompare } from "@/contexts/CompareContext";
-import { formatMWK, getBrandName, getKitPrice } from "@/data/products";
+import { formatMWK } from "@/data/products";
+import { getProductTypeLabel } from "@/data/sbArchitecture";
 import { SEO, defaultSEO } from "@/components/SEO";
-import { useCombos } from "@/hooks/useCombos";
-import { useProducts } from "@/hooks/useProducts";
-import { X, ArrowLeft, Star, ShoppingBag, Package, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { X, ArrowLeft, ShoppingBag, ArrowUpRight, GitCompare } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "@/hooks/use-toast";
+import type { Product } from "@/data/products";
+
+const priceInfo = (p: Product) => {
+  const pct = p.is_on_sale && (p.discount_percent ?? 0) > 0 ? p.discount_percent : 0;
+  const salePrice = pct > 0 ? Math.round(p.price * (1 - pct / 100)) : p.price;
+  const compareAt =
+    p.compare_at_price && p.compare_at_price > salePrice
+      ? p.compare_at_price
+      : pct > 0
+        ? p.price
+        : null;
+  return { salePrice, compareAt };
+};
 
 const Compare = () => {
   const { compareList, removeFromCompare, clearCompare } = useCompare();
   const { add } = useCart();
-  const combos = useCombos();
-  const { products } = useProducts();
 
-  const handleAddToCart = (product: typeof compareList[0]) => {
+  const handleAddToCart = (product: Product) => {
+    const { salePrice } = priceInfo(product);
     add({
-      productKey: `${product.id}-${product.types[0]?.id || "default"}`,
+      productKey: `${product.id}-${product.types?.[0]?.id || "default"}`,
       productId: product.id,
       name: product.name,
-      price: product.is_on_sale
-        ? Math.round(product.price * (1 - product.discount_percent / 100))
-        : product.price,
+      price: salePrice,
       image: product.image,
     });
-    toast({ title: "Added to compare", description: product.name });
+    toast({ title: "Added to bag", description: product.name });
   };
 
   if (compareList.length === 0) {
     return (
-      <div className="container py-12 text-center space-y-6">
-        <h1 className=" font-bold text-2xl mb-4">Compare Products</h1>
-        <p className="text-gray-600 mb-6">Nothing to compare yet.</p>
-        
-        {/* Kit upsell */}
-        <div className="max-w-md mx-auto bg-gradient-to-r from-gray-50 to-amber-50 rounded-none border border-gray-200 p-6">
-          <Package className="h-10 w-10 text-gray-900 mx-auto mb-3" />
-          <h3 className=" font-bold text-lg mb-2">Compare Kits Instead</h3>
-          <p className="text-sm text-gray-600 mb-4">Curated kits. Better value. One delivery.</p>
-          <Link to="/combos">
-            <Button className=" rounded-full">
-              View kits <ArrowRight className="h-4 w-4 ml-1" />
-            </Button>
+      <div className="sb-theme min-h-[65vh] bg-[#fbfbfc] text-[#141414]">
+        <SEO {...defaultSEO.compare} />
+        <div className="container flex min-h-[65vh] flex-col items-center justify-center py-16 text-center">
+          <GitCompare className="h-10 w-10 text-[#0a0a0a]" />
+          <p className="sb-ui-label mt-5 text-gray-500">Streetwear Blantyre</p>
+          <h1 className="mt-3 sb-section-title text-[#0a0a0a]">Compare pieces</h1>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-600">
+            Nothing to compare yet. Add pieces from the shop to compare fit, material, and price side by side.
+          </p>
+          <Link
+            to="/shop"
+            className="mt-7 inline-flex h-11 items-center gap-2 bg-[#0a0a0a] px-7 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#262626]"
+          >
+            Browse shop <ArrowUpRight className="h-4 w-4" />
           </Link>
-        </div>
-
-        <div className="text-sm text-gray-600 mt-4">
-          <Link to="/shop" className="text-gray-900 hover:underline">Browse individual items &rarr;</Link>
         </div>
       </div>
     );
   }
 
+  const rows: { label: string; render: (p: Product) => React.ReactNode }[] = [
+    {
+      label: "Price",
+      render: (p) => {
+        const { salePrice, compareAt } = priceInfo(p);
+        return (
+          <div className="flex flex-wrap items-baseline justify-center gap-2">
+            <span className="font-bold text-[#0a0a0a]">{formatMWK(salePrice)}</span>
+            {compareAt && <span className="text-xs text-gray-400 line-through">{formatMWK(compareAt)}</span>}
+          </div>
+        );
+      },
+    },
+    {
+      label: "Category",
+      render: (p) => getProductTypeLabel(p),
+    },
+    { label: "Fit", render: (p) => p.fit || "See size guide" },
+    { label: "Material", render: (p) => p.material || "See details" },
+    {
+      label: "Availability",
+      render: (p) => (
+        <span className={p.stock && p.stock > 0 ? "font-semibold text-[#0a0a0a]" : "text-gray-400"}>
+          {p.stock && p.stock > 0 ? `${p.stock} in stock` : "Sold out"}
+        </span>
+      ),
+    },
+    {
+      label: "Details",
+      render: (p) => <span className="text-xs leading-relaxed text-gray-600">{p.benefit || "SB everyday streetwear"}</span>,
+    },
+  ];
+
+  const emptySlots = Math.max(0, 4 - compareList.length);
+
   return (
-    <div className="container py-8">
+    <div className="sb-theme min-h-screen bg-[#fbfbfc] pb-16 text-[#141414]">
       <SEO {...defaultSEO.compare} />
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-4">
-          <Link to="/shop" className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-            <ArrowLeft className="h-4 w-4" /> Back
+
+      <div className="border-b border-black/10 bg-white">
+        <div className="container py-8 sm:py-10">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 transition-colors hover:text-[#0a0a0a]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to shop
           </Link>
-          <h1 className=" font-bold text-2xl">Compare Components</h1>
-        </div>
-        <Button variant="outline" onClick={clearCompare} className="text-red-500">
-          Clear All
-        </Button>
-      </div>
-
-      {/* Kit upsell banner */}
-      <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-none p-4 sm:p-5 mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-3 text-gray-900">
-          <Package className="h-6 w-6" />
-          <div>
-            <p className="font-semibold text-sm">A Kit Costs Less</p>
-            <p className="text-gray-900/70 text-xs">Kits from {formatMWK(combos[0] ? getKitPrice(combos[0], products) : 0)}. One box, better price.</p>
-          </div>
-        </div>
-        <Link to="/combos">
-          <Button className="bg-white text-gray-900 hover:bg-gray-100 rounded-full text-sm px-4 py-2 h-auto">
-            View kits <ArrowRight className="h-3 w-3 ml-1" />
-          </Button>
-        </Link>
-      </div>
-
-      {/* Mobile: Card Layout */}
-      <div className="md:hidden space-y-4">
-        {compareList.map((p) => (
-          <div key={p.id} className="bg-white  border border-gray-200 p-4 relative">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="sb-ui-label text-gray-500">Side by side</p>
+              <h1 className="mt-2 sb-section-title text-[#0a0a0a]">Compare pieces</h1>
+            </div>
             <button
-              onClick={() => removeFromCompare(p.id)}
-              className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
-              aria-label="Remove from compare"
+              type="button"
+              onClick={clearCompare}
+              className="h-10 border border-black/15 bg-white px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0a0a0a] transition-colors hover:border-[#0a0a0a]"
             >
-              <X className="h-4 w-4" />
+              Clear all
             </button>
-
-            <div className="flex gap-4 mb-4">
-              <div className="h-24 w-24 rounded-lg overflow-hidden shrink-0 bg-gray-50">
-                <img src={p.image} alt={p.name} className="h-full w-full object-cover object-center bg-gray-100" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-medium text-sm line-clamp-2 mb-1">{p.name}</p>
-                {p.is_on_sale ? (
-                  <div className="flex items-center gap-2">
-                    <span className="text-red-500 font-bold">{formatMWK(Math.round(p.price * (1 - p.discount_percent / 100)))}</span>
-                    <span className="text-gray-600 line-through text-xs">{formatMWK(p.price)}</span>
-                  </div>
-                ) : (
-                  <p className="font-bold">{formatMWK(p.price)}</p>
-                )}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="bg-gray-50 rounded-lg p-2.5">
-                <p className="text-gray-600 text-xs mb-0.5">Brand</p>
-                <p className="font-medium">{getBrandName(p.brand)}</p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-2.5">
-                <p className="text-gray-600 text-xs mb-0.5">Rating</p>
-                <div className="flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-                  <span className="font-medium">{p.rating || "N/A"}</span>
-                </div>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-2.5">
-                <p className="text-gray-600 text-xs mb-0.5">Stock</p>
-                <span className={p.stock && p.stock > 0 ? "text-green-600 font-medium" : "text-red-500 font-medium"}>
-                  {p.stock && p.stock > 0 ? `${p.stock} available` : "Out of stock"}
-                </span>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-2.5">
-                <p className="text-gray-600 text-xs mb-0.5">Benefit</p>
-                <p className="font-medium text-xs line-clamp-2">{p.benefit}</p>
-              </div>
-            </div>
-
-            <Button
-              onClick={() => handleAddToCart(p)}
-              disabled={!p.stock || p.stock <= 0}
-              className="w-full mt-4 "
-            >
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              SB
-            </Button>
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* Desktop: Table Layout */}
-      <div className="hidden md:block overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr>
-              <th className="text-left p-3 bg-gray-50 w-32"></th>
-              {compareList.map((p) => (
-                <th key={p.id} className="p-3 bg-gray-50 relative">
-                  <button
-                    onClick={() => removeFromCompare(p.id)}
-                    className="absolute top-2 right-2 p-1 rounded-full bg-gray-200 hover:bg-gray-300"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-32 h-32 object-cover object-center bg-gray-100 rounded-lg mx-auto mb-2"
-                  />
-                  <p className="font-medium text-sm line-clamp-2">{p.name}</p>
-                </th>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <th key={`empty-${i}`} className="p-3 bg-gray-50 border-dashed border-2 border-gray-200">
-                  <Link to="/shop" className="text-gray-900 text-sm hover:underline">
-                    + Add Product
-                  </Link>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="border-t">
-              <td className="p-3 font-medium text-gray-600">Price</td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-center">
-                  {p.is_on_sale ? (
-                    <>
-                      <span className="text-red-500 font-bold">
-                        {formatMWK(Math.round(p.price * (1 - p.discount_percent / 100)))}
-                      </span>
-                      <span className="text-gray-600 line-through ml-2 text-sm">
-                        {formatMWK(p.price)}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="font-bold">{formatMWK(p.price)}</span>
-                  )}
-                </td>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-            <tr className="border-t">
-              <td className="p-3 font-medium text-gray-600">Brand</td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-center">{getBrandName(p.brand)}</td>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-            <tr className="border-t">
-              <td className="p-3 font-medium text-gray-600">Rating</td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-center">
-                  <div className="flex items-center justify-center gap-1">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span>{p.rating || "N/A"}</span>
+      <div className="container pt-8">
+        {/* Mobile: card layout */}
+        <div className="space-y-4 md:hidden">
+          {compareList.map((p) => {
+            const { salePrice, compareAt } = priceInfo(p);
+            const inStock = Boolean(p.stock && p.stock > 0);
+            return (
+              <div key={p.id} className="relative border border-black/[0.08] bg-white p-4">
+                <button
+                  type="button"
+                  onClick={() => removeFromCompare(p.id)}
+                  className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white text-[#0a0a0a] hover:bg-gray-100"
+                  aria-label={`Remove ${p.name} from compare`}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+
+                <Link to={`/product/${p.id}`} className="flex gap-4">
+                  <div className="aspect-[4/5] w-24 shrink-0 overflow-hidden bg-[#f3f3f1]">
+                    <img src={p.image} alt={p.name} className="h-full w-full object-contain object-center" />
                   </div>
-                </td>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-            <tr className="border-t">
-              <td className="p-3 font-medium text-gray-600">Stock</td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-center">
-                  <span className={p.stock && p.stock > 0 ? "text-green-600" : "text-red-500"}>
-                    {p.stock && p.stock > 0 ? `${p.stock} available` : "Out of stock"}
-                  </span>
-                </td>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-            <tr className="border-t">
-              <td className="p-3 font-medium text-gray-600">Benefit</td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-sm text-gray-600">
-                  {p.benefit}
-                </td>
-              ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-            <tr className="border-t">
-              <td className="p-3"></td>
-              {compareList.map((p) => (
-                <td key={p.id} className="p-3 text-center">
-                  <Button
-                    size="sm"
-                    onClick={() => handleAddToCart(p)}
-                    disabled={!p.stock || p.stock <= 0}
-                    className=""
+                  <div className="min-w-0 flex-1 pr-8">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+                      {getProductTypeLabel(p)}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-sm font-semibold text-[#0a0a0a]">{p.name}</p>
+                    <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                      <span className="text-sm font-bold text-[#0a0a0a]">{formatMWK(salePrice)}</span>
+                      {compareAt && (
+                        <span className="text-xs text-gray-400 line-through">{formatMWK(compareAt)}</span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+
+                <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                  <div className="bg-[#f6f6f4] p-2.5">
+                    <dt className="text-gray-500">Fit</dt>
+                    <dd className="mt-0.5 font-medium text-[#0a0a0a]">{p.fit || "See size guide"}</dd>
+                  </div>
+                  <div className="bg-[#f6f6f4] p-2.5">
+                    <dt className="text-gray-500">Material</dt>
+                    <dd className="mt-0.5 font-medium text-[#0a0a0a]">{p.material || "See details"}</dd>
+                  </div>
+                  <div className="col-span-2 bg-[#f6f6f4] p-2.5">
+                    <dt className="text-gray-500">Availability</dt>
+                    <dd className={`mt-0.5 font-medium ${inStock ? "text-[#0a0a0a]" : "text-gray-400"}`}>
+                      {inStock ? `${p.stock} available` : "Sold out"}
+                    </dd>
+                  </div>
+                </dl>
+
+                <button
+                  type="button"
+                  onClick={() => handleAddToCart(p)}
+                  disabled={!inStock}
+                  className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 bg-[#0a0a0a] text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#262626] disabled:bg-gray-100 disabled:text-gray-400"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  {inStock ? "Add to bag" : "Sold out"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop: table layout */}
+        <div className="hidden overflow-x-auto border border-black/[0.08] bg-white md:block">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr>
+                <th className="w-36 border-b border-black/10 bg-[#f6f6f4] p-4 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-gray-500">
+                  Piece
+                </th>
+                {compareList.map((p) => (
+                  <th key={p.id} className="relative border-b border-l border-black/10 bg-[#f6f6f4] p-4 align-top">
+                    <button
+                      type="button"
+                      onClick={() => removeFromCompare(p.id)}
+                      className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0a0a0a] shadow-sm hover:bg-gray-100"
+                      aria-label={`Remove ${p.name} from compare`}
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                    <Link to={`/product/${p.id}`} className="block">
+                      <div className="mx-auto aspect-[4/5] w-32 overflow-hidden bg-[#efefef]">
+                        <img src={p.image} alt={p.name} className="h-full w-full object-contain object-center" />
+                      </div>
+                      <p className="mt-3 line-clamp-2 text-sm font-semibold text-[#0a0a0a]">{p.name}</p>
+                    </Link>
+                  </th>
+                ))}
+                {Array.from({ length: emptySlots }).map((_, i) => (
+                  <th
+                    key={`empty-head-${i}`}
+                    className="border-b border-l border-dashed border-black/15 bg-white p-4 text-center"
                   >
-                    <ShoppingBag className="h-4 w-4 mr-2" />
-                    SB
-                  </Button>
-                </td>
+                    <Link
+                      to="/shop"
+                      className="text-xs font-semibold text-gray-500 underline-offset-4 hover:text-[#0a0a0a] hover:underline"
+                    >
+                      + Add piece
+                    </Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label} className="border-b border-black/[0.06] last:border-b-0">
+                  <td className="bg-[#fafafa] p-4 text-xs font-bold uppercase tracking-[0.1em] text-gray-600">
+                    {row.label}
+                  </td>
+                  {compareList.map((p) => (
+                    <td key={p.id} className="border-l border-black/[0.06] p-4 text-center text-sm text-[#141414]">
+                      {row.render(p)}
+                    </td>
+                  ))}
+                  {Array.from({ length: emptySlots }).map((_, i) => (
+                    <td key={`empty-${row.label}-${i}`} className="border-l border-black/[0.06] p-4" />
+                  ))}
+                </tr>
               ))}
-              {[...Array(4 - compareList.length)].map((_, i) => (
-                <td key={`empty-${i}`} className="p-3"></td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
+              <tr className="border-t border-black/10 bg-[#fafafa]">
+                <td className="p-4" />
+                {compareList.map((p) => {
+                  const inStock = Boolean(p.stock && p.stock > 0);
+                  return (
+                    <td key={p.id} className="border-l border-black/[0.06] p-4 text-center">
+                      <button
+                        type="button"
+                        onClick={() => handleAddToCart(p)}
+                        disabled={!inStock}
+                        className="inline-flex h-10 w-full items-center justify-center gap-2 bg-[#0a0a0a] text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#262626] disabled:bg-gray-100 disabled:text-gray-400"
+                      >
+                        <ShoppingBag className="h-4 w-4" />
+                        {inStock ? "Add to bag" : "Sold out"}
+                      </button>
+                    </td>
+                  );
+                })}
+                {Array.from({ length: emptySlots }).map((_, i) => (
+                  <td key={`empty-cta-${i}`} className="border-l border-black/[0.06] p-4" />
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Product, formatMWK, getBrandName, getCategoryLabel } from "@/data/products";
-import { Button } from "@/components/ui/button";
+import { Product, formatMWK, getCategoryLabel } from "@/data/products";
+import { getProductTypeCode } from "@/data/sbArchitecture";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/hooks/useWishlist";
 import { trackSbEvent } from "@/lib/analytics";
-import { Heart, Plus } from "lucide-react";
+import { Check, Heart, Plus } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 interface ProductCardProps {
   product: Product;
   index?: number;
 }
+
+const CARD_TYPE_LABELS: Record<string, string> = {
+  TEE: "T Shirts",
+  VEST: "Vests",
+  SHORT_SLEEVE_SHIRT: "Shirts",
+  SHORTS: "Shorts",
+};
 
 export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   const { add } = useCart();
@@ -29,19 +36,37 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
     }
   }, [product.types, selectedType]);
 
-  const isOnSale = product.is_on_sale || false;
+  const legacySale = Boolean(product.is_on_sale) && (product.discount_percent || 0) > 0;
   const discountPercent = product.discount_percent || 0;
+  const displayPrice = Math.round(legacySale ? product.price * (1 - discountPercent / 100) : product.price);
+  const compareAtPrice =
+    product.compare_at_price && product.compare_at_price > displayPrice
+      ? product.compare_at_price
+      : legacySale && product.price > displayPrice
+        ? Math.round(product.price)
+        : null;
+  const savingsPct = compareAtPrice
+    ? Math.round(((compareAtPrice - displayPrice) / compareAtPrice) * 100)
+    : 0;
   const isBestSeller = product.is_best_seller || product.bestseller || false;
   const isNew = product.is_new_arrival || product.new_arrival || false;
+  const stockQty = product.stock ?? 0;
+  const isInStock = stockQty > 0;
+  const typeLabel = CARD_TYPE_LABELS[getProductTypeCode(product)] || getCategoryLabel(product.category) || "Streetwear";
+
+  const gallery = Array.isArray(product.gallery_images)
+    ? product.gallery_images.filter((img): img is string => Boolean(img))
+    : [];
+  const secondaryImage = gallery.find((img) => img && img !== product.image) || null;
+  const productHref = `/product/${product.id}`;
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     const typeName = product.types.find((t) => t.id === selectedType)?.name || product.types[0]?.name || "";
     const fullName = typeName ? `${product.name} (${typeName})` : product.name;
-    const finalPrice = isOnSale && discountPercent > 0 ? product.price * (1 - discountPercent / 100) : product.price;
-    add({ productKey: `${product.id}-${selectedType}`, productId: product.id, name: fullName, price: finalPrice, image: product.image });
-    trackSbEvent("add_to_bag", { product_id: product.id, name: fullName, value: finalPrice, source: "product_card" });
+    add({ productKey: `${product.id}-${selectedType}`, productId: product.id, name: fullName, price: displayPrice, image: product.image });
+    trackSbEvent("add_to_bag", { product_id: product.id, name: fullName, value: displayPrice, source: "product_card" });
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1600);
     window.dispatchEvent(new CustomEvent("sb:cart-open"));
@@ -54,63 +79,63 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
     toggle(product.id);
   };
 
-  const visibleTypes = (product.types || []).slice(0, 4);
-  const hiddenTypes = (product.types || []).length > 4 ? (product.types || []).length - 4 : 0;
-  const displayPrice = isOnSale && discountPercent > 0 ? product.price * (1 - discountPercent / 100) : product.price;
-  const stockQty = product.stock ?? 0;
-  const isInStock = stockQty > 0;
-
-  const badges: { key: string; label: string; className: string }[] = [];
-  if (isOnSale && discountPercent > 0) badges.push({ key: "sale", label: `-${discountPercent}%`, className: "bg-[#0a0a0a] text-white" });
-  if (isNew) badges.push({ key: "new", label: "New", className: "bg-white text-[#0a0a0a]" });
-  if (isBestSeller) badges.push({ key: "best", label: "Bestseller", className: "bg-white text-[#0a0a0a]" });
+  const visibleTypes = (product.types || []).filter((t) => t?.name).slice(0, 4);
+  const hiddenTypes = Math.max(0, (product.types || []).filter((t) => t?.name).length - 4);
 
   return (
     <div className="sb-rise h-full" style={{ animationDelay: `${Math.min(index * 35, 280)}ms`, animationDuration: "350ms" }}>
-      <Link to={`/product/${product.id}`} className="group flex h-full flex-col bg-white">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#efefed]">
-          {product.image ? (
-            <>
-              {(() => {
-                const images = (product as unknown as { images?: string[] }).images || [];
-                const secondary = images.find((img) => img && img !== product.image);
-                return (
-                  <>
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      decoding="async"
-                      className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out ${secondary ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}`}
-                    />
-                    {secondary && (
-                      <img
-                        src={secondary}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:opacity-100"
-                      />
-                    )}
-                  </>
-                );
-              })()}
-            </>
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#f3f3f1] px-4 text-center">
-              <span className="font-display text-xl font-extrabold uppercase tracking-[0.2em] text-primary/25">SB</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">{getCategoryLabel(product.category)}</span>
-            </div>
-          )}
+      <div className="group flex h-full flex-col border border-black/[0.06] bg-white transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(10,10,10,0.25)]">
+        <div className="group/media relative aspect-[4/5] overflow-hidden bg-[#f3f3f1]">
+          <Link to={productHref} className="block h-full w-full" aria-label={product.name}>
+            {product.image ? (
+              <>
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className={`h-full w-full object-contain object-center transition-all duration-700 ease-out ${
+                    secondaryImage ? "group-hover/media:opacity-0" : "group-hover/media:scale-[1.03]"
+                  }`}
+                />
+                {secondaryImage && (
+                  <img
+                    src={secondaryImage}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="absolute inset-0 h-full w-full object-contain object-center opacity-0 transition-all duration-700 ease-out group-hover/media:scale-[1.02] group-hover/media:opacity-100"
+                  />
+                )}
+              </>
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#f3f3f1] px-4 text-center">
+                <span className="font-display text-2xl font-extrabold uppercase tracking-[0.2em] text-[#0a0a0a]/25">SB</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">{typeLabel}</span>
+              </div>
+            )}
+          </Link>
 
-          {badges.length > 0 && (
-            <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-              {badges.map((badge) => (
-                <span key={badge.key} className={`px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] ${badge.className}`}>
-                  {badge.label}
+          {(savingsPct > 0 || isNew || isBestSeller) && (
+            <div className="pointer-events-none absolute left-2.5 top-2.5 flex max-w-[65%] flex-wrap gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
+              {savingsPct > 0 && (
+                <span className="bg-[#0a0a0a] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white">
+                  -{savingsPct}%
                 </span>
-              ))}
+              )}
+              {isNew && (
+                <span className="border border-black/10 bg-white px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0a0a0a]">
+                  New
+                </span>
+              )}
+              {!isNew && isBestSeller && savingsPct === 0 && (
+                <span className="border border-black/10 bg-white px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0a0a0a]">
+                  Bestseller
+                </span>
+              )}
             </div>
           )}
 
@@ -118,45 +143,38 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             type="button"
             onClick={handleWishlist}
             aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-800 shadow-sm backdrop-blur-sm transition hover:bg-white"
+            aria-pressed={isWishlisted}
+            className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.06] bg-white/95 text-[#0a0a0a] shadow-sm backdrop-blur-sm transition hover:bg-white sm:right-3 sm:top-3 sm:h-9 sm:w-9"
           >
-            <Heart className={`h-4 w-4 ${isWishlisted ? "fill-red-500 text-red-500" : ""}`} />
+            <Heart className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isWishlisted ? "fill-[#0a0a0a] text-[#0a0a0a]" : ""}`} />
           </button>
 
           {!isInStock && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/45">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/55">
               <span className="bg-[#141414] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white">Sold out</span>
             </div>
           )}
-
-          {isInStock && stockQty <= 5 && (
-            <span className="absolute bottom-3 left-3 bg-white/95 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#141414]">
-              Only {stockQty} left
-            </span>
-          )}
         </div>
 
-        <div className="flex flex-1 flex-col px-0.5 pt-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">
-                {getBrandName(product.brand)}
-              </p>
-              <h3 className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-[#111] sm:text-[14px]">
-                {product.name}
-              </h3>
-            </div>
-          </div>
+        <div className="flex flex-1 flex-col p-3 pt-2 sm:p-4 sm:pt-3">
+          <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+            SB · {typeLabel}
+          </p>
+          <h3 className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-[#0a0a0a] sm:text-[14px]">
+            <Link to={productHref} className="transition-colors hover:text-gray-600">
+              {product.name}
+            </Link>
+          </h3>
 
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-[14px] font-bold text-[#0a0a0a]">{formatMWK(displayPrice)}</span>
-            {isOnSale && discountPercent > 0 && (
-              <span className="text-[11px] text-gray-400 line-through">{formatMWK(product.price)}</span>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-[14px] font-bold tracking-[-0.01em] text-[#0a0a0a] sm:text-[15px]">{formatMWK(displayPrice)}</span>
+            {compareAtPrice && (
+              <span className="text-[11px] text-gray-400 line-through">{formatMWK(compareAtPrice)}</span>
             )}
           </div>
 
           {visibleTypes.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-3 flex flex-wrap items-center gap-1">
               {visibleTypes.map((type) => (
                 <button
                   key={type.id}
@@ -166,12 +184,13 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
                     e.stopPropagation();
                     setSelectedType(type.id);
                   }}
-                  className={`min-w-[34px] border px-2 py-1 text-[10px] font-semibold transition-colors ${
+                  className={`h-7 min-w-[28px] border px-1.5 text-[10px] font-semibold leading-none transition-colors ${
                     selectedType === type.id
-                      ? "border-[#111] bg-[#111] text-white"
-                      : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
+                      ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                      : "border-black/10 bg-white text-[#141414] hover:border-[#0a0a0a]"
                   }`}
                   aria-label={`Select size ${type.name}`}
+                  aria-pressed={selectedType === type.id}
                 >
                   {type.name}
                 </button>
@@ -184,19 +203,26 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             </div>
           )}
 
-          <div className="mt-auto pt-4">
-            <Button
+          <div className="mt-auto pt-3.5">
+            <button
+              type="button"
               onClick={handleAdd}
-              variant="outline"
-              size="sm"
-              className="h-10 w-full rounded-none border-[#111] bg-white text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] hover:bg-[#111] hover:text-white"
               disabled={!isInStock}
+              className="inline-flex h-10 w-full items-center justify-center gap-1.5 border border-[#0a0a0a] bg-[#0a0a0a] text-[10px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400"
             >
-              {justAdded ? "Added" : isInStock ? "Add to bag" : "Sold out"}
-            </Button>
+              {justAdded ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Added
+                </>
+              ) : isInStock ? (
+                "Add to bag"
+              ) : (
+                "Sold out"
+              )}
+            </button>
           </div>
         </div>
-      </Link>
+      </div>
     </div>
   );
 };

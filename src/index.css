@@ -370,3 +370,21 @@ html {
   box-shadow: 0 24px 48px -20px rgba(17, 24, 39, 0.18);
   border-color: rgba(16, 44, 84, 0.25);
 }
+
+/* SB storefront monochrome scope: overrides shared tokens only inside .sb-theme (LF keeps navy :root). */
+.sb-theme {
+  --primary: 0 0% 4%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 0 0% 4%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 0 0% 4%;
+}
+
+.sb-theme :focus-visible {
+  outline-color: #0a0a0a;
+}
+
+.sb-theme ::selection {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}

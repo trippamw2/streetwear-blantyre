@@ -6,7 +6,6 @@ import { useReferral } from "@/hooks/useReferral";
 import { SEO, defaultSEO } from "@/components/SEO";
 import { PageSkeleton } from "@/components/Skeletons";
 import { Button } from "@/components/ui/button";
-import { PromotionSlider } from "@/components/PromotionSlider";
 import { Gift, Star, TrendingUp, Clock, ArrowRight, ShoppingBag, Zap, Crown, Award, Gem, Check, Users, Copy, Share2 } from "lucide-react";
 import { formatMWK } from "@/data/products";
 import { toast } from "@/hooks/use-toast";
@@ -63,9 +62,6 @@ const Loyalty = () => {
     <div className="bg-white min-h-screen">
       <div className="container py-4 sm:py-8 md:py-12">
         <SEO {...defaultSEO.rewards} />
-        <div className="mb-4 sm:mb-6">
-          <PromotionSlider page="shop" />
-        </div>
 
         <div className="max-w-2xl space-y-2 sm:space-y-3 mb-6 sm:mb-8">
           <h1 className="text-[14px] font-bold uppercase tracking-[0.04em] text-2xl sm:text-3xl lg:text-4xl text-gray-900">SB Rewards</h1>
@@ -208,7 +204,7 @@ const Loyalty = () => {
                   </Button>
                 </div>
                 <p className="text-xs text-center text-gray-600">
-                  Your friend gets K200 off • You earn 500 pts
+                  Your friend gets K200 off ï¿½ You earn 500 pts
                 </p>
               </div>
             ) : (

@@ -428,8 +428,8 @@ const Checkout = () => {
         <h2 className="sb-section-title text-[#0a0a0a] mb-2">Your bag is empty</h2>
         <p className="text-gray-600 mb-6">Add a piece to your bag before checking out.</p>
         <div className="flex gap-3 justify-center">
-          <Button asChild><Link to="/shop">Shop all</Link></Button>
-          <Button asChild variant="outline"><Link to="/combos">View kits</Link></Button>
+          <Button asChild className="rounded-none bg-[#0a0a0a] text-white hover:bg-[#262626]"><Link to="/shop">Shop all</Link></Button>
+          <Button asChild variant="outline" className="rounded-none border-black/20 text-[#0a0a0a] hover:border-[#0a0a0a]"><Link to="/collections">Browse collections</Link></Button>
         </div>
       </div>
     );
