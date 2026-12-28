@@ -213,14 +213,32 @@ const Checkout = () => {
 
     setSubmitting(true);
     try {
-      // Verify stock availability
+      // Verify stock availability (variant-level when selected, else product inventory)
+      const variantIds = items.map(i => i.variantId).filter(Boolean) as string[];
       const productIds = items.map(i => i.productId || i.productKey.split("-")[0]);
-      const { data: inventory } = await supabase.from("inventory").select("product_id, quantity").in("product_id", productIds);
+      const [{ data: inventory }, { data: variantRows }] = await Promise.all([
+        supabase.from("inventory").select("product_id, quantity").in("product_id", productIds),
+        variantIds.length > 0
+          ? supabase.from("sb_product_variants").select("id, stock_qty, reserved_qty").in("id", variantIds)
+          : Promise.resolve({ data: [] as any[] }),
+      ]);
       const inventoryMap = new Map<string, number>(
         (inventory || []).map((i) => [i.product_id, Number(i.quantity) || 0]),
       );
-      
+      const variantMap = new Map<string, number>(
+        ((variantRows as any[]) || []).map((v: any) => [v.id, Math.max(0, (Number(v.stock_qty) || 0) - (Number(v.reserved_qty) || 0))]),
+      );
+
       for (const item of items) {
+        if (item.variantId) {
+          const available = variantMap.get(item.variantId);
+          if (available !== undefined && item.quantity > available) {
+            toast({ title: "Stock issue", description: `${item.name} only has ${available} in stock for this size/color`, variant: "destructive" });
+            setSubmitting(false);
+            return;
+          }
+          continue;
+        }
         const pid = item.productId || item.productKey.split("-")[0];
         const available = inventoryMap.get(pid);
         if (available !== undefined && item.quantity > available) {
@@ -384,6 +402,9 @@ const Checkout = () => {
         product_name: item.name,
         unit_price_mwk: item.price,
         quantity: item.quantity,
+        variant_id: item.variantId || null,
+        size_label: item.sizeLabel || null,
+        color: item.color || null,
       }));
       await supabase.from("order_items").insert(orderItems);
 

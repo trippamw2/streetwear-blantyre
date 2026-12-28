@@ -55,6 +55,9 @@ export interface CartPrintMeta {
 export interface CartItem {
   productKey: string;
   productId?: string;
+  variantId?: string;
+  sizeLabel?: string;
+  color?: string;
   name: string;
   price: number;
   image: string;

@@ -391,6 +391,9 @@ const ProductDetail = () => {
       {
         productKey: `${product.id}-${selectedVariant?.id || selectedType}`,
         productId: product.id,
+        variantId: selectedVariant?.id,
+        sizeLabel: selectedVariant?.sizeLabel || selectedTypeName || undefined,
+        color: selectedVariant?.color || selectedColor || undefined,
         name: fullName,
         price: displayPrice,
         image: product.image,
