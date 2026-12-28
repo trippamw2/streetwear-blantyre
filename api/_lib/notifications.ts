@@ -48,7 +48,9 @@ const getConfig = () => ({
   brevoSenderName: process.env.BREVO_SENDER_NAME || "SB (Streetwear Blantyre)",
   brevoSenderEmail: process.env.BREVO_SENDER_EMAIL || "orders@wearsb.com",
   brevoReplyToEmail: process.env.BREVO_REPLY_TO_EMAIL || "support@wearsb.com",
-  storeUrl: process.env.STORE_URL || "https://streetwear-blantyre.vercel.app",
+  storeUrl: !process.env.STORE_URL || process.env.STORE_URL.includes("wearsb.com")
+    ? "https://streetwear-blantyre.vercel.app"
+    : process.env.STORE_URL.replace(/\/+$/, ""),
   supportPhone: process.env.SUPPORT_PHONE || "265884565963",
   supportPhoneDisplay: process.env.SUPPORT_PHONE_DISPLAY || "0884565963",
   whatsappLink: process.env.WHATSAPP_LINK || `https://wa.me/${process.env.SUPPORT_PHONE || "265884565963"}`,
@@ -83,9 +85,9 @@ export function buildSmsMessage(order: OrderLike, trigger: NotificationTrigger):
   const reason = order.delayReason?.trim() || "unexpected issue";
   const eta = order.newEta?.trim() || "soon";
   const messages: Record<NotificationTrigger, string> = {
-    confirmed: `SB: Order #${n} confirmed! We're packing your gear now. Track at wearsb.com or call/WhatsApp ${cfg.supportPhoneDisplay}.`,
+    confirmed: `SB: Order #${n} confirmed! We're packing your gear now. Track at streetwear-blantyre.vercel.app or WhatsApp ${cfg.supportPhoneDisplay}.`,
     dispatched: `SB: Order #${n} is out for delivery with ${rider}. Keep your phone nearby! Help: ${cfg.supportPhoneDisplay}.`,
-    delivered: `SB: Order #${n} delivered. Thanks for repping Streetwear Blantyre (wearsb.com)!`,
+    delivered: `SB: Order #${n} delivered. Thanks for repping Streetwear Blantyre! Track: streetwear-blantyre.vercel.app`,
     delayed: `SB Update on Order #${n}: Delivery delayed (${reason}). New ETA: ${eta}. Help: ${cfg.supportPhoneDisplay}.`,
   };
   return messages[trigger];

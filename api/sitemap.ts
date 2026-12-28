@@ -76,7 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const host = String(header(req, "host") || "").toLowerCase();
   const forcedLf = String(req.query?.brand || "") === "lf";
   const isLf = forcedLf || host.includes("lakefresh") || header(req, "x-brand-site") === "lf";
-  const origin = isLf ? "https://lakefreshmw.com" : "https://www.wearsb.com";
+  const origin = isLf ? "https://lakefreshmw.com" : "https://streetwear-blantyre.vercel.app";
   const paths = [...(isLf ? LF_STATIC : SB_STATIC)];
   const today = new Date().toISOString().slice(0, 10);
 

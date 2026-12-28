@@ -14,4 +14,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lakefreshmw.com/sitemap.xml
-Sitemap: https://www.wearsb.com/sitemap.xml
+Sitemap: https://streetwear-blantyre.vercel.app/sitemap.xml
