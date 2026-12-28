@@ -2,7 +2,7 @@
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
-import { useDeliverySettings } from "@/hooks/useDeliverySettings";
+import { FREE_DELIVERY_THRESHOLD } from "@/lib/deliveryRules";
 import { formatMWK } from "@/data/products";
 import { useProducts } from "@/hooks/useProducts";
 import { ShoppingBag, Minus, Plus, Trash2, ArrowRight } from "lucide-react";
@@ -11,7 +11,6 @@ import { useEffect, useMemo, useState } from "react";
 export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
   const { items, subtotal, deliveryFee, total, count, setQuantity, remove, add } = useCart();
-  const { settings } = useDeliverySettings({ enabled: open });
   const { products } = useProducts({ enabled: open });
   const navigate = useNavigate();
 
@@ -168,15 +167,15 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
 
             {/* Footer - Pinned at bottom */}
             <div className="border-t border-black/[0.08] px-5 sm:px-6 py-5 space-y-4 bg-white shrink-0 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
-              {items.length > 0 && subtotal < settings.freeDeliveryThreshold && (
+              {items.length > 0 && subtotal < FREE_DELIVERY_THRESHOLD && (
                 <div>
                   <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-primary transition-all duration-500"
-                      style={{ width: `${Math.min(100, (subtotal / settings.freeDeliveryThreshold) * 100)}%` }}
+                      style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100)}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-[11px] text-gray-600">Add <span className="font-bold text-[#141414]">{formatMWK(settings.freeDeliveryThreshold - subtotal)}</span>{" "}
+                  <p className="mt-2 text-[11px] text-gray-600">Add <span className="font-bold text-[#141414]">{formatMWK(FREE_DELIVERY_THRESHOLD - subtotal)}</span>{" "}
                     more for free delivery
                   </p>
                 </div>
@@ -194,7 +193,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
                 </div>
                 {deliveryFee > 0 && (
                   <p className="text-xs text-gray-500">
-                    Free delivery on orders over {formatMWK(settings.freeDeliveryThreshold)}
+                    Free delivery on orders over {formatMWK(FREE_DELIVERY_THRESHOLD)}
                   </p>
                 )}
                 <p className="text-[11px] text-gray-500">Delivery is calculated at checkout. SB may confirm details by WhatsApp or phone.</p>

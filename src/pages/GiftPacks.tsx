@@ -173,7 +173,7 @@ const GiftPacks = () => {
         <div className="container py-6">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
             {[
-              { icon: Package, title: "Pick a Pack", desc: "Choose from our curated Kits" },
+              { icon: Package, title: "Pick a Pack", desc: "Choose from our curated gift packs" },
               { icon: CreditCard, title: "Pay Online", desc: "Secure payment via PayChangu" },
               { icon: Heart, title: "We Wrap It", desc: "Gift ready presentation" },
               { icon: Sparkles, title: "We Deliver", desc: "Recipient gets a tracking link" },
@@ -199,7 +199,7 @@ const GiftPacks = () => {
       <section className="bg-white container py-10 sm:py-12 lg:py-14">
         <div className="text-center mb-10 sm:mb-12">
           <p className="text-xs font-semibold text-gray-600 uppercase tracking-[0.2em] mb-3">Curated for Them</p>
-          <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Kits</h2>
+          <h2 className=" font-extrabold text-3xl sm:text-4xl text-gray-900">Gift Packs</h2>
           <p className="text-gray-600 text-sm mt-2 max-w-md mx-auto">
             Each pack is a complete look, styled, coordinated, and ready to gift.
           </p>

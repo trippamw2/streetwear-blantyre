@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { useDeliverySettings } from "@/hooks/useDeliverySettings";
+import { FREE_DELIVERY_THRESHOLD } from "@/lib/deliveryRules";
 import {
   calculatePrintLineTotal,
   groupDiscountPct,
@@ -80,7 +80,6 @@ const CartContext = createContext<CartState | undefined>(undefined);
 const STORAGE_KEY = "sb-cart";
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const { settings } = useDeliverySettings();
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -148,7 +147,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     (s, i) => s + (i.lineTotalMwk ?? i.quantity * i.price),
     0,
   );
-  const deliveryFee = subtotal >= settings.freeDeliveryThreshold ? 0 : subtotal > 0 ? settings.deliveryFee : 0;
+  // Estimate only. Real fee is selected at checkout by location/speed rules.
+  const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : subtotal > 0 ? 5000 : 0;
   const total = subtotal + deliveryFee;
 
   return (
@@ -176,5 +176,5 @@ export const useCart = () => {
   return ctx ?? fallback;
 };
 
-export const FREE_DELIVERY_THRESHOLD_MWK = 50000;
+export const FREE_DELIVERY_THRESHOLD_MWK = FREE_DELIVERY_THRESHOLD;
 export const DELIVERY_FEE_MWK = 5000;
