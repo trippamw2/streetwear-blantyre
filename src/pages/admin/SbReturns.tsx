@@ -26,7 +26,7 @@ const SbReturns = () => {
       .from("orders")
       .select("id, customer_name, customer_phone, status, payment_status, total_mwk, created_at")
       .eq("brand_id", SB_BRAND_ID)
-      .or("payment_status.eq.refunded,payment_status.eq.cancelled,status.eq.returned")
+      .or("payment_status.eq.refunded,payment_status.eq.cancelled")
       .order("created_at", { ascending: false });
     if (error) {
       toast({ title: "Could not load returns", description: error.message, variant: "destructive" });

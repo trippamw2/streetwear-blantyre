@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { SB_BRAND_ID } from "@/data/sbArchitecture";
 
 interface SliderData {
   id: string;
@@ -31,6 +32,7 @@ export const PromotionSlider = ({ page, className }: PromotionSliderProps) => {
         const { data, error } = await supabase
           .from("promotions")
           .select("id,title,subtitle,image,link,link_text,background_color,text_color,pages")
+          .eq("brand_id", SB_BRAND_ID)
           .eq("is_active", true)
           .order("sort_order", { ascending: true })
           .limit(10);

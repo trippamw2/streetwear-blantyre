@@ -199,7 +199,7 @@ export default function AdminReferrals() {
                     </td>
                     <td className="p-3 text-sm">
                       {ref.order_id ? (
-                        <a href={adminPath(brand, `/orders/${ref.order_id}`)} className="text-gray-900 hover:underline">
+                        <a href={adminPath(brand, "/orders")} className="text-gray-900 hover:underline">
                           {ref.order_id.slice(0, 8)}
                         </a>
                       ) : (

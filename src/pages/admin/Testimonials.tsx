@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { SB_BRAND_ID } from "@/data/sbArchitecture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,6 +39,7 @@ export const AdminTestimonials = () => {
     const { data } = await supabase
       .from("testimonials")
       .select("*")
+      .eq("brand_id", SB_BRAND_ID)
       .order("created_at", { ascending: false });
     setTestimonials(data || []);
     setLoading(false);
@@ -50,18 +52,25 @@ export const AdminTestimonials = () => {
         customer_name: formData.name,
         message: formData.message,
         rating: formData.rating,
-        is_active: true,
+        is_active: editingTestimonial ? editingTestimonial.is_active : true,
       };
 
       if (editingTestimonial) {
-        const { error } = await supabase.from("testimonials").update(payload).eq("id", editingTestimonial.id);
+        const { error } = await supabase
+          .from("testimonials")
+          .update(payload)
+          .eq("id", editingTestimonial.id)
+          .eq("brand_id", SB_BRAND_ID);
         if (error) {
           toast({ title: "Error saving testimonial", description: error.message, variant: "destructive" });
           return;
         }
         toast({ title: "Testimonial updated!" });
       } else {
-        const { error } = await supabase.from("testimonials").insert(payload);
+        const { error } = await supabase.from("testimonials").insert({
+          ...payload,
+          brand_id: SB_BRAND_ID,
+        });
         if (error) {
           toast({ title: "Error saving testimonial", description: error.message, variant: "destructive" });
           return;

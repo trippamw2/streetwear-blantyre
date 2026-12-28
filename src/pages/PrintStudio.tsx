@@ -141,7 +141,7 @@ const PrintStudio = () => {
             <div className="mt-3 grid gap-3 text-xs text-gray-600 sm:grid-cols-3">
               <p><span className="font-semibold text-gray-900">Support:</span> <a href="https://wa.me/265884565963" className="font-semibold text-primary hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp +265 884 565 963</a></p>
               <p><span className="font-semibold text-gray-900">Before print:</span> we confirm details before production.</p>
-              <p><span className="font-semibold text-gray-900">After delivery:</span> 14-day eligible exchange / 30-day quality cover for faults.</p>
+              <p><span className="font-semibold text-gray-900">After delivery:</span> 14 day eligible exchange / 30 day quality cover for faults.</p>
             </div>
           </details>
         </div>

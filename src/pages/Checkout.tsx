@@ -120,25 +120,62 @@ const Checkout = () => {
   }, [formData.location, items.length, subtotal]);
 
   const applyPromo = async (code?: string) => {
-    const promoToApply = code || promoCode;
-    if (!promoToApply.trim()) return;
+    const promoToApply = (code || promoCode).trim();
+    if (!promoToApply) return;
     try {
-      const { data } = await supabase.from("promotions").select("*")
-        .ilike("name", promoToApply.trim()).eq("is_active", true).single();
-      if (!data) { toast({ title: "Invalid code", variant: "destructive" }); return; }
-      
+      const { data, error } = await supabase
+        .from("promo_codes")
+        .select("id, code, name, type, value, min_order, max_uses, used_count, start_date, end_date, is_active")
+        .eq("brand_id", SB_BRAND_ID)
+        .ilike("code", promoToApply)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (error || !data) {
+        toast({ title: "Invalid code", variant: "destructive" });
+        return;
+      }
+
       const now = new Date();
       if (data.start_date && new Date(data.start_date) > now) {
-        toast({ title: "Code not yet active", variant: "destructive" }); return;
+        toast({ title: "Code not yet active", variant: "destructive" });
+        return;
       }
       if (data.end_date && new Date(data.end_date) < now) {
-        toast({ title: "Code expired", variant: "destructive" }); return;
+        toast({ title: "Code expired", variant: "destructive" });
+        return;
       }
-      
-      const disc = Math.round(subtotal * (data.discount_percent / 100));
-      setPromoApplied({ code: data.name, discount: disc });
+      if (typeof data.max_uses === "number" && data.max_uses > 0 && (data.used_count || 0) >= data.max_uses) {
+        toast({ title: "Code limit reached", variant: "destructive" });
+        return;
+      }
+      const minOrder = Number(data.min_order || 0);
+      if (minOrder > 0 && subtotal < minOrder) {
+        toast({ title: `Minimum order is ${formatMWK(minOrder)}`, variant: "destructive" });
+        return;
+      }
+
+      const rawValue = Number(data.value || 0);
+      const type = String(data.type || "").toLowerCase();
+      let disc = 0;
+      if (type === "percentage" || type === "percent") {
+        disc = Math.round(subtotal * (rawValue / 100));
+      } else if (type === "fixed") {
+        disc = Math.round(Math.min(rawValue, subtotal));
+      } else {
+        disc = Math.round(Math.min(rawValue, subtotal));
+      }
+      disc = Math.max(0, Math.min(disc, subtotal));
+
+      if (disc <= 0) {
+        toast({ title: "Code not applicable to this order", variant: "destructive" });
+        return;
+      }
+
+      setPromoApplied({ code: data.code, discount: disc });
       toast({ title: "Promo applied!", description: `${formatMWK(disc)} saved` });
-    } catch { toast({ title: "Invalid code", variant: "destructive" }); }
+    } catch {
+      toast({ title: "Invalid code", variant: "destructive" });
+    }
   };
 
   // Auto-apply promo from URL
@@ -705,7 +742,7 @@ const Checkout = () => {
           </summary>
           <div className="mt-3 space-y-1.5 text-xs text-gray-600">
             <p>Check size, location, and phone number.</p>
-            <p>14-day size exchange. 30-day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality cover</Link></p>
+            <p>14 day size exchange. 30 day quality cover for eligible faults. <Link to="/returns" className="font-semibold text-primary hover:underline">Returns</Link> · <Link to="/warranty" className="font-semibold text-primary hover:underline">Quality cover</Link></p>
             <p>Need help? <a href="https://wa.me/265884565963" target="_blank" rel="noopener noreferrer" onClick={() => trackSbEvent("whatsapp_click", { source: "checkout" })} className="font-semibold text-primary hover:underline">WhatsApp +265 884 565 963</a></p>
           </div>
         </details>

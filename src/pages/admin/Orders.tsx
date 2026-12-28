@@ -59,7 +59,7 @@ interface OrderItem {
   quantity: number;
 }
 
-const STATUSES = ["new", "confirmed", "processing", "dispatched", "delayed", "delivered", "cancelled"] as const;
+const STATUSES = ["new", "confirmed", "processing", "dispatched", "delivered", "cancelled"] as const;
 
 const STATUS_MESSAGES: Record<string, string> = {
   new: "Your order has been received and is being processed.",
@@ -183,11 +183,11 @@ const AdminOrders = () => {
     }
     // 6. Delayed
     else if (newStatus === "delayed") {
-      message = `Hi ${order.customer_name.split(" ")[0]}, update on SB order #${order.id.slice(0, 8).toUpperCase()}: delivery is delayed. We will confirm the new ETA shortly. Need help? WhatsApp 0884565963.`;
+      message = `Hi ${order.customer_name.split(" ")[0]}, update on SB order #${order.id.slice(0, 8).toUpperCase()}: delivery is delayed. We will confirm the new ETA shortly. Need help? WhatsApp +265 884 565 963.`;
     }
     // 7. Generic status update
     else {
-      message = `ðŸ“¦ *Order Update* @${order.customer_name.split(' ')[0]}
+      message = `*Order Update* @${order.customer_name.split(' ')[0]}
 
 Your order #${order.id.slice(0, 8).toUpperCase()} status: *${newStatus.toUpperCase()}*
 
