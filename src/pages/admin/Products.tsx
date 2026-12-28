@@ -374,7 +374,7 @@ const AdminProducts = () => {
         new_arrival: formData.is_new_arrival,
         is_on_sale: formData.is_on_sale,
         discount_percent: formData.discount_percent || 0,
-        brand: " SB,
+        brand: "SB",
         is_active: true,
         sort_order: 0,
         supplier_id: formData.supplier_id || null,
