@@ -368,17 +368,16 @@ const homeDefaults: SbStorefrontSection[] = [
   section("home", "trust-support", "trust_support", 70, {
     eyebrow: "Why shop SB",
     heading: "Real drip. Real support.",
-    body:
-      "Real SB pieces, clear delivery, and real people on WhatsApp when you need help.",
+    body: "Real SB pieces, clear delivery, and real people on WhatsApp.",
     imageUrl: "/images/sb/trust-skater-reel.jpg",
     imageAlt: "Young person in urban streetwear",
     secondaryImageUrl: "/images/sb/trust-portrait-reel.jpg",
     secondaryImageAlt: "Urban streetwear portrait",
     items: [
-      { label: "WhatsApp help", value: WHATSAPP_NUMBER + " (real support before and after order)" },
-      { label: "Delivery", value: "Blantyre 1 to 3 days. Other Malawi areas 3 to 5 working days. Free delivery on orders over MWK 50,000." },
-      { label: "Payments", value: "PayChangu: Airtel Money, TNM Mpamba, Visa/Mastercard." },
-      { label: "Returns & cover", value: "14-day size exchange on eligible items. 30-day quality cover for faults." },
+      { label: "WhatsApp", value: WHATSAPP_NUMBER },
+      { label: "Delivery", value: "Blantyre 1 to 3 days. Other areas 3 to 5 working days. Free over MWK 50,000." },
+      { label: "Payments", value: "Airtel Money, TNM Mpamba, Visa/Mastercard via PayChangu." },
+      { label: "Returns", value: "14 day size exchange. 30 day quality cover for faults." },
     ],
     settings: {
       showTestimonials: true,
