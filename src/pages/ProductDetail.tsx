@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { formatMWK, getBrandName, getCategoryLabel, getKitPrice, getKitRealSaving } from "@/data/products";
+import { formatMWK, getBrandName, getCategoryLabel } from "@/data/products";
 import { SEO } from "@/components/SEO";
-import { useCombos } from "@/hooks/useCombos";
 import { useCart } from "@/contexts/CartContext";
 import { useProducts } from "@/hooks/useProducts";
 import { useCompare } from "@/contexts/CompareContext";
@@ -79,7 +78,6 @@ const ProductDetail = () => {
     { rating: number; review_text: string; customer_name: string; created_at: string }[]
   >([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
-  const combos = useCombos();
   const { completeLookRules, relations } = useSbMerchandising();
   const [userRating, setUserRating] = useState(0);
   const [userRatingHover, setUserRatingHover] = useState(0);
@@ -648,63 +646,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Kit Upsell */}
-            {(() => {
-              const matchingKits = combos
-                .filter((k) => k.productIds.some((pid) => pid === product.id))
-                .slice(0, 2);
-
-              if (matchingKits.length === 0) return null;
-
-              return (
-                <div className="space-y-3 rounded-none border border-gray-200 bg-gray-50 p-4 sm:p-5">
-                  <div className="flex items-center gap-2">
-                    <Package className="h-4 w-4 text-primary" />
-                    <p className="text-sm font-semibold text-gray-900">
-                      Also available in these kits
-                    </p>
-                  </div>
-                  <div className="grid gap-2">
-                    {matchingKits.map((kit) => (
-                      <Link
-                        key={kit.id}
-                        to="/combos"
-                        className="group flex items-center justify-between  border border-gray-200 bg-white p-3 transition-colors hover:border-primary/40"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
-                            {kit.name
-                              .split(" ")
-                              .map((w) => w[0])
-                              .join("")
-                              .slice(0, 2)}
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-gray-900 group-hover:text-primary">
-                              {kit.name}
-                            </p>
-                            <p className="text-xs text-gray-600">
-                              Save {formatMWK(getKitRealSaving(kit, products))} •{" "}
-                              {kit.productIds.length} items
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-gray-900">
-                            {formatMWK(getKitPrice(kit, products))}
-                          </span>
-                          <ArrowRight className="h-4 w-4 text-gray-500 transition-transform group-hover:translate-x-0.5" />
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                  <p className="text-center text-xs text-gray-600">
-                    Better value. One delivery. The full look.
-                  </p>
-                </div>
-              );
-            })()}
-
             {/* Compare & Wishlist */}
             <div className="flex flex-wrap items-center gap-3">
               <button
@@ -715,10 +656,10 @@ const ProductDetail = () => {
                     addToCompare(product);
                   }
                 }}
-                className={`flex items-center gap-2 rounded-full border px-4 py-2 transition-all ${
+                className={`flex items-center gap-2 border px-4 py-2 transition-all ${
                   isInCompare(product.id)
-                    ? "border-primary bg-primary text-white"
-                    : "border-gray-300 text-gray-600 hover:border-primary hover:text-primary"
+                    ? "border-[#141414] bg-[#141414] text-white"
+                    : "border-gray-300 text-gray-600 hover:border-[#141414] hover:text-[#141414]"
                 }`}
               >
                 <GitCompare className="h-4 w-4" />
@@ -728,10 +669,10 @@ const ProductDetail = () => {
               </button>
               <button
                 onClick={handleWishlist}
-                className={`flex items-center gap-2 rounded-full border px-4 py-2 transition-all ${
+                className={`flex items-center gap-2 border px-4 py-2 transition-all ${
                   isWishlisted
-                    ? "border-red-200 bg-red-50 text-red-600"
-                    : "border-gray-300 text-gray-600 hover:border-primary hover:text-primary"
+                    ? "border-[#141414] bg-[#141414] text-white"
+                    : "border-gray-300 text-gray-600 hover:border-[#141414] hover:text-[#141414]"
                 }`}
               >
                 <Heart className={`h-4 w-4 ${isWishlisted ? "fill-current" : ""}`} />
