@@ -153,6 +153,9 @@ const AdminDelivery = () => {
         <div>
           <h1 className="font-display font-bold text-3xl">Delivery Options</h1>
           <p className="text-gray-500">Manage delivery companies and shipping options</p>
+        <p className="mt-2 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+          Note: checkout delivery pricing is currently calculated by code rules in <code>src/lib/deliveryRules.ts</code> (not these company base fees). Use this page for delivery partner records/contact reference.
+        </p>
         </div>
         
         <Dialog open={isDialogOpen} onOpenChange={(open) => {

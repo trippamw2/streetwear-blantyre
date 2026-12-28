@@ -110,12 +110,9 @@ const SB_LINK_GROUPS: AdminLinkGroup[] = [
   {
     heading: "Settings",
     links: [
-      { to: "/settings?tab=store", label: "Store", icon: Settings, tab: "store" },
-      { to: "/settings?tab=payments", label: "Payments", icon: CreditCard, tab: "payments" },
-      { to: "/settings?tab=shipping", label: "Shipping", icon: Truck, tab: "shipping" },
-      { to: "/settings?tab=taxes", label: "Taxes", icon: Percent, tab: "taxes" },
-      { to: "/settings?tab=users", label: "Users", icon: UserCog, tab: "users" },
-      { to: "/settings?tab=permissions", label: "Permissions", icon: Shield, tab: "permissions" },
+      { to: "/settings", label: "Store settings", icon: Settings, tab: "store" },
+      { to: "/delivery", label: "Delivery rules", icon: Truck },
+      { to: "/reviews", label: "Reviews", icon: Star },
     ],
   },
   {

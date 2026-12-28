@@ -112,6 +112,13 @@ const AdminSettings = () => {
         </Button>
       </div>
 
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <p className="font-semibold">What controls checkout right now</p>
+        <p className="mt-1 text-amber-800">
+          Checkout delivery pricing is controlled by the code delivery rules (Blantyre same day, outside Blantyre standard/express, free over MK 50,000). Promo codes are validated from Admin Promo Codes. This page saves store/contact/payment reference settings only.
+        </p>
+      </div>
+
       <div className="rounded-xl border bg-white">
         <div className="p-6 space-y-6">
           <div className="flex items-center gap-2 pb-4 border-b">
@@ -146,7 +153,12 @@ const AdminSettings = () => {
         <div className="p-6 space-y-6">
           <div className="flex items-center gap-2 pb-4 border-b">
             <Settings className="h-5 w-5 text-gray-900" />
-            <h2 className="font-semibold">Delivery Settings</h2>
+            <h2 className="font-semibold">Delivery Reference (not used by checkout)</h2>
+          </div>
+
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+            <p className="font-medium text-gray-900">Live checkout rules</p>
+            <p className="mt-1">Free delivery at MK 50,000+. Blantyre under MK 50,000: same day MK 5,000. Outside Blantyre under MK 50,000: standard MK 5,000 (5 working days) or express MK 7,000 (2 to 3 working days). Outside Blantyre over MK 50,000: standard free, express MK 2,000.</p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
