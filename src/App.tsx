@@ -90,6 +90,7 @@ const AdminSbStorefront = lazy(() => import("./pages/admin/SbStorefront"));
 const AdminSbPrintStudio = lazy(() => import("./pages/admin/SbPrintStudio"));
 const AdminSbAnalytics = lazy(() => import("./pages/admin/SbAnalytics"));
 const AdminSbReturns = lazy(() => import("./pages/admin/SbReturns"));
+const AdminSbReviews = lazy(() => import("./pages/admin/SbReviews"));
 const Scan = lazy(() => import("./pages/Scan"));
 const LakeFreshHome = lazy(() => import("./pages/lf/LakeFreshHome"));
 const LakeFreshCatalog = lazy(() => import("./pages/lf/LakeFreshCatalog"));
@@ -293,6 +294,7 @@ const App = () => {
                         <Route path="customers" element={<AdminCRM />} />
                         <Route path="analytics" element={<AdminSbAnalytics />} />
                         <Route path="returns" element={<AdminSbReturns />} />
+                        <Route path="reviews" element={<AdminSbReviews />} />
                         <Route path="gifts" element={<AdminGifts />} />
                         <Route path="culture-stories" element={<AdminCultureStories />} />
                         <Route path="lookbooks" element={<AdminLookbooks />} />

@@ -124,6 +124,7 @@ const SB_LINK_GROUPS: AdminLinkGroup[] = [
       { to: "/combos", label: "Combos", icon: Gift },
       { to: "/customers", label: "CRM", icon: Users },
       { to: "/testimonials", label: "Testimonials", icon: MessageCircle },
+      { to: "/reviews", label: "Reviews", icon: Star },
       { to: "/business", label: "Business", icon: Building2 },
       { to: "/suppliers", label: "Suppliers", icon: Truck },
       { to: "/authentication", label: "Authentication", icon: Shield },

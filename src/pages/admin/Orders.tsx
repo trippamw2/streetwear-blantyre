@@ -244,8 +244,9 @@ Track: https://streetwear-blantyre.vercel.app/track/${order.id}`;
   };
 
   const markAsPaid = async (orderId: string) => {
-    // Single transactional transition: marks paid, confirms LF reservations,
-    // commits inventory exactly once, and records the audit trail.
+    // Single transactional transition: marks paid, confirms reservations,
+    // commits inventory once, and records the audit trail. The DB function
+    // also awards loyalty/completes referral on first paid transition.
     const { error } = await supabase.rpc("mark_order_paid", { p_order_id: orderId });
 
     if (error) {
@@ -257,27 +258,30 @@ Track: https://streetwear-blantyre.vercel.app/track/${order.id}`;
       return;
     }
 
-    // Award loyalty and complete a pending referral exactly once.
-    const { error: loyaltyError } = await supabase.rpc("award_loyalty_for_order", { p_order_id: orderId });
-    if (loyaltyError) {
-      toast({
-        title: "Payment saved, reward not added",
-        description: loyaltyError.message,
-      });
-    }
+    const order = orders.find((o) => o.id === orderId);
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status: "confirmed", payment_status: "paid" } : o)));
+    toast({ title: "Order marked as paid" });
 
-    const paidOrder = orders.find((order) => order.id === orderId);
-    if (paidOrder?.user_id) {
-      const { error: referralError } = await completeReferral(paidOrder.user_id, orderId);
-      if (referralError) {
-        toast({
-          title: "Payment saved, referral not updated",
-          description: rpcErrorMessage(referralError),
+    if (order) {
+      sendWhatsAppNotification({ ...order, status: "confirmed", payment_status: "paid" }, "confirmed", true);
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const res = await fetch("/api/order-notify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          },
+          body: JSON.stringify({ orderId, type: "confirmed" }),
         });
+        const result = await res.json().catch(() => ({}));
+        if (result?.customerEmailSent) {
+          toast({ title: "Customer emailed", description: "Order update email sent." });
+        }
+      } catch (e) {
+        console.warn("Order status email failed", e);
       }
     }
-
-    await updateStatus(orderId, "confirmed", true);
   };
 
   const viewOrder = async (order: Order) => {
