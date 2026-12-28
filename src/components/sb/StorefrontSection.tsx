@@ -844,7 +844,7 @@ function SectionRenderer({ section }: { section: SbStorefrontSection }) {
                     {section.eyebrow}
                   </p>
                 )}
-                <h2 className="mt-3 sb-editorial-title text-[clamp(22px,2.4vw,36px)] lg:whitespace-nowrap">
+                <h2 className="mt-3 sb-editorial-title !text-[clamp(20px,5.8vw,36px)] !leading-[0.95] text-balance">
                   {section.heading}
                   {section.headingAccent && (
                     <span className="block text-white/55"> {section.headingAccent}</span>
